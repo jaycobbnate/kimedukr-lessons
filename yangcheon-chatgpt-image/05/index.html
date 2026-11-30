@@ -21,16 +21,24 @@ a{color:var(--point)}
 img{max-width:100%;height:auto;display:block}
 /* 상단바 */
 .top{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.97);border-bottom:1px solid var(--line)}
-.top-in{max-width:1280px;margin:0 auto;padding:.5rem 1rem;display:flex;gap:.8rem;align-items:center}
-.brand{font-weight:700;font-size:.85rem;color:var(--point);white-space:nowrap}
-.tabs{display:flex;gap:.35rem;overflow-x:auto;flex:1;scrollbar-width:thin}
-.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:.3rem .8rem;font-size:.78rem;cursor:pointer;font-family:inherit}
+.top-in{max-width:1280px;margin:0 auto;padding:.45rem 1rem;display:flex;gap:.8rem;align-items:center}
+.brand{font-weight:700;font-size:.8rem;color:var(--point);white-space:nowrap;line-height:1.3}
+.tabs{display:flex;flex-direction:column;gap:.3rem;flex:1;min-width:0}
+.tabs .row{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+.tabs .lab{flex:0 0 auto;font-size:.68rem;font-weight:700;color:var(--point-d);background:var(--point-l);border-radius:6px;padding:.1rem .45rem;margin-right:.15rem}
+.tabs .row.toon .lab{background:var(--ext);color:var(--ext-t)}
+.lv{display:inline-block;font-size:.66rem;font-weight:700;border-radius:6px;padding:.05rem .4rem;margin-right:.4rem;vertical-align:middle}
+.lv.req{background:#FDE3DC;color:#8A3A22}.lv.opt{background:#EEF0F2;color:#5C676D}
+.legend{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.78rem;color:var(--sub);margin:.3rem 0 0}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:.22rem .55rem;font-size:.7rem;cursor:pointer;font-family:inherit;white-space:nowrap}
+.tabs .row{flex-wrap:wrap}
+.tabs button.tt{border-color:var(--ext-b);color:var(--ext-t)}.tabs button.tt.on{background:var(--ext-t);border-color:var(--ext-t);color:#fff}
 .tabs button.on{background:var(--point);border-color:var(--point);color:#fff}
-.fsz{display:flex;gap:.25rem}
+.fsz{display:flex;flex-direction:column;gap:.2rem}
 .fsz button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:.15rem .5rem;font-size:.75rem;cursor:pointer;font-family:inherit;color:var(--sub)}
 /* 본문 */
 .wrap{max-width:1280px;margin:0 auto;padding:1.2rem 1rem 0;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:1.4rem;align-items:start}
-.side{position:sticky;top:4.2rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;font-size:.75rem}
+.side{position:sticky;top:6.2rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;font-size:.75rem}
 .side b{display:block;color:var(--point);margin-bottom:.4rem;font-size:.78rem}
 .side a{display:block;padding:.3rem .45rem;border-radius:8px;color:var(--sub);text-decoration:none;line-height:1.4}
 .side a:hover{background:var(--point-l);color:var(--point-d)}
@@ -47,7 +55,7 @@ img{max-width:100%;height:auto;display:block}
 .zone.do span{background:#FFF1D9;color:#7A4B00}
 .zone:after{content:"";flex:1;height:1px;background:var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;scroll-margin-top:5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;scroll-margin-top:7rem}
 .card.full{grid-column:1/-1}
 .card h2{font-size:1.05rem;margin:0 0 .5rem;line-height:1.45}
 .card h3{font-size:.92rem;margin:.9rem 0 .3rem;color:var(--point-d)}
@@ -95,7 +103,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <div class="brand">김에듀 · 챗GPT 이미지 5차시</div>
+  <div class="brand">김에듀<br>5차시</div>
   <nav class="tabs" id="tabs"></nav>
   <div class="fsz"><button onclick="fs(-2)" aria-label="글자 작게">가−</button><button onclick="fs(2)" aria-label="글자 크게">가+</button></div>
 </div></header>
@@ -107,7 +115,8 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <!-- ================= STEP 0 ================= -->
 <section class="step" id="s0" data-title="학습 목표">
 <div class="stephead"><div class="no">STEP 0</div><h1>내 캐릭터, 카드뉴스와 인스타툰이 되다</h1>
-<p>하나의 캐릭터를 여러 곳에 쓰는 원소스 멀티유즈(하나를 만들어 여러 곳에 쓰는 방식) 세 번째 시간입니다. 1교시는 지난 시간에 이어 <b>카드뉴스</b>를 만들고, 2교시는 같은 캐릭터로 <b>인스타툰</b>(인스타그램에 올리는 짧은 만화)을 만듭니다.</p></div>
+<p>하나의 캐릭터를 여러 곳에 쓰는 원소스 멀티유즈(하나를 만들어 여러 곳에 쓰는 방식) 세 번째 시간입니다. 1교시는 지난 시간에 이어 <b>카드뉴스</b>를 만들고, 2교시는 같은 캐릭터로 <b>인스타툰</b>(인스타그램에 올리는 짧은 만화)을 만듭니다.</p>
+<div class="legend"><span><span class="lv req">필수</span>수업 시간에 함께 하는 카드</span><span><span class="lv opt">나중에 연습</span>집에서 천천히 따라 해 보는 카드</span></div></div>
 
 <div class="zone ex"><span>설명</span></div>
 <div class="grid">
@@ -372,7 +381,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 </section>
 
 <!-- ================= STEP 7 ================= -->
-<section class="step" id="s7" data-title="출처에 맞는 색">
+<section class="step" id="s7" data-title="색·스타일">
 <div class="stephead"><div class="no">STEP 4</div><h1>출처에 어울리는 색 찾기 — 톤앤매너</h1>
 <p>톤앤매너(전체 분위기와 말투·색의 통일감)를 맞추려면 색부터 정합니다. 다루는 서비스나 기사의 <b>대표 색</b>을 뽑아 오면, 카드만 봐도 "무슨 이야기인지" 느낌이 옵니다.</p></div>
 
@@ -625,7 +634,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 </div>
 </section>
 <!-- ================= STEP 11 ================= -->
-<section class="step" id="s11" data-title="GPT에 스킬 넣기">
+<section class="step" id="s11" data-title="스킬 넣기">
 <div class="stephead"><div class="no">STEP 8</div><h1>챗GPT에 카드뉴스 스킬 넣고 쓰기</h1>
 <p>오늘 배운 순서와 규칙을 <b>스킬 하나로 챗GPT에 넣어 두면</b>, 다음부터는 "우리 가게 홍보 카드 만들어 줘" 한 줄만으로 시작할 수 있습니다.</p></div>
 <div class="zone ex"><span>설명</span></div>
@@ -640,8 +649,8 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <rect x="620" y="25" width="175" height="80" rx="12" fill="#fff" stroke="#BFDCD5"/><text x="707" y="58" font-weight="700">④ ··· → 채팅</text><text x="707" y="82" font-size="11">스킬이 붙은 Work 창</text>
 <rect x="825" y="25" width="170" height="80" rx="12" fill="#FFF1D9" stroke="#E6D3AE"/><text x="910" y="58" font-weight="700" fill="#7A4B00">⑤ 한 줄로 요청</text><text x="910" y="82" font-size="11">스킬이 필요한 걸 물음</text></g>
 <g stroke="#0F6E66" stroke-width="1.6" fill="none" marker-end="url(#ar)"><path d="M180 65h28"/><path d="M385 65h28"/><path d="M590 65h28"/><path d="M795 65h28"/></g></svg>
-<a class="dl" href="files/card-news-kimedu.zip" download target="_blank" rel="noopener">⬇ 자료 받기 · 카드뉴스 스킬 v2 (card-news-kimedu.zip)</a>
-<div class="box ext"><div class="t">v2에서 달라진 점 (2026.12.1)</div>인스타 피드 기본 비율 4:5 · 카드뉴스 스타일 5가지 고르기 · <b>인스타툰 4컷 모드</b>(대본 표 → 한 장 → 검수) 추가. 지난주에 받은 분은 기존 스킬을 지우고 새 zip을 다시 올리세요.</div>
+<a class="dl" href="files/cardnews-instatoon-kimedu.zip" download target="_blank" rel="noopener">⬇ 자료 받기 · 카드뉴스·인스타툰 스킬 v2 (cardnews-instatoon-kimedu.zip)</a>
+<div class="box ext"><div class="t">v2에서 달라진 점 (2026.12.1)</div>인스타 피드 기본 비율 4:5 · 카드뉴스 스타일 5가지 고르기 · <b>인스타툰 4컷 모드</b>(대본 표 → 한 장 → 검수) 추가. 이름이 「카드뉴스·인스타툰 만들기 (김에듀 공개판)」로 바뀌었습니다. 지난주 「카드뉴스 만들기」를 넣은 분은 그 스킬을 지우고 새 zip을 올리세요.</div>
 <table><tr><th>들어 있는 것</th><th>하는 일</th></tr>
 <tr><td>SKILL.md</td><td>전체 순서 · 처음에 물어볼 것 · 가게 정보가 비면 멈추고 묻기</td></tr>
 <tr><td>가게 홍보 작업지</td><td>정보 일곱 칸 · 캐릭터형/실사형 틀 · 레퍼런스 분석 요청문</td></tr>
@@ -663,14 +672,14 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <div class="zone do"><span>실행</span></div>
 <div class="grid">
 <div class="card full" id="s11-install"><h2>① 챗GPT에 스킬 넣기 (설치)</h2>
-<ol class="steps"><li>위 <b>자료 받기</b> 버튼으로 <b>card-news-kimedu.zip</b>을 받습니다. <b>압축을 풀지 마세요.</b></li>
+<ol class="steps"><li>위 <b>자료 받기</b> 버튼으로 <b>cardnews-instatoon-kimedu.zip</b>을 받습니다. <b>압축을 풀지 마세요.</b></li>
 <li>챗GPT 왼쪽 세로 메뉴에서 <span class="menu">플러그인</span> → 위쪽 <span class="menu">스킬</span>을 누릅니다.</li>
 <li>오른쪽 위 <span class="menu">추가</span> → <span class="menu">컴퓨터에서 업로드</span> → 받은 zip을 끌어다 놓거나 눌러서 고릅니다.</li>
-<li>"스킬 업로드됨"이 뜨면 <span class="menu">완료</span>. <b>설치됨</b> 목록에 「카드뉴스 만들기 (김에듀 공개판)」이 보이면 끝입니다.</li></ol>
+<li>"스킬 업로드됨"이 뜨면 <span class="menu">완료</span>. <b>설치됨</b> 목록에 「카드뉴스·인스타툰 만들기 (김에듀 공개판)」이 보이면 끝입니다.</li></ol>
 <div class="shots shots2">
 <figure class="shot"><img src="img/skill_add.jpg" alt=""><figcaption>① 왼쪽 세로 메뉴 <b>플러그인</b> → <b>스킬</b> → 오른쪽 위 <b>추가 → 컴퓨터에서 업로드</b></figcaption></figure>
 <figure class="shot"><img src="img/skill_upload.jpg" alt=""><figcaption>② 받은 zip 파일을 끌어다 놓거나 눌러서 선택 (압축 풀지 않고 그대로)</figcaption></figure>
-<figure class="shot"><img src="img/skill_done.jpg" alt=""><figcaption>③ "스킬 업로드됨" → 완료. 설치됨 목록에 「카드뉴스 만들기 (김에듀 공개판)」</figcaption></figure>
+<figure class="shot"><img src="img/skill_done.jpg" alt=""><figcaption>③ "스킬 업로드됨" → 완료. 설치됨 목록에 「카드뉴스·인스타툰 만들기 (김에듀 공개판)」</figcaption></figure>
 <figure class="shot"><img src="img/skill_menu.jpg" alt=""><figcaption>④ 스킬 옆 ··· → <b>채팅</b>을 누르면 스킬이 붙은 새 Work 채팅이 열림</figcaption></figure></div>
 <div class="box warn"><div class="t">막힐 때</div><ul><li><b>플러그인·스킬 메뉴가 없다</b> → 요금제나 관리자 설정 때문일 수 있습니다. 이 교안 STEP 2~7의 프롬프트를 그대로 쓰면 같은 결과를 낼 수 있습니다.</li><li><b>업로드가 안 된다</b> → 압축을 풀었다면 다시 받은 zip 파일 그대로 올립니다.</li></ul></div></div>
 <div class="card full" id="s11-use"><h2>② 스킬로 내 가게 카드 만들기 (사용)</h2>
@@ -897,7 +906,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 </section>
 
 <!-- ================= STEP 13 ================= -->
-<section class="step" id="s13t" data-title="올리기 전 점검">
+<section class="step" id="s13t" data-title="올리기 점검">
 <div class="stephead"><div class="no">STEP 13</div><h1>올리기 전 점검 — 규격·글자·음악·저작권</h1>
 <p>카드뉴스의 검수 원칙(STEP 7)은 인스타툰에도 그대로입니다. 여기에 인스타그램에 올릴 때만 필요한 점을 더합니다.</p></div>
 
@@ -947,13 +956,17 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 
 <script>
 var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,tabs=document.getElementById('tabs');
-steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=(i===0?'0 ':i+' ')+s.dataset.title;b.onclick=function(){go(i)};tabs.appendChild(b)});
+var btns=[],r1=document.createElement('div'),r2=document.createElement('div');r1.className='row';r2.className='row toon';
+tabs.appendChild(r1);tabs.appendChild(r2);
+steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=i+' '+s.dataset.title;if(i>=9)b.className='tt';b.onclick=function(){go(i)};(i<7?r1:r2).appendChild(b);btns.push(b)});
+var OPT=['s1-skill','s5-channel','s5-count','s6-ytfail','s6-news','s6-level','s6-crawl','s6-mode','s6-do3','s6-do2','s7-tool','s7-mood','s8-two','s8-do3','s8-do4','s9shop-ref','s9shop-refgpt','s9shop-do3','s9shop-do4','s9-phone','s9-lur','s9t-why','s9t-flow','s13t-lul'];
+[].slice.call(document.querySelectorAll('.card[id]')).forEach(function(c){var h=c.querySelector('h2');if(!h)return;c.dataset.t=h.textContent;var o=OPT.indexOf(c.id)>-1;c.dataset.lv=o?'opt':'req';h.insertAdjacentHTML('afterbegin','<span class="lv '+(o?'opt">나중에 연습':'req">필수')+'</span>')});
 function side(){var s=steps[cur],h='<b>STEP '+cur+' 안의 카드</b>',mode='';
  [].slice.call(s.children).forEach(function(el){if(el.classList.contains('zone')){mode=el.classList.contains('do')?'do':'ex'}
-  [].slice.call(el.querySelectorAll?el.querySelectorAll('.card[id]'):[]).forEach(function(c){var t=c.querySelector('h2');if(t)h+='<a href="#'+c.id+'"><span class="kind '+(mode==='do'?'k-do">실행':'k-ex">설명')+'</span>'+t.textContent+'</a>'})});
+  [].slice.call(el.querySelectorAll?el.querySelectorAll('.card[id]'):[]).forEach(function(c){if(c.dataset.t)h+='<a href="#'+c.id+'"'+(c.dataset.lv==='opt'?' style="opacity:.6"':'')+'><span class="kind '+(mode==='do'?'k-do">실행':'k-ex">설명')+'</span>'+(c.dataset.lv==='opt'?'(연습) ':'')+c.dataset.t+'</a>'})});
  document.getElementById('side').innerHTML=h}
 function go(i){if(i<0||i>=steps.length)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)});
- [].slice.call(tabs.children).forEach(function(b,j){b.classList.toggle('on',j===i)});tabs.children[i].scrollIntoView({block:'nearest',inline:'center'});
+ btns.forEach(function(b,j){b.classList.toggle('on',j===i)});
  document.getElementById('pos').textContent='STEP '+i+' / '+(steps.length-1);document.getElementById('prev').style.visibility=i?'visible':'hidden';document.getElementById('next').style.visibility=i<steps.length-1?'visible':'hidden';
  side();window.scrollTo(0,0)}
 var raw=[].slice.call(document.querySelectorAll('.prompt pre')).map(function(p){return p.textContent});
