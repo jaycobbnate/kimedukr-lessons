@@ -140,7 +140,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <li>인스타툰으로 그리고 싶은 <b>내 일상 한 장면</b> (예: 월요일 아침, 장보기, 반려동물 산책)</li>
 </ul>
 <h3>내 캐릭터 이름 넣기</h3>
-<p>아래에 이름을 넣으면 이 교안의 모든 프롬프트(AI에게 보내는 요청문)가 내 캐릭터 이름으로 바뀝니다. 친구 캐릭터가 없으면 비워 두세요.</p>
+<p>아래에 이름을 넣으면 이 교안의 모든 프롬프트(AI에게 보내는 요청문)가 내 캐릭터 이름으로 바뀝니다. 친구 캐릭터가 없으면 비워 두세요. <b>참고 이미지에 저장한 이름과 똑같이</b> 적어야 채팅에서 @로 부를 때 헷갈리지 않습니다.</p>
 <div class="namebar"><label>주인공 <input id="nmN" placeholder="예: 귀찮냥"></label><label>친구 캐릭터 <input id="nmY" placeholder="예: 귀찮양"></label></div>
 </div>
 
@@ -218,6 +218,11 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <figure class="shot"><img src="img/model_chat.jpg" alt="Chat 모델 목록"><figcaption>Chat ② "Medium ›"을 누르면 모델 목록 → <b>GPT-6.2</b></figcaption></figure>
 <figure class="shot"><img src="img/model_work.jpg" alt="Work 모델 목록"><figcaption>Work: 모델 칸 → 이름 › → <b>GPT-6.2 Sol</b> (또는 Astra)</figcaption></figure></div>
 <div class="box warn"><div class="t">이것은 고르지 마세요</div><b>GPT-5.6 Sol</b>은 목록에 "12월 23일부로 제공 종료"라고 나옵니다. 메뉴 이름·순서는 업데이트로 바뀔 수 있으니 그날 화면에서 <b>6.2</b>를 찾으세요(2026년 12월 1일 플러스 계정 화면 기준).</div></div>
+
+<div class="card full" id="s1-at"><h2>채팅에서 캐릭터 부르기 — @ + 이름</h2>
+<p>Chat 입력창에 <span class="kbd">@</span>와 캐릭터 이름 앞 글자를 치면 <b>참고 이미지</b> 목록이 뜹니다. 여기서 캐릭터를 고르면 그 그림을 보고 그립니다. 프로젝트 소스에 없어도, 일반 채팅에서도 됩니다.</p>
+<figure class="shot"><img src="img/at_ref.jpg" alt="@귀찮 입력 시 참고 이미지 목록"><figcaption>"@귀찮"만 쳐도 참고 이미지(귀찮냥·귀찮양·시트)가 뜹니다</figcaption></figure>
+<div class="box tip"><div class="t">프롬프트와 함께 쓰는 법</div>① 입력창에 <span class="kbd">@</span> → 캐릭터 고르기(친구도 나오면 한 번 더) → ② 그 뒤에 교안 프롬프트를 붙여 넣고 보내기. 프롬프트를 붙여 넣기만 해서는 "@이름" 글자가 그림 연결로 바뀌지 않으니, <b>@는 목록에서 직접 고르세요.</b></div></div>
 
 <div class="card" id="s1-skill"><h2>플러그인과 스킬은 무엇이 다른가요?</h2>
 <table><tr><th>이름</th><th>쉽게 말하면</th><th>예</th></tr>
