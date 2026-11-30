@@ -681,7 +681,22 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <figure class="shot"><img src="img/skill_upload.jpg" alt=""><figcaption>② 받은 zip 파일을 끌어다 놓거나 눌러서 선택 (압축 풀지 않고 그대로)</figcaption></figure>
 <figure class="shot"><img src="img/skill_done.jpg" alt=""><figcaption>③ "스킬 업로드됨" → 완료. 설치됨 목록에 「카드뉴스·인스타툰 만들기 (김에듀 공개판)」</figcaption></figure>
 <figure class="shot"><img src="img/skill_menu.jpg" alt=""><figcaption>④ 스킬 옆 ··· → <b>채팅</b>을 누르면 스킬이 붙은 새 Work 채팅이 열림</figcaption></figure></div>
-<div class="box warn"><div class="t">막힐 때</div><ul><li><b>플러그인·스킬 메뉴가 없다</b> → 요금제나 관리자 설정 때문일 수 있습니다. 이 교안 STEP 2~7의 프롬프트를 그대로 쓰면 같은 결과를 낼 수 있습니다.</li><li><b>업로드가 안 된다</b> → 압축을 풀었다면 다시 받은 zip 파일 그대로 올립니다.</li></ul></div></div>
+<div class="box warn"><div class="t">막힐 때</div><ul><li><b>플러그인·스킬 메뉴가 없다</b> → 요금제나 관리자 설정 때문일 수 있습니다. 아래 "SKILL.md만" 파일을 받아 채팅에 첨부해 쓰거나, 이 교안 STEP 2~7의 프롬프트를 그대로 쓰면 됩니다.</li><li><b>업로드가 안 된다</b> → 압축을 풀었다면 다시 받은 zip 파일 그대로 올립니다.</li></ul></div></div>
+<div class="card full" id="s11-chat"><h2>Chat에서는 스킬이 안 불려요 — Work로 쓰거나 SKILL.md를 첨부하기</h2>
+<p>2026년 12월 1일 직접 확인: 스킬은 <b>Work</b>에서 <span class="kbd">@</span>를 치면 "스킬" 목록에 나오지만, 일반 <b>Chat</b>에서 <span class="kbd">@</span>를 치면 플러그인·GPT·파일만 나오고 스킬은 나오지 않습니다. 개발자 커뮤니티에도 "개인 스킬이 Work에서는 되는데 일반 Chat과 @ 목록에서는 안 된다"는 보고가 9월부터 올라와 있습니다.</p>
+<div class="shots shots2">
+<figure class="shot"><img src="img/at_chat.jpg" alt="Chat에서 @ 목록"><figcaption>Chat에서 @ — 플러그인·GPT·파일만 보이고 스킬 없음</figcaption></figure>
+<figure class="shot"><img src="img/at_work.jpg" alt="Work에서 @ 목록"><figcaption>Work에서 @ — 아래쪽 "스킬"에 「카드뉴스·인스타툰 만들기」가 보임</figcaption></figure>
+</div>
+<table><tr><th>상황</th><th>이렇게 하세요</th></tr>
+<tr><td>Work를 쓸 수 있다</td><td>Work에서 <span class="kbd">@</span> → 「카드뉴스·인스타툰 만들기 (김에듀 공개판)」 선택 → 한 줄 요청</td></tr>
+<tr><td>Chat에서 쓰고 싶다 / 스킬 메뉴가 없다</td><td>아래 <b>SKILL.md</b>를 받아 채팅에 <b>첨부</b>하고 "첨부한 SKILL.md의 순서와 규칙대로 해 줘"를 붙입니다. 같은 순서(대본 표 → 확인 질문)로 움직였습니다.</td></tr>
+<tr><td>매번 첨부가 번거롭다</td><td>내 캐릭터 <b>프로젝트의 소스</b>에 SKILL.md를 한 번 넣어 두면 그 프로젝트 안 채팅에서 계속 참고합니다.</td></tr>
+</table>
+<a class="dl" href="files/SKILL.md" download target="_blank" rel="noopener">⬇ 자료 받기 · SKILL.md만 (Chat 첨부용)</a>
+<div class="prompt"><div class="ph">공용 프롬프트 · Chat에서 SKILL.md 첨부해 쓰기<button onclick="cp(this)">복사</button></div><pre>첨부한 SKILL.md의 순서와 규칙대로 해 줘. 소스의 {N}가 마트에서 장보다가 생기는 일로 인스타툰 만들어 줘.</pre></div>
+<div class="box ext"><div class="t">플러그인은요?</div>스킬을 플러그인으로 묶으면 Chat에서도 @로 부를 수 있다는 사용자 보고가 있습니다. 다만 공식 안내상 개인 플러그인은 <b>PC용 챗GPT 데스크톱 앱</b>에서 내 컴퓨터 폴더와 설정 파일로 만들고, 작업공간에 배포하려면 관리자 권한이 필요합니다. 웹 Work의 @ 목록에는 플러그인 만들기 도구가 없었습니다. 그래서 이 수업에서는 <b>Work + SKILL.md 첨부</b>로 갑니다.</div>
+</div>
 <div class="card full" id="s11-use"><h2>② 스킬로 내 가게 카드 만들기 (사용)</h2>
 <p>스킬 ··· → <span class="menu">채팅</span>으로 연 창에서, 스킬 표시(연필 아이콘 이름)는 남기고 뒤의 예시 글만 지운 뒤 보냅니다.</p>
 <div class="prompt"><div class="ph">공용 프롬프트 · 스킬로 시작<button onclick="cp(this)">복사</button></div><pre>우리 가게 인스타 홍보 카드 만들어 줘. 가게 이름은 '(가게 이름)'이야.</pre></div>
