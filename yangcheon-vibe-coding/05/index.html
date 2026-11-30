@@ -211,9 +211,10 @@ th{color:var(--sub);font-weight:500;background:#F7F5F1}
         <text x="985" y="192" font-size="16" text-anchor="middle" font-weight="700" fill="#23201C">STEP 8 깃허브→버셀</text>
         <text x="985" y="218" font-size="13" text-anchor="middle" fill="#5E5850">고치고 올리면</text>
         <text x="985" y="238" font-size="13" text-anchor="middle" fill="#5E5850">사이트가 저절로 바뀜</text>
-        <text x="420" y="230" font-size="15" fill="#5E5850" text-anchor="middle">모든 프롬프트는 "가게정보.md와 디자인가이드.md를 읽고"로 시작합니다.</text>
+        <text x="420" y="230" font-size="15" fill="#5E5850" text-anchor="middle">홈페이지를 만들고 고치는 프롬프트는 "가게정보.md와 디자인가이드.md를 읽고"로 시작합니다.</text>
         <text x="420" y="256" font-size="15" fill="#5E5850" text-anchor="middle">그래서 클로드가 지어내지도, 잊어버리지도 않습니다.</text>
       </svg>
+      <p class="mini" style="color:var(--sub);margin-top:.4rem">7번까지 저장한 뒤 STEP 6-2에서는 클로드 디자인으로 시안을 만들어 클로드 코드로 넘겨 봅니다. 이 단계는 내 폴더의 커밋 번호와 상관없습니다.</p>
     </div>
 
     <div class="card wide" id="s0-why"><h3>오늘 작업은 모두 클로드 코드(코드 탭)에서 합니다</h3>
@@ -927,7 +928,7 @@ th{color:var(--sub);font-weight:500;background:#F7F5F1}
         <li>새 탭에 <b>웹 클로드 코드</b>(claude.ai/code)가 열리고, 넘긴 프롬프트로 <b>바로 일을 시작합니다.</b> 따로 보내기를 누르지 않아도 됩니다.</li>
       </ol>
       <img class="shot" style="max-width:860px" src="d4_code.jpg" alt="웹 클로드 코드: 넘긴 프롬프트와 디자인 링크가 들어간 채 작업 시작">
-      <div class="box help"><b class="t">처음이라 안내 창이 떠요</b>"자동 모드가 이제 기본 권한 모드입니다" 창은 <b>알겠습니다</b>, "알림 활성화" 창은 <b>나중에</b>를 누르면 작업이 이어집니다. 그 밖의 처음 안내 화면이 나오면 기본값 그대로 넘어갑니다. 깃허브 연결을 물으면 STEP 7에서 만든 계정으로 연결하면 됩니다.</div>
+      <div class="box help"><b class="t">처음이라 안내 창이 떠요</b>"자동 모드가 이제 기본 권한 모드입니다" 창은 <b>알겠습니다</b>, "알림 활성화" 창은 <b>나중에</b>를 누르면 작업이 이어집니다. 그 밖의 처음 안내 화면이 나오면 기본값 그대로 넘어갑니다. 깃허브 연결을 물으면, 계정이 있으면 연결하고 없으면 STEP 7에서 가입한 뒤 다시 해 봅니다.</div>
       <ol class="steps-list" start="2" style="counter-reset:s 1">
         <li>3~6분 뒤 끝나면 오른쪽 <b>결과물</b>의 <code>index.html</code>을 누릅니다. 코드가 보이면 위쪽 <b>&lt;/&gt; 단추</b>를 눌러 화면 보기로 바꿉니다.</li>
       </ol>
@@ -1182,12 +1183,13 @@ th{color:var(--sub);font-weight:500;background:#F7F5F1}
       <div class="box more"><b class="t">버셀의 배포 기록</b>버셀 프로젝트의 <b>Deployments</b> 화면에는 푸시할 때마다 배포가 한 줄씩 쌓입니다. 커밋 메시지가 그대로 보여서, 커밋 메시지를 잘 써야 하는 이유가 여기서 보입니다.</div>
     </div>
     <div class="card wide" id="s8-end"><h3>오늘 정리</h3>
-      <svg viewBox="0 0 1000 120" role="img" aria-label="재료, 커밋, 되돌리기, 배포 네 가지 정리">
-        <g font-size="16" text-anchor="middle">
-          <rect x="10" y="15" width="230" height="90" rx="12" fill="#F4ECE6"/><text x="125" y="52" font-weight="700" fill="#7A3E1A">재료는 파일로</text><text x="125" y="80" fill="#5E5850" font-size="14">지어내기·잊어버리기 방지</text>
-          <rect x="260" y="15" width="230" height="90" rx="12" fill="#F4ECE6"/><text x="375" y="52" font-weight="700" fill="#7A3E1A">고칠 때마다 커밋</text><text x="375" y="80" fill="#5E5850" font-size="14">번호 붙은 저장 지점</text>
-          <rect x="510" y="15" width="230" height="90" rx="12" fill="#EEF5EF"/><text x="625" y="52" font-weight="700" fill="#2F5A3A">망쳐도 되돌리기</text><text x="625" y="80" fill="#5E5850" font-size="14">기록은 지우지 말고</text>
-          <rect x="760" y="15" width="230" height="90" rx="12" fill="#F1EFF8"/><text x="875" y="52" font-weight="700" fill="#4A3F7A">푸시하면 배포</text><text x="875" y="80" fill="#5E5850" font-size="14">깃허브 → 버셀 자동</text>
+      <svg viewBox="0 0 1000 120" role="img" aria-label="재료, 커밋, 되돌리기, 디자인과 코드, 배포 다섯 가지 정리">
+        <g font-size="15" text-anchor="middle">
+          <rect x="8" y="15" width="186" height="90" rx="12" fill="#F4ECE6"/><text x="101" y="52" font-weight="700" fill="#7A3E1A">재료는 파일로</text><text x="101" y="80" fill="#5E5850" font-size="13">지어내기·잊어버리기 방지</text>
+          <rect x="206" y="15" width="186" height="90" rx="12" fill="#F4ECE6"/><text x="299" y="52" font-weight="700" fill="#7A3E1A">고칠 때마다 커밋</text><text x="299" y="80" fill="#5E5850" font-size="13">번호 붙은 저장 지점</text>
+          <rect x="404" y="15" width="186" height="90" rx="12" fill="#EEF5EF"/><text x="497" y="52" font-weight="700" fill="#2F5A3A">망쳐도 되돌리기</text><text x="497" y="80" fill="#5E5850" font-size="13">기록은 지우지 말고</text>
+          <rect x="602" y="15" width="186" height="90" rx="12" fill="#F1EFF8"/><text x="695" y="52" font-weight="700" fill="#4A3F7A">시안은 디자인</text><text x="695" y="80" fill="#5E5850" font-size="13">만들고 저장은 코드에서</text>
+          <rect x="800" y="15" width="192" height="90" rx="12" fill="#F1EFF8"/><text x="896" y="52" font-weight="700" fill="#4A3F7A">푸시하면 배포</text><text x="896" y="80" fill="#5E5850" font-size="13">깃허브 → 버셀 자동</text>
         </g>
       </svg>
     </div>
