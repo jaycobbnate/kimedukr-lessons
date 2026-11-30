@@ -227,7 +227,7 @@ th{color:var(--sub);font-weight:500;background:#F7F5F1}
         <div>
           <p><b>① 폴더 열기</b><br>클로드 앱 왼쪽 위 <b>코드(Code)</b> → 입력창 아래 <b>폴더 이름</b>을 눌러 폴더를 고릅니다. 지난주에 쓴 폴더는 목록에 이름이 보입니다. 처음 여는 폴더면 "이 폴더를 신뢰합니까?" 창이 뜨는데 <b>신뢰(Trust)</b>를 누릅니다.</p>
           <p><b>② 새 세션</b><br>왼쪽 위 <b>새 세션(New session)</b>. 폴더는 같은 것을 고릅니다.</p>
-          <p><b>③ 모델 바꾸기</b><br>입력창 아래쪽의 <b>모델 이름(Sonnet / Opus)</b>을 눌러 고릅니다.</p>
+          <p><b>③ 모델 바꾸기</b><br>입력창 아래쪽의 <b>모델 이름(Sonnet / Opus)</b>을 눌러 고릅니다. 대화 중간에 바꾸면 "모델을 변경하시겠습니까?" 창이 뜹니다. <b>모델 변경</b>을 누르면 됩니다(바꾼 뒤 첫 메시지는 사용량이 조금 더 듭니다).</p>
         </div>
         <div>
           <p><b>④ "허용할까요?" 창</b><br>클로드가 명령을 실행하거나 파일을 지우기 전에 묻는 창입니다. 오늘은 <b>이번만 허용(Allow once)</b>을 누르세요. 무엇을 하려는지 창에 적혀 있으니 한 번 읽고 누릅니다.</p>
@@ -641,6 +641,7 @@ th{color:var(--sub);font-weight:500;background:#F7F5F1}
       <p data-show="mine">클로드가 질문을 하나씩 합니다. <b>내 가게(또는 나) 이야기를 사실대로</b> 답하세요. 모르는 건 "없음"이라고 답하면 됩니다. 연습이면 전화는 02-000-0000, 주소는 동 이름까지만 씁니다.</p>
       <div class="prompt"><div class="ph">2번 프롬프트 <span class="model">소넷</span><button class="copy" type="button">복사</button></div><pre class="long" data-v="p2"></pre></div>
       <div class="box help" data-hide="mine"><b class="t">파일로 받아서 넣고 싶다면</b><button class="dl" type="button" data-dl="info">가게정보.md 받기</button><button class="dl" type="button" data-dl="guide">디자인가이드.md 받기</button><br>받은 두 파일을 내홈페이지 폴더에 넣고 <code>"가게정보.md와 디자인가이드.md를 2번: 가게 정보와 디자인 가이드 추가로 커밋해 줘"</code>라고 보내면 됩니다.</div>
+      <div class="box help"><b class="t">파일 이름이 \352\260…처럼 깨져 보여요</b>깃이 한글 파일 이름을 기호로 바꿔 보여 주는 것일 뿐, 파일은 멀쩡합니다. 탐색기에서는 「가게정보.md」로 제대로 보입니다.</div>
     </div>
     <div class="card" id="s4-install"><h3>3번 전에: 디자인 스킬 설치</h3>
       <ol class="steps-list">
@@ -652,6 +653,7 @@ th{color:var(--sub);font-weight:500;background:#F7F5F1}
         <li>입력창에 <code>/</code>를 치면 목록에 <b>frontend-design</b>이 보이는지 확인합니다.</li>
       </ol>
       <div class="box help"><b class="t">목록에 안 보이면</b>3번 프롬프트 맨 앞의 <code>/frontend-design</code>만 지우고 보내도 됩니다. 필요한 정보는 두 파일에 다 들어 있어서 결과가 크게 달라지지 않습니다.</div>
+      <div class="box help"><b class="t">설치 대신 「플러그인」 화면이 열리거나, 보낸 뒤 "사용할 수 없는 명령"이라고 나오면</b>그 화면은 닫고 넘어갑니다. 3번 프롬프트는 <code>/frontend-design</code>이 없어도 그대로 실행되고, 가게정보.md·디자인가이드.md대로 만들어 줍니다.</div>
     </div>
     <div class="card" id="s4-p3"><h3>3번 저장: 가게 정보대로 새로 만들기</h3>
       <div class="box set"><b class="t">모델을 오퍼스로 바꾸고 보냅니다</b></div>
@@ -930,7 +932,7 @@ th{color:var(--sub);font-weight:500;background:#F7F5F1}
       <img class="shot" style="max-width:860px" src="d4_code.jpg" alt="웹 클로드 코드: 넘긴 프롬프트와 디자인 링크가 들어간 채 작업 시작">
       <div class="box help"><b class="t">처음이라 안내 창이 떠요</b>"자동 모드가 이제 기본 권한 모드입니다" 창은 <b>알겠습니다</b>, "알림 활성화" 창은 <b>나중에</b>를 누르면 작업이 이어집니다. 그 밖의 처음 안내 화면이 나오면 기본값 그대로 넘어갑니다. 깃허브 연결을 물으면, 계정이 있으면 연결하고 없으면 STEP 7에서 가입한 뒤 다시 해 봅니다.</div>
       <ol class="steps-list" start="2" style="counter-reset:s 1">
-        <li>3~6분 뒤 끝나면 오른쪽 <b>결과물</b>의 <code>index.html</code>을 누릅니다. 코드가 보이면 위쪽 <b>&lt;/&gt; 단추</b>를 눌러 화면 보기로 바꿉니다.</li>
+        <li>몇 분 뒤 끝나면 오른쪽 <b>결과물</b>의 <code>index.html</code>을 누릅니다. 코드가 보이면 위쪽 <b>&lt;/&gt; 단추</b>를 눌러 화면 보기로 바꿉니다.</li>
       </ol>
       <img class="shot" src="d5_result.jpg" alt="웹 클로드 코드 결과(카페 느린 오후): 왼쪽 한국어 설명과 시간대별 영업 상태 표, 오른쪽 index.html 미리보기">
       <p class="cap">카페 느린 오후 예시: 시간대별로 영업 상태가 어떻게 바뀌는지 표로 알려 주고, 공개 전에 바꿀 것(연습용 전화번호 등)도 짚어 줍니다.</p>
