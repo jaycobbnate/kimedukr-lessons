@@ -707,6 +707,36 @@ details.fold.warn>summary{color:var(--warn-ink)}
       </div></details>
     </div>
 
+    <div class="card wide" id="s4-allow"><h3>④ 전에 꼭: 버셀이 내 깃허브 저장소를 볼 수 있게 허락하기 (사람이 하는 일)</h3>
+      <p class="one">깃허브는 "창고", 버셀은 "창고에서 짐을 꺼내 가게에 진열하는 직원"입니다. 직원이 창고에 들어가려면 <b>창고 주인(나)이 깃허브에서 출입증을 직접 발급</b>해야 합니다. 클로드는 대신 발급할 수 없습니다.</p>
+      <table>
+        <tr><th>열쇠</th><th>누가 무엇을 할 수 있게 되나</th><th>어디서</th></tr>
+        <tr><td>깃허브 로그인 (STEP 4 ①)</td><td>클로드가 깃허브에 저장소를 만들고 올림</td><td>클로드 코드</td></tr>
+        <tr><td>버셀 로그인</td><td>클로드(또는 내)가 버셀에 프로젝트를 만들고 배포</td><td>버셀</td></tr>
+        <tr><td><b>버셀 출입증 (이 단계)</b></td><td><b>버셀이 깃허브 저장소를 읽어 푸시할 때마다 자동 배포</b></td><td><b>깃허브 웹, 계정 주인만</b></td></tr>
+      </table>
+      <div class="grid">
+        <div>
+          <ol class="steps-list">
+            <li>평소 브라우저(깃허브에 로그인된 크롬·엣지)에서 <b>github.com/settings/installations</b>를 엽니다. 처음이면 버셀 연결 중에 뜨는 <b>Install Vercel</b> 화면이 이 단계입니다.</li>
+            <li><b>Vercel</b> 옆 <b>Configure</b>.</li>
+            <li><b>Repository access</b>에서
+              <ul><li><b>All repositories</b>: 앞으로 만드는 저장소까지 모두 허락. <b>한 번만 하면 끝</b>(연습용 계정 추천).</li>
+              <li><b>Only select repositories</b> → <b>Select repositories</b>에서 내 저장소 추가: 새 저장소를 만들 때마다 이 단계를 다시 합니다.</li></ul></li>
+            <li>초록 <b>Save</b>(처음이면 Install). 메일 코드를 물으면 입력.</li>
+            <li>클로드 코드에 "했어, 다시 연결해 줘"를 보냅니다(버셀 CLI로 할 때).</li>
+          </ol>
+        </div>
+        <figure><img class="shot" src="gh_vercel_access.jpg" alt="깃허브 버셀 앱 설정의 Repository access, All repositories와 Only select repositories"><p class="cap"><b>All repositories</b>면 한 번으로 끝 · <b>Only select</b>면 저장소마다 추가</p></figure>
+      </div>
+      <details class="fold"><summary>왜 클로드가 못 하나요? (클로드가 "직접 눌러 주세요"라고 할 때)</summary><div>
+        <ul><li>출입증 발급은 깃허브 <b>웹 화면</b>에서만 됩니다. 클로드가 한 깃허브 로그인(gh)이나 버셀 로그인으로는 대신할 수 없습니다.</li>
+        <li>클로드는 평소 브라우저를 <b>보기만</b> 하고 누를 수 없고, 클로드 앱 오른쪽 창(내장 브라우저)은 깃허브에 <b>로그인이 안 돼</b> 있습니다.</li>
+        <li>그래서 위 순서대로 내가 한 번 눌러 주면 됩니다. 오른쪽 창에 깃허브 로그인을 해 두면 다음부터는 클로드가 그 창에서 대신 누를 수도 있습니다(공용 PC라면 수업 끝에 로그아웃).</li></ul>
+      </div></details>
+      <details class="fold warn"><summary>All repositories를 고를 때 알아 둘 것</summary><div>버셀이 내 깃허브의 <b>모든 저장소(비공개 포함)</b>를 볼 수 있게 됩니다. 연습용 공개 저장소뿐인 계정이면 편한 쪽이 낫고, 비공개 자료가 많은 계정이면 Only select를 쓰고 버셀 2단계 인증을 켜 두는 것이 안전합니다.</div></details>
+    </div>
+
     <div class="card wide" id="s4-vercel"><h3>④ 버셀 연결</h3>
       <div class="grid">
         <div>
@@ -741,7 +771,7 @@ details.fold.warn>summary{color:var(--warn-ink)}
 ② 프로젝트 이름은 <span data-v="name"></span>-folder로 하고, 깃허브의 <span data-v="name"></span>-folder 저장소와 연결해서 앞으로 푸시하면 자동으로 배포되게 해 줘. 연결에 깃허브 쪽 허락이 필요하면 내가 할 일을 알려 줘.
 ③ 운영(Production) 배포까지 하고 주소를 알려 줘.
 중간에 질문이 나오면 기본값으로 하되, 무엇을 골랐는지 알려 줘.</pre></div>
-        <p><b>내가 하는 일</b>: 클로드가 준 링크 열기 → <b>Allow Access</b> → 메일 코드(Send Code → 6자리) → <b>Device Authorized</b>. 그리고 클로드가 "깃허브 연결이 거절됐다"고 하면, 위 「목록에 내 저장소가 안 보여요」처럼 깃허브의 버셀 앱 설정에서 내 저장소를 추가하고 Save → 클로드에게 "마쳤어, 다시 연결해 줘".</p>
+        <p><b>내가 하는 일</b>: 클로드가 준 링크 열기 → <b>Allow Access</b> → 메일 코드(Send Code → 6자리) → <b>Device Authorized</b>. 그리고 클로드가 "깃허브 연결이 거절됐다 / 허락이 필요하다"고 멈추면 <b>정상</b>입니다. 위 「버셀이 내 깃허브 저장소를 볼 수 있게 허락하기」를 내가 하고 → 클로드에게 "했어, 다시 연결해 줘".</p>
         <div class="shots">
           <figure><img class="shot" src="node_install.jpg" alt="클로드 코드가 Node.js를 설치하고 버전을 알려 준 화면"><p class="cap">Node.js 설치 끝 (node · npm 버전)</p></figure>
           <figure><img class="shot" src="v_cli_code.jpg" alt="클로드가 버셀 로그인 코드와 주소를 알려 준 화면"><p class="cap">클로드가 <b>버셀 로그인 주소</b>를 알려 줌</p></figure>
@@ -1043,7 +1073,7 @@ details.fold.warn>summary{color:var(--warn-ink)}
     </div>
     <div class="card" id="s7-vercel"><h3>④ 버셀 연결 → ⑤ 주소 (나)</h3>
       <ol class="steps-list">
-        <li><a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a> → 목록에서 <span class="nm"><span data-v="name"></span>-flower</span> <b>Import</b> (없으면 검색 → <b>Configure GitHub App</b>으로 저장소 추가, STEP 4 ④와 같음).</li>
+        <li><a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a> → 목록에서 <span class="nm"><span data-v="name"></span>-flower</span> <b>Import</b> (없으면 STEP 4 「버셀이 내 깃허브 저장소를 볼 수 있게 허락하기」. All repositories로 해 뒀다면 바로 보입니다).</li>
         <li>Preset <b>Other</b> 확인 → <b>Deploy</b> → 메일 코드를 물으면 입력.</li>
         <li><b>Domains</b>의 <code>○○.vercel.app</code>이 내 꽃집 주소입니다. 휴대폰으로도 열어 봅니다(크롬 공유 → QR).</li>
       </ol>
