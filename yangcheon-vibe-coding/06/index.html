@@ -589,10 +589,10 @@ details.fold.warn>summary{color:var(--warn-ink)}
             <li><a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a> 에 들어갑니다.
               <ul class="mini"><li>처음이면 <b>Continue with GitHub</b>로 가입하고, 깃허브 화면에서 <b>Authorize Vercel</b>.</li>
               <li>지난번에 드롭으로 쓴 버셀 계정이 있으면 그 계정 그대로 씁니다. "Import Git Repository" 아래 <b>GitHub</b> 버튼을 눌러 깃허브를 연결합니다.</li></ul></li>
-            <li>목록에 <span class="nm"><span data-v="name"></span>-folder</span>가 없으면 <b>Install</b>(또는 Adjust GitHub App Permissions) → 깃허브 화면에서 <b>Only select repositories</b> → 내 저장소 선택 → <b>Install</b>.</li>
+            <li>목록에 <span class="nm"><span data-v="name"></span>-folder</span>가 없으면 오른쪽 검색칸에 이름을 칩니다. "No Results Found" 아래 <b>Configure GitHub App</b>(처음이면 <b>Install</b>)을 누릅니다 → 새 창의 깃허브 화면에서 <b>Only select repositories</b> → <b>Select repositories</b>에서 내 저장소 선택 → <b>Save</b>(처음이면 Install). 버셀 화면으로 돌아오면 목록에 생깁니다.</li>
             <li><span class="nm"><span data-v="name"></span>-folder</span> 옆의 <b>Import</b>를 누릅니다.</li>
             <li>New Project 화면에서 Application Preset이 <b>Other</b>인지 확인하고, 나머지는 그대로 <b>Deploy</b>.</li>
-            <li>"Verify Your Identity"가 나오면 <b>Send Code</b> → 메일로 온 6자리 숫자를 넣습니다(처음 한 번).</li>
+            <li>"Verify Your Identity"가 나오면 <b>Send Code</b> → 메일로 온 6자리 숫자를 넣고 <b>Verify Code</b>. 처음뿐 아니라 새 프로젝트를 만들 때마다 물을 수 있습니다.</li>
             <li>"Deployed to Production"(또는 Congratulations) 화면에서 사이트 그림을 누르면 내 홈페이지가 열립니다.</li>
             <li>프로젝트 화면 <b>Domains</b>에 적힌 <code>○○.vercel.app</code>이 내 주소입니다.</li>
           </ol>
@@ -609,7 +609,13 @@ details.fold.warn>summary{color:var(--warn-ink)}
         <figure><img class="shot" src="v_domains.jpg" alt="버셀 프로젝트 화면의 Domains 주소"><p class="cap"><b>Domains</b>가 내 주소</p></figure>
       </div>
       <details class="fold"><summary>막힐 때: 주소 뒤에 이상한 글자가 붙었어요</summary><div>같은 이름의 주소를 이미 누가 쓰고 있으면 버셀이 뒤에 아무 단어를 붙입니다(예: milldam-folder-<b>ashen</b>.vercel.app). 정상입니다. 이름을 바꾸고 싶으면 프로젝트 → Settings → Domains에서 <b>Edit</b>로 <code>○○.vercel.app</code> 앞부분을 바꿀 수 있습니다(비어 있는 이름만).</div></details>
-      <details class="fold"><summary>막힐 때: 목록에 내 저장소가 안 보여요</summary><div>버셀이 깃허브에서 볼 수 있는 저장소를 제한해 둔 경우입니다. 목록 아래 <b>Adjust GitHub App Permissions</b> → Only select repositories에 내 저장소를 추가 → <b>Save</b>. 깃허브 화면에서 비밀번호나 메일 코드를 물으면(Confirm access) 내 깃허브 비밀번호나 메일로 온 코드를 넣습니다.</div></details>
+      <details class="fold"><summary>막힐 때: 목록에 내 저장소가 안 보여요</summary><div>
+        <p>버셀이 깃허브에서 볼 수 있는 저장소를 골라 둔 경우입니다. 검색칸에 이름을 치면 나오는 <b>Configure GitHub App</b>을 누릅니다.</p>
+        <figure><img class="shot" src="v_configure.jpg" alt="버셀 검색 결과 없음과 Configure GitHub App 버튼"><p class="cap">No Results Found → <b>Configure GitHub App</b></p></figure>
+        <ul><li>깃허브 화면은 <b>새 창</b>으로 열립니다. 안 보이면 작업 표시줄에서 찾습니다.</li>
+        <li>깃허브가 <b>Confirm access</b>를 물으면 <b>Verify via email</b> → 메일로 온 숫자를 넣습니다.</li>
+        <li>Repository access에서 <b>Select repositories</b> → 내 저장소 → 아래 초록 <b>Save</b>.</li></ul>
+      </div></details>
     </div>
 
     <div class="card" id="s4-site"><h3>⑤ 내 홈페이지 열기</h3>
@@ -691,7 +697,7 @@ details.fold.warn>summary{color:var(--warn-ink)}
           <ol class="steps-list">
             <li><a href="https://app.netlify.com/start" target="_blank" rel="noopener">app.netlify.com</a> 에 들어가 <b>Continue with GitHub</b>로 가입·로그인합니다.</li>
             <li>"Let's create your new project" 화면 아래 <b>Import a Git repository</b>의 <b>GitHub</b> 버튼을 누릅니다. (이미 쓰던 계정이면 <b>Add new project</b> → <b>Import an existing project</b> → GitHub.)</li>
-            <li>깃허브 "Install Netlify" 창이 뜹니다. <b>Only select repositories</b> → <b>Select repositories</b>에서 <span class="nm"><span data-v="name"></span>-onefile</span>을 고르고 → <b>Install</b>.</li>
+            <li>처음이면 깃허브 "Install Netlify" 창이 뜹니다. <b>Only select repositories</b> → <b>Select repositories</b>에서 <span class="nm"><span data-v="name"></span>-onefile</span>을 고르고 → <b>Install</b>.<br>이미 네트리파이를 써 본 계정이면 목록에 내 저장소가 없을 수 있습니다. 아래 <b>Configure the Netlify app on GitHub</b>를 눌러 같은 방법으로 저장소를 추가하고 <b>Save</b>합니다(메일 코드를 물을 수 있음).</li>
             <li>네트리파이로 돌아와 목록에서 <span class="nm"><span data-v="name"></span>-onefile</span>을 누릅니다.</li>
             <li><b>Project name</b> 칸에 <code><span data-v="name"></span>-onefile</code> 을 넣습니다. 아래 초록 글씨(available)가 나오면 이 이름이 주소가 됩니다.</li>
             <li>나머지는 그대로 두고 맨 아래 <b>Deploy</b>를 누릅니다.</li>
@@ -715,14 +721,15 @@ details.fold.warn>summary{color:var(--warn-ink)}
       <p>배포가 끝나도 이름 옆에 <b>🔒 Private</b>가 붙어 있으면 나만 볼 수 있는 상태입니다. 다른 사람이 열면 로그인 화면이 나옵니다.</p>
       <ol class="steps-list">
         <li>프로젝트 화면의 파란 <b>Make public</b> 버튼을 누릅니다.</li>
-        <li>확인 창이 나오면 공개(public)를 누릅니다.</li>
+        <li>창이 뜨면 <b>Public · Anyone on the internet</b>인지 보고 다시 파란 <b>Make public</b>을 누릅니다.</li>
         <li>Private 표시가 사라지면 초록 주소 <code>○○.netlify.app</code>을 눌러 엽니다.</li>
       </ol>
       <figure><img class="shot" src="n_private.jpg" alt="네트리파이 배포 완료, Private 표시와 Make public 버튼"><p class="cap">🔒 Private → <b>Make public</b></p></figure>
+      <figure style="margin-top:.6rem"><img class="shot" src="n_makepublic.jpg" alt="Make public 확인 창, Public Anyone on the internet"><p class="cap">확인 창에서 한 번 더 <b>Make public</b></p></figure>
     </div>
     <div class="card" id="s5-site"><h3>⑥ 내 홈페이지 열기</h3>
       <figure><img class="shot" src="n_site.jpg" alt="네트리파이 주소로 연 홈페이지"><p class="cap">버셀 쪽과 똑같은 모습. 사진은 html 안의 글자에서 나옵니다</p></figure>
-      <p>휴대폰으로도 열어 봅니다(크롬 <b>공유 → QR 코드</b>).</p>
+      <p>휴대폰으로도 열어 봅니다(크롬 <b>공유 → QR 코드</b>). 무료 플랜은 오른쪽 아래에 작은 <b>Powered by Netlify</b> 표시가 붙습니다.</p>
       <details class="fold"><summary>고치고 싶으면?</summary><div>
         <p>클로드 코드로 한파일/index.html을 다시 만든 뒤, 깃허브 저장소 화면 <b>Add file</b> → <b>Upload files</b>로 같은 이름 index.html을 다시 끌어다 놓고 커밋합니다. 같은 이름이면 덮어쓰고, 네트리파이가 자동으로 다시 배포합니다.</p>
       </div></details>
@@ -775,7 +782,7 @@ details.fold.warn>summary{color:var(--warn-ink)}
       <ol class="steps-list">
         <li>목록에서 STEP 4 ⑥에서 만든 <b>"○번: 아래쪽에 사진 출처 추가"</b>를 누릅니다.</li>
         <li><b>1 file changed</b>와 함께 바뀐 줄이 나옵니다. <b style="color:#8A2F2F">빨간 줄(−)</b>은 지운 줄, <b style="color:#2F5A3A">초록 줄(+)</b>은 새로 쓴 줄입니다.</li>
-        <li>"사진: Pexels"가 초록 줄에 들어 있는지 찾아봅니다.</li>
+        <li>내가 고친 글자가 초록 줄에 들어 있는지 찾아봅니다. 오른쪽에 "Customizable line height" 같은 안내 상자가 뜨면 <b>Dismiss</b>로 닫습니다.</li>
       </ol>
       <figure><img class="shot" src="gh_diff.jpg" alt="깃허브 커밋 상세, 빨간 줄과 초록 줄"><p class="cap">빨강 = 이전, 초록 = 이후</p></figure>
     </div>
