@@ -76,6 +76,7 @@ https://jaycobbnate.github.io/kimedukr-lessons/<과정 폴더>/<차시>/
 - [yangcheon-vibe-coding/03](yangcheon-vibe-coding/03/) — 😊 수업 > [양천]비개발자도 도전하는 AI 바이브 코딩 > 3차시 도구 안에 AI를 넣고, 내 위키를 깃허브에
 - [yangcheon-vibe-coding/04](yangcheon-vibe-coding/04/) — 😊 수업 > [양천]비개발자도 도전하는 AI 바이브 코딩 > 4차시 코드 먼저 vs 디자인 먼저, 내 홈페이지 만들기
 - [yangcheon-vibe-coding/05](yangcheon-vibe-coding/05/) — 😊 수업 > [양천]비개발자도 도전하는 AI 바이브 코딩 > 5차시 저장하고, 되돌리고, 인터넷에 올리기
+- [yangcheon-vibe-coding/06](yangcheon-vibe-coding/06/) — 😊 수업 > [양천]비개발자도 도전하는 AI 바이브 코딩 > 6차시 깃허브에 올리고, 인터넷 주소 받기
 - [yangcheon-vibe-coding/git-basics](yangcheon-vibe-coding/git-basics/) — 😊 수업 > [양천]비개발자도 도전하는 AI 바이브 코딩 > 깃(Git)과 깃허브(GitHub), 3분 정리
 
 ### yangcheon-chatgpt-image
