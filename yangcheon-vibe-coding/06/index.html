@@ -873,6 +873,23 @@ details.fold.warn>summary{color:var(--warn-ink)}
     <div class="card" id="s5-site"><h3>⑥ 내 홈페이지 열기</h3>
       <figure><img class="shot" src="n_site.jpg" alt="네트리파이 주소로 연 홈페이지"><p class="cap">버셀 쪽과 똑같은 모습. 사진은 html 안의 글자에서 나옵니다</p></figure>
       <p>휴대폰으로도 열어 봅니다(크롬 <b>공유 → QR 코드</b>). 무료 플랜은 오른쪽 아래에 작은 <b>Powered by Netlify</b> 표시가 붙습니다.</p>
+      <details class="fold more"><summary>한 걸음 더: 네트리파이도 클로드에게 맡기기 (네트리파이 CLI)</summary><div>
+        <p>네트리파이도 CLI가 있어서, 클로드 코드가 한 파일 만들기부터 사이트 만들기·배포까지 합니다. 깃허브를 거치지 않고 <b>한파일 폴더를 바로 올리는</b> 방식이라 깃허브 쪽 허락이 필요 없습니다. Node.js가 먼저 있어야 합니다(STEP 4 버셀 CLI 참고).</p>
+        <div class="prompt"><div class="ph">네트리파이에 바로 올리기 <span class="model">소넷</span><button class="copy" type="button">복사</button></div><pre>네트리파이 CLI(npx netlify-cli)로 한 파일 홈페이지를 올려 줘.
+① 이 폴더에 '한파일/index.html'이 없으면, images 폴더의 사진을 모두 base64로 넣은 한 파일짜리 홈페이지를 '한파일' 폴더에 index.html로 먼저 만들어 줘(커밋하지 마).
+② 네트리파이 로그인이 필요하면 브라우저 로그인 방식으로 네가 실행하고, 허락할 주소를 크게 알려 준 뒤 기다려 줘.
+③ 새 사이트 이름은 <span data-v="name"></span>-onefile로 만들고, 한파일 폴더를 운영(--prod)으로 배포한 뒤 주소를 알려 줘.
+④ 사이트가 비공개(Private)로 만들어졌는지 확인해서 알려 줘.</pre></div>
+        <p><b>내가 하는 일</b>: 클로드가 준 「네트리파이 로그인 허락하기」 링크 → <b>Authorize</b> 한 번(메일 코드 없음). 배포가 끝나면 사이트가 <b>Private</b>로 만들어지므로, 클로드가 알려 준 프로젝트 화면에서 <b>Make public</b> → 확인 창에서 다시 <b>Make public</b>.</p>
+        <div class="shots">
+          <figure><img class="shot" src="n_cli_link.jpg" alt="클로드가 네트리파이 로그인 허락 링크를 알려 준 화면"><p class="cap">클로드가 준 <b>로그인 허락</b> 링크</p></figure>
+          <figure><img class="shot" src="n_cli_authorize.jpg" alt="Log in to the Netlify CLI, Authorize 버튼"><p class="cap"><b>Authorize</b></p></figure>
+          <figure><img class="shot" src="n_cli_done.jpg" alt="클로드가 배포 주소와 비공개 여부를 알려 준 화면"><p class="cap">배포 완료 · <b>비공개(Private)</b>로 만들어짐</p></figure>
+          <figure><img class="shot" src="n_cli_private.jpg" alt="네트리파이 프로젝트 화면의 Private 표시와 Make public 버튼"><p class="cap">프로젝트 화면에서 <b>Make public</b></p></figure>
+        </div>
+        <ul class="mini"><li>이 방식은 깃허브와 연결되지 않습니다. 고친 뒤에는 클로드에게 "한파일 다시 만들어서 네트리파이에 다시 배포해 줘"라고 합니다.</li>
+        <li>배포할 때 <code>netlify.toml</code>(네트리파이 설정 파일)이 함께 올라갈 수 있습니다. 정상입니다.</li></ul>
+      </div></details>
       <details class="fold"><summary>고치고 싶으면?</summary><div>
         <p>클로드 코드로 한파일/index.html을 다시 만든 뒤, 깃허브 저장소 화면 <b>Add file</b> → <b>Upload files</b>로 같은 이름 index.html을 다시 끌어다 놓고 커밋합니다. 같은 이름이면 덮어쓰고, 네트리파이가 자동으로 다시 배포합니다.</p>
       </div></details>
