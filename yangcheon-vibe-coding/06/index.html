@@ -232,11 +232,19 @@ details.fold.warn>summary{color:var(--warn-ink)}
 
     <div class="card wide" id="s0-check"><h3>시작 전 확인: 내 폴더와 커밋 번호</h3>
       <p>클로드 앱 → <b>코드</b> 탭 → 입력창 아래 폴더 이름을 눌러 지난 시간에 쓴 <b>내홈페이지</b> 폴더를 고릅니다. 그리고 아래를 보냅니다.</p>
-      <div class="prompt"><div class="ph">커밋 목록 확인 <span class="model">소넷</span><button class="copy" type="button">복사</button></div><pre>커밋 목록 보여 줘</pre></div>
-      <figure><img class="shot" src="cc_commits.jpg" alt="클로드 코드가 보여 준 커밋 목록 표: 2번, 3번, 5번, 6번"><p class="cap">예시: 커밋 4개가 최신순으로 나옵니다. 내 화면은 번호와 메시지가 다릅니다</p></figure>
-      <p>목록에 "1번, 2번, 3번…"처럼 지난 시간에 남긴 커밋이 보이면 준비 끝입니다. <b>내 마지막 번호</b>를 기억해 두세요. 오늘 새 커밋은 그다음 번호로 이어서 붙입니다.</p>
-      <details class="fold"><summary>막힐 때: "깃 저장소가 아니다"라고 나와요</summary><div>
-        <p>지난 시간에 깃을 시작하지 못했거나 다른 폴더를 고른 경우입니다. 폴더를 다시 확인하고, 그래도 없으면 아래를 보내 지금 모습을 1번으로 저장합니다.</p>
+      <div class="prompt"><div class="ph">내 폴더 상태 확인 <span class="model">소넷</span><button class="copy" type="button">복사</button></div><pre>이 폴더의 깃 상태를 알려 줘. ① 커밋 목록 ② 연결된 깃허브 주소가 있는지 ③ 아직 커밋 안 한 변경이 있는지. 아무것도 바꾸지 말고 알려만 줘.</pre></div>
+      <figure><img class="shot" src="cc_commits.jpg" alt="클로드 코드가 보여 준 커밋 목록 표: 2번, 3번, 5번, 6번"><p class="cap">예시: 커밋 목록 부분. 커밋이 최신순으로 나옵니다. 내 화면은 번호와 메시지가 다릅니다</p></figure>
+      <p>목록에 "1번, 2번, 3번…"처럼 지난 시간에 남긴 커밋이 보이면 됩니다. <b>내 마지막 번호</b>를 기억해 두세요. 오늘 새 커밋은 그다음 번호로 이어서 붙입니다.</p>
+      <table>
+        <tr><th>클로드의 대답</th><th>할 일</th></tr>
+        <tr><td>커밋 목록이 있고, 깃허브 주소 없음, 안 한 변경 없음</td><td><b>그대로 STEP 3으로.</b> 지난 시간에 오신 분 대부분이 이 경우입니다</td></tr>
+        <tr><td>"커밋 안 한 변경이 있다"</td><td>지난 시간 마지막에 고친 것이 아직 저장 전입니다. 아래 <b>먼저 커밋하기</b>를 보낸 뒤 STEP 3으로</td></tr>
+        <tr><td>"깃허브 주소가 이미 연결돼 있다"</td><td>집에서 미리 깃허브에 올린 경우입니다. STEP 4에서 <b>①②를 건너뛰고</b> "깃허브에 푸시해 줘"만 보냅니다. 버셀도 연결했다면 ④도 건너뜁니다</td></tr>
+        <tr><td>"깃 저장소가 아니다" / 폴더가 없다</td><td>아래 「지난 시간 폴더가 없는 분」 카드로</td></tr>
+      </table>
+      <div class="prompt"><div class="ph">먼저 커밋하기 <span class="model">소넷</span><button class="copy" type="button">복사</button></div><pre>지금 바뀐 것을 지금까지 커밋 번호에 이어서 "○번: 지난 시간 마지막 수정 저장"으로 커밋하고, 커밋 목록 보여 줘.</pre></div>
+      <details class="fold"><summary>막힐 때: 홈페이지는 있는데 "깃 저장소가 아니다"라고 나와요</summary><div>
+        <p>다른 폴더를 고른 경우가 많습니다. 입력창 아래 폴더 이름을 눌러 <b>내홈페이지</b> 폴더가 맞는지 다시 고릅니다. 맞는데도 그렇다면 지난 시간에 깃을 시작하지 못한 것이니, 아래를 보내 지금 모습을 1번으로 저장합니다.</p>
         <div class="prompt"><div class="ph">깃 시작 <span class="model">소넷</span><button class="copy" type="button">복사</button></div><pre>이 폴더에서 깃을 시작하고, 지금 있는 파일을 전부 "1번: 지금 모습 저장"으로 커밋해 줘. 커밋할 때 이름은 <span data-v="name"></span>, 이메일은 <span data-v="name"></span>@example.com 으로 해 줘.</pre></div>
       </div></details>
       <details class="fold"><summary>입력창 위에 "자동 압축 기본값은 토큰 40만개" 안내가 떠요</summary><div>
@@ -247,7 +255,8 @@ details.fold.warn>summary{color:var(--warn-ink)}
       <details class="fold"><summary>막힐 때: "git이 설치되어 있지 않다"고 나와요</summary><div>집 PC나 새 PC라면 깃이 없을 수 있습니다. <b>STEP 2 깃 설치</b>를 먼저 하고 돌아오세요.</div></details>
     </div>
 
-    <div class="card wide" id="s0-missed"><h3>지난 시간에 못 오신 분: 연습 폴더 받아서 시작하기</h3>
+    <div class="card wide" id="s0-missed"><h3>지난 시간 폴더가 없는 분: 연습 폴더 받아서 시작하기</h3>
+      <div class="box warn"><b class="t">지난 시간 내 폴더가 있는 분은 받지 마세요</b>이 카드는 지난 시간에 결석했거나, 컴퓨터가 바뀌어 내 폴더가 없는 분만 합니다. 이미 있는 폴더는 그대로 쓰세요. 받은 폴더는 다른 이름(naehomepage) 안에 따로 풀리므로 기존 폴더를 덮어쓰지는 않습니다.</div>
       <p class="one">내 홈페이지 폴더가 없어도 괜찮습니다. 연습용 빵집 홈페이지 「밀담」을 받아서 커밋 1번을 만들면 오늘 내용을 똑같이 따라 할 수 있습니다.</p>
       <div class="grid">
         <div>
@@ -560,7 +569,7 @@ details.fold.warn>summary{color:var(--warn-ink)}
     </div>
 
     <div class="card wide" id="s4-push"><h3>② 푸시: 깃허브로 올리기</h3>
-      <div class="prompt"><div class="ph">푸시 프롬프트 <span class="model">소넷</span><button class="copy" type="button">복사</button></div><pre>이 폴더의 깃 기록을 아래 깃허브 저장소에 올려(푸시) 줘. 로그인 창이 뜨면 내가 로그인할 테니 기다려 줘. 다 올리면 깃허브에 커밋이 몇 개 올라갔는지 알려 줘.
+      <div class="prompt"><div class="ph">푸시 프롬프트 <span class="model">소넷</span><button class="copy" type="button">복사</button></div><pre>이 폴더의 깃 기록을 아래 깃허브 저장소에 올려(푸시) 줘. 이미 다른 깃허브 주소가 연결돼 있으면 바꾸지 말고 알려만 줘. 로그인 창이 뜨면 내가 로그인할 테니 기다려 줘. 다 올리면 깃허브에 커밋이 몇 개 올라갔는지 알려 줘.
 저장소 주소: </pre></div>
       <div class="box warn"><b class="t">보내기 전에: 주소 붙여 넣기</b>복사해서 클로드 입력창에 붙여 넣은 뒤, 맨 끝 "저장소 주소:" 뒤에 ①에서 복사한 내 주소를 <b>Ctrl+V</b>로 붙여 넣고 보냅니다.</div>
       <p><b>처음 한 번은 깃허브 로그인 창이 뜹니다.</b></p>
