@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캡컷 · 사진 속 사진 무한 줌아웃</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--line:#e4e6ec;--ink:#1d2433;--sub:#5b6476;--ac:#6d3fd8;--ac2:#f3eefe;--ac3:#dccff8;
+--set:#eef4ff;--setl:#cfdcf7;--warn:#fff1f0;--warnl:#f6cfcb;--more:#eef8f2;--morel:#c5e6d1;--stuck:#f7f5ff;--stuckl:#ddd5f5;--fs:20px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all}
+a{color:var(--ac)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.97);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 20px;max-width:1400px;margin:0 auto}
+.bar h1{font-size:.95rem;margin:0;flex:1;font-weight:800}
+.bar h1 small{color:var(--sub);font-weight:600;margin-left:8px}
+.fsb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-size:.8rem;cursor:pointer;color:var(--ink)}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 10px;max-width:1400px;margin:0 auto;scrollbar-width:thin}
+#tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-size:.78rem;cursor:pointer;color:var(--sub);font-weight:700}
+#tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:1400px;margin:0 auto;padding:22px 20px 40px}
+.step{display:none}.step.on{display:block}
+.step-head{margin-bottom:18px}
+.step-head .no{color:var(--ac);font-weight:800;font-size:.8rem;letter-spacing:.03em}
+.step-head h2{margin:2px 0 6px;font-size:1.5rem;line-height:1.35}
+.step-head p{margin:0;color:var(--sub)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
+.side{position:sticky;top:120px}
+.sidebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.sidebox b{font-size:.75rem;color:var(--ac);margin-bottom:4px}
+.sidebox a{font-size:.75rem;color:var(--sub);text-decoration:none;padding:5px 8px;border-radius:8px;line-height:1.4}
+.sidebox a:hover{background:var(--ac2);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;scroll-margin-top:130px}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 12px;font-size:1.08rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h3 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:.8rem;flex:0 0 auto}
+.kind{font-size:.68rem;font-weight:800;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub);background:#fafafa}
+.kind.learn{background:var(--set);border-color:var(--setl);color:#2456b8}
+.kind.do{background:var(--ac2);border-color:var(--ac3);color:var(--ac)}
+.tag{font-size:.68rem;font-weight:800;padding:2px 10px;border-radius:999px;background:#f2f3f6;color:var(--sub)}
+.tag.must{background:#e8f0ff;color:#2456b8}
+.tag.opt{background:var(--more);color:#25834d}
+.tag.pro{background:#f6efff;color:#7a3ff0}
+.tag.free{background:#ecf8f0;color:#25834d}
+ol,ul{padding-left:1.3em;margin:8px 0}
+li{margin:5px 0}
+.box{border:1px solid;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.92rem}
+.box .t{display:block;margin-bottom:4px}
+.box.set{background:var(--set);border-color:var(--setl)}
+.box.warn{background:var(--warn);border-color:var(--warnl)}
+.box.more{background:var(--more);border-color:var(--morel)}
+.box.stuck{background:var(--stuck);border-color:var(--stuckl)}
+.svgbox{background:#fcfcfd;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.svgbox svg{display:block;width:100%;height:auto}
+.cap{color:var(--sub);font-size:.82rem;margin:6px 0 0}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 7px;font-size:.8em;background:#fff;font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f7f7fa;font-weight:800}
+table.nums td,table.nums th{text-align:center}
+.prompt{position:relative;background:#f7f5ff;border:1px dashed var(--ac3);border-radius:12px;padding:14px 90px 14px 16px;font-size:.92rem;margin:10px 0}
+.cp{position:absolute;right:10px;top:10px;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:8px;padding:3px 12px;font-size:.75rem;cursor:pointer;font-weight:700}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.dlb{display:flex;flex-direction:column;gap:2px;border:1px solid var(--ac3);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fff}
+.dlb:hover{background:var(--ac2)}
+.dlb b{color:var(--ac);font-size:.9rem}
+.dlb span{font-size:.72rem;color:var(--sub)}
+.goals{counter-reset:g;list-style:none;padding:0}
+.goals li{counter-increment:g;padding-left:44px;position:relative;margin:10px 0}
+.goals li::before{content:counter(g);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.nav-btn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.nav-btn button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 20px;font-size:.85rem;cursor:pointer;color:var(--ink);font-weight:700}
+.nav-btn button.go{background:var(--ac);border-color:var(--ac);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;margin:6px 0}
+.check li{list-style:none;margin-left:-1.3em}
+.check li::before{content:"☐ ";color:var(--ac);font-weight:800}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}.side{display:none}.grid{grid-template-columns:1fr}.dl{grid-template-columns:1fr}}
+@media (max-width:600px){:root{--fs:18px}.card{padding:18px 16px}.bar{padding:10px 16px}#tabs{padding:0 16px 10px}main{padding:18px 16px 36px}}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.shots.one{grid-template-columns:1fr}.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}.shots figure{margin:0}.shots img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}.shots figcaption{font-size:.78rem;color:var(--sub);margin-top:6px}@media (max-width:600px){.shots,.shots.three{grid-template-columns:1fr}}
+.shot{margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1d1f24;text-align:center}
+.shot img{max-width:100%;display:block;margin:0 auto;cursor:zoom-in}
+.do-only .card h3 .kind.learn{display:none}
+.must-later{font-size:.68rem;font-weight:800;padding:2px 10px;border-radius:999px;background:#fff4e5;color:#b25e00}
+.goal{background:var(--ac2);border:1px solid var(--ac3);border-radius:12px;padding:10px 16px;margin:0 0 14px;font-size:.92rem}
+details.box summary{cursor:pointer;list-style:revert}details.box[open] summary{margin-bottom:6px}</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <h1>사진 속 사진 무한 줌아웃<small>캡컷으로 사진 여러 장을 서로의 안에 숨기기</small></h1>
+    <div class="fsb"><button id="fsm" aria-label="글자 작게">가-</button> <button id="fsp" aria-label="글자 크게">가+</button></div>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+
+<!-- STEP 0 -->
+<section class="step" data-title="STEP 0 무엇을 만드나">
+  <div class="step-head"><div class="no">STEP 0</div><h2>무엇을 만드나</h2><p>사진 한 장이 점점 작아지면서 다음 사진 속 작은 조각이 되고, 그게 또 다음 사진 속으로 들어가는 영상입니다.</p></div>
+  <div class="layout"><div class="grid">
+
+    <div class="card wide" id="s0-goal">
+      <h3><span class="n">1</span>학습 목표 <span class="kind learn">설명</span></h3>
+      <ul class="goals">
+        <li>색이 이어지는 사진 여러 장을 고르고, 사진마다 <b>앞 사진을 숨길 자리</b>를 찾을 수 있다.</li>
+        <li>캡컷에서 사진 두 장을 <b>위아래 두 층</b>으로 쌓고, 두 층에 <b>키프레임</b>(움직임 시작·끝 표시)을 걸어 줌아웃을 만들 수 있다.</li>
+        <li><b>마스크·페더</b>(가장자리 흐림)로 숨긴 사진의 테두리를 없애고, <b>이즈아웃</b>(천천히 멈추는 움직임)과 <b>흔들림 효과</b>로 손맛을 더할 수 있다.</li>
+        <li>완성 영상을 <b>내보내기</b>로 저장할 수 있다.</li>
+      </ul>
+    </div>
+
+    <div class="card" id="s0-demo">
+      <h3><span class="n">2</span>완성 예시 (사진 4장) <span class="kind learn">설명</span></h3>
+      <video src="demo.mp4" poster="img01.jpg" controls loop muted playsinline style="width:100%;max-width:340px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)"></video>
+      <p class="cap">캡컷 데스크톱으로 직접 만든 시연본입니다. 사진 4장, 줌아웃 3번.</p>
+    </div>
+
+    <div class="card" id="s0-idea">
+      <h3><span class="n">3</span>원리는 딱 하나 <span class="kind learn">설명</span></h3>
+      <div class="svgbox"><svg viewBox="0 0 460 300" role="img" aria-label="두 층 원리">
+        <g font-family="inherit" text-anchor="middle">
+          <text x="115" y="22" font-size="15" font-weight="800" fill="#6d3fd8">시작할 때</text>
+          <rect x="40" y="35" width="150" height="230" rx="10" fill="#eef4ff" stroke="#cfdcf7"/>
+          <text x="115" y="140" font-size="15" font-weight="800">숨긴 사진</text><text x="115" y="162" font-size="13" fill="#5b6476">화면 꽉 (100%)</text>
+          <text x="115" y="250" font-size="12" fill="#5b6476">바깥 사진은 10배 확대돼 뒤에 숨음</text>
+          <line x1="205" y1="150" x2="255" y2="150" stroke="#9aa3b2" stroke-width="3"/><path d="M250 142 L262 150 L250 158" fill="none" stroke="#9aa3b2" stroke-width="3"/>
+          <text x="345" y="22" font-size="15" font-weight="800" fill="#6d3fd8">끝날 때</text>
+          <rect x="270" y="35" width="150" height="230" rx="10" fill="#f3eefe" stroke="#dccff8"/>
+          <text x="345" y="95" font-size="15" font-weight="800">바깥 사진</text><text x="345" y="117" font-size="13" fill="#5b6476">원래 크기 (100%)</text>
+          <rect x="325" y="160" width="28" height="44" rx="4" fill="#eef4ff" stroke="#6d3fd8" stroke-width="2"/>
+          <text x="345" y="232" font-size="12" fill="#5b6476">숨긴 사진은 10% 조각</text>
+        </g></svg></div>
+      <p>두 사진이 <b>한 덩어리처럼 같이 작아지게</b> 숫자를 맞추는 게 전부입니다. 이걸 사진 쌍마다 반복합니다.</p>
+    </div>
+
+    <div class="card wide" id="s0-flow">
+      <h3><span class="n">4</span>전체 흐름 <span class="kind learn">설명</span></h3>
+      <div class="svgbox"><svg viewBox="0 0 1000 130" role="img" aria-label="전체 흐름">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#9aa3b2" stroke-width="1.6"/></marker></defs>
+        <g font-family="inherit" text-anchor="middle" font-size="14">
+          <rect x="5" y="25" width="110" height="80" rx="12" fill="#eef8f2" stroke="#c5e6d1"/><text x="60" y="55" fill="#25834d" font-weight="700">STEP 1</text><text x="60" y="80" font-weight="800">사진 고르기</text>
+          <line x1="117" y1="65" x2="133" y2="65" stroke="#9aa3b2" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="135" y="25" width="110" height="80" rx="12" fill="#fff" stroke="#6d3fd8" stroke-width="2"/><text x="190" y="55" fill="#6d3fd8" font-weight="700">STEP 2</text><text x="190" y="80" font-weight="800">가져오기</text>
+          <line x1="247" y1="65" x2="263" y2="65" stroke="#9aa3b2" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="265" y="25" width="110" height="80" rx="12" fill="#fff" stroke="#6d3fd8" stroke-width="2"/><text x="320" y="55" fill="#6d3fd8" font-weight="700">STEP 3</text><text x="320" y="80" font-weight="800">두 층 쌓기</text>
+          <line x1="377" y1="65" x2="393" y2="65" stroke="#9aa3b2" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="395" y="25" width="130" height="80" rx="12" fill="#fff" stroke="#6d3fd8" stroke-width="2"/><text x="460" y="55" fill="#6d3fd8" font-weight="700">STEP 4·5</text><text x="460" y="80" font-weight="800">키프레임</text>
+          <line x1="527" y1="65" x2="543" y2="65" stroke="#9aa3b2" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="545" y="25" width="110" height="80" rx="12" fill="#fff" stroke="#6d3fd8" stroke-width="2"/><text x="600" y="55" fill="#6d3fd8" font-weight="700">STEP 6</text><text x="600" y="80" font-weight="800">반복</text>
+          <line x1="657" y1="65" x2="673" y2="65" stroke="#9aa3b2" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="675" y="25" width="110" height="80" rx="12" fill="#fff" stroke="#6d3fd8" stroke-width="2"/><text x="730" y="55" fill="#6d3fd8" font-weight="700">STEP 7·8</text><text x="730" y="80" font-weight="800">마스크·손맛</text>
+          <line x1="787" y1="65" x2="803" y2="65" stroke="#9aa3b2" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="805" y="25" width="95" height="80" rx="12" fill="#eef8f2" stroke="#c5e6d1"/><text x="852" y="55" fill="#25834d" font-weight="700">STEP 9</text><text x="852" y="80" font-weight="800">음악·루프</text>
+          <line x1="902" y1="65" x2="913" y2="65" stroke="#9aa3b2" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="915" y="25" width="80" height="80" rx="12" fill="#fff" stroke="#6d3fd8" stroke-width="2"/><text x="955" y="55" fill="#6d3fd8" font-weight="700">STEP 10</text><text x="955" y="80" font-weight="800">내보내기</text>
+        </g></svg></div>
+      <div class="shot"><img src="img02.jpg" alt="완성 영상 장면 순서"></div>
+      <p class="cap">완성 영상을 0.7초 간격으로 잘라 본 모습입니다. 사진 1 → 2 → 3 → 4로 계속 빠져나옵니다.</p>
+    </div>
+
+    <div class="card wide" id="s0-orig">
+      <h3><span class="n">5</span>원본 릴스 분석 (9단계) <span class="kind learn">설명</span></h3>
+      <p>델리의 사진가 <a href="https://www.instagram.com/reels/DgUsI-xR38i/" target="_blank" rel="noopener">hugorollin9의 튜토리얼 릴스</a>를 처음부터 끝까지 분석한 내용입니다. 사진 10장으로 만들었고, 마지막 사진 안에 첫 사진이 다시 숨어 있어 끝없이 반복됩니다.</p>
+      <table>
+        <tr><th>단계</th><th>원본에서 하는 일</th><th>이 교안</th></tr>
+        <tr><td>1 색 순서</td><td>사진을 밝은 색 → 어두운 색으로 줄 세움</td><td>STEP 1</td></tr>
+        <tr><td>2 숨길 자리</td><td>사진마다 앞 사진과 색이 같은 작은 자리. 얼굴 위·가장자리는 피함</td><td>STEP 1</td></tr>
+        <tr><td>3 두 층</td><td>메인 트랙에 다음 사진, 위 트랙에 숨길 사진을 10%로</td><td>STEP 3</td></tr>
+        <tr><td>4 테두리 없애기</td><td>테두리 대신 사각형 마스크 + 페더 + 색 맞추기</td><td>STEP 7</td></tr>
+        <tr><td>5 키프레임</td><td>시작: 숨긴 사진 100%, 바깥 사진 1000% / 끝: 반대로</td><td>STEP 4·5</td></tr>
+        <tr><td>6 움직임</td><td>줌 되는 동안만 흔들림, 착지 직전에 다음 구간으로</td><td>STEP 8</td></tr>
+        <tr><td>7 손맛</td><td>FPS 라그 효과 + 이즈아웃 곡선</td><td>STEP 8</td></tr>
+        <tr><td>8 비트</td><td>강한 박자마다 사진 한 장이 착지</td><td>STEP 9</td></tr>
+        <tr><td>9 루프</td><td>마지막 사진 안에 첫 사진을 숨겨 무한 반복</td><td>STEP 9</td></tr>
+      </table>
+    </div>
+
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 0</b><a href="#s0-goal">학습 목표</a><a href="#s0-demo">완성 예시</a><a href="#s0-idea">원리</a><a href="#s0-flow">전체 흐름</a><a href="#s0-orig">원본 분석</a></div></aside></div>
+</section>
+
+<!-- STEP 1 -->
+<section class="step" data-title="STEP 1 사진 고르기">
+  <div class="step-head"><div class="no">STEP 1</div><h2>사진 고르기</h2><p>이 기법은 사진 고르기에서 반이 결정됩니다. 색이 자연스럽게 이어져야 이음매가 안 보입니다.</p></div>
+  <div class="layout"><div class="grid">
+
+    <div class="card wide" id="s1-rule">
+      <h3><span class="n">1</span>고르는 규칙 <span class="kind learn">설명</span></h3>
+      <ul>
+        <li><b>색 순서:</b> 밝은 사진 → 어두운 사진 순서로 줄 세웁니다. 앞 사진과 뒤 사진의 분위기(색감)가 비슷할수록 좋습니다.</li>
+        <li><b>숨길 자리:</b> 뒤 사진 안에서 앞 사진과 <b>색이 비슷한 작은 자리</b>를 찾습니다. (예: 하늘빛, 노을빛, 먼 거리)</li>
+        <li><b>피할 자리:</b> 사람 얼굴 위, 화면 가장자리 근처.</li>
+        <li><b>세로 사진:</b> 숏폼이니 9:16 세로 사진이 편합니다.</li>
+      </ul>
+      <div class="shots three">
+        <figure><img src="img03.jpg" alt="사진 1"><figcaption>① 밝은 대로</figcaption></figure>
+        <figure><img src="img04.jpg" alt="사진 2"><figcaption>② 햇살 골목</figcaption></figure>
+        <figure><img src="img05.jpg" alt="사진 3"><figcaption>③ 노을 도시</figcaption></figure>
+      </div>
+      <div class="shots three">
+        <figure><img src="img06.jpg" alt="사진 4"><figcaption>④ 빌딩 사이 해</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="card wide" id="s1-dl">
+      <h3><span class="n">2</span>자료 받기 <span class="kind do">실습</span></h3>
+      <p>시연에 쓴 무료 사진(Pexels)입니다. 페이지에서 <b>「무료 다운로드」</b>를 눌러 <b>원본 크기</b>로 받으세요.</p>
+      <div class="dl">
+        <a class="dlb" href="https://www.pexels.com/photo/charming-street-view-in-zagreb-during-winter-29714981/" target="_blank" rel="noopener"><b>① 사진 받기</b><span>밝은 유럽 대로</span></a>
+        <a class="dlb" href="https://www.pexels.com/photo/cars-parked-on-cobblestone-street-19855233/" target="_blank" rel="noopener"><b>② 사진 받기</b><span>햇살 드는 골목</span></a>
+        <a class="dlb" href="https://www.pexels.com/photo/32465086/" target="_blank" rel="noopener"><b>③ 사진 받기</b><span>노을 도시</span></a>
+        <a class="dlb" href="https://www.pexels.com/photo/silhouettes-of-pedestrians-on-the-street-in-the-light-of-the-setting-sun-24973206/" target="_blank" rel="noopener"><b>④ 사진 받기</b><span>빌딩 사이로 지는 해</span></a>
+        <a class="dlb" href="demo.mp4" download><b>완성 예시 영상 받기</b><span>시연본 mp4</span></a>
+      </div>
+      <div class="box warn"><span class="t"><b>⚠ 꼭 원본 크기로</b></span>바깥 사진을 처음에 10배(1000%)로 키우기 때문에, 작은 사진이면 깨져 보입니다. 시연본은 1080px 사진을 써서 줌아웃 초반이 살짝 깨져 보입니다. 원본(큰 사진)을 받으면 훨씬 깨끗합니다.</div>
+    </div>
+
+    <div class="card wide" id="s1-ai">
+      <h3><span class="n">3</span>AI에게 숨길 자리 물어보기 <span class="tag opt">선택</span> <span class="kind do">실습</span></h3>
+      <p>사진 두 장을 챗GPT·제미나이·클로드에 올리고 아래 프롬프트를 붙여 넣으면 숨길 자리를 추천받을 수 있습니다.</p>
+      <div class="prompt">첨부한 사진 두 장으로 「사진 속 사진 줌아웃」 숏폼을 만들려고 합니다. 첫 번째 사진(앞 사진)을 10% 크기로 줄여 두 번째 사진(바깥 사진) 안에 숨길 예정입니다.
+조건: ① 앞 사진의 전체 색감과 비슷한 색의 자리 ② 사람 얼굴 위가 아닐 것 ③ 화면 가장자리에서 떨어진 자리 ④ 세로 9:16 화면 기준.
+바깥 사진 안에서 숨기기 좋은 자리 후보 2곳을 「화면 가운데 기준으로 왼쪽/오른쪽·위/아래 몇 % 지점」 형식으로 알려 주고, 각 자리가 좋은 이유를 한 줄씩 적어 주세요.<button class="cp">복사</button></div>
+      <details class="box more"><summary><b>한 걸음 더: 사진 순서도 정해 달라고 하기</b></summary>
+        <div class="prompt">첨부한 사진들을 「사진 속 사진 줌아웃」 영상에 쓸 순서로 정렬해 주세요. 앞 사진의 색이 다음 사진으로 자연스럽게 이어지도록 밝은 사진에서 어두운 사진 순서로 정하고, 사진마다 대표 색을 한 단어로 적어 주세요. 색이 튀어서 빼는 게 나은 사진이 있으면 알려 주세요.<button class="cp">복사</button></div>
+      </details>
+    </div>
+
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 1</b><a href="#s1-rule">고르는 규칙</a><a href="#s1-dl">자료 받기</a><a href="#s1-ai">AI에게 묻기</a></div></aside></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" data-title="STEP 2 가져오기">
+  <div class="step-head"><div class="no">STEP 2</div><h2>새 프로젝트에 사진 가져오기</h2><p>캡컷 데스크톱(PC) 기준입니다.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card wide" id="s2-new">
+      <h3><span class="n">1</span>새 프로젝트 만들기 <span class="kind do">실습</span></h3>
+      <ol><li>캡컷 홈 화면에서 <b>① 프로젝트 만들기</b>를 누릅니다.</li></ol>
+      <div class="shot"><img src="img07.jpg" alt="프로젝트 만들기"></div>
+    </div>
+    <div class="card wide" id="s2-import">
+      <h3><span class="n">2</span>사진 4장 가져오기 <span class="kind do">실습</span></h3>
+      <ol><li>왼쪽 위 <b>미디어 → ① 가져오기</b>를 누르고 <b>② 장치에서</b>를 고릅니다.</li></ol>
+      <div class="shot"><img src="img08.jpg" alt="가져오기 메뉴"></div>
+      <ol start="2"><li>받아 둔 사진 4장을 <b>① 모두 선택</b>(<span class="kbd">Ctrl</span> 누른 채 클릭)하고 <b>③ 열기</b>를 누릅니다.</li></ol>
+      <div class="shot"><img src="img09.jpg" alt="파일 선택 창"></div>
+      <ol start="3"><li>미디어 칸에 사진 4장이 들어오면 됩니다.</li></ol>
+      <div class="shot"><img src="img10.jpg" alt="가져온 사진"></div>
+      <details class="box stuck"><summary><b>막힐 때: 파일 이름이 길어 헷갈려요</b></summary>받을 때 파일 이름 앞에 <b>01_, 02_, 03_, 04_</b>처럼 순서 번호를 붙여 두면 고르기 쉽습니다.</details>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 2</b><a href="#s2-new">새 프로젝트</a><a href="#s2-import">사진 가져오기</a></div></aside></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" data-title="STEP 3 두 층 쌓기">
+  <div class="step-head"><div class="no">STEP 3</div><h2>두 층으로 쌓기</h2><p>아래층(메인 트랙)에는 바깥 사진, 위층에는 그 안에 숨길 사진을 둡니다.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card" id="s3-idea">
+      <h3><span class="n">1</span>어떻게 쌓나 <span class="kind learn">설명</span></h3>
+      <table class="nums">
+        <tr><th>구간</th><th>위층 (숨길 사진)</th><th>아래층 (바깥 사진)</th></tr>
+        <tr><td>1</td><td>사진 ①</td><td>사진 ②</td></tr>
+        <tr><td>2</td><td>사진 ②</td><td>사진 ③</td></tr>
+        <tr><td>3</td><td>사진 ③</td><td>사진 ④</td></tr>
+      </table>
+      <p>구간 1이 끝나면 화면에는 사진 ②가 꽉 차 있고, 구간 2는 바로 그 사진 ②로 시작합니다. 그래서 이어 붙인 티가 안 납니다.</p>
+    </div>
+    <div class="card" id="s3-len">
+      <h3><span class="n">2</span>길이 정하기 <span class="kind learn">설명</span></h3>
+      <p>시연본은 구간마다 <b>약 3.3초</b>로 맞춰 3구간이 약 10초입니다. 위층과 아래층 클립의 <b>시작과 끝이 꼭 같아야</b> 합니다.</p>
+      <p>클립 길이는 클립을 누른 뒤 <b>오른쪽 끝을 끌어서</b> 줄입니다.</p>
+    </div>
+    <div class="card wide" id="s3-do">
+      <h3><span class="n">3</span>따라 하기 <span class="kind do">실습</span></h3>
+      <ol>
+        <li>사진 ②, ③, ④를 차례로 아래쪽 <b>메인 트랙</b>에 끌어다 놓습니다.</li>
+        <li>사진 ①을 메인 트랙 <b>위쪽 빈 줄</b>에 끌어다 놓아 0초 지점에 맞춥니다. (위층이 새로 생깁니다)</li>
+        <li>사진 ②를 한 번 더 위층에 끌어 <b>구간 2 시작</b>에, 사진 ③을 <b>구간 3 시작</b>에 놓습니다.</li>
+        <li>모든 클립의 길이를 같게 맞춥니다. 아래 화면처럼 <b>① 위층 3개, ② 아래층 3개</b>가 위아래로 딱 맞으면 됩니다. <b>③</b> 전체 길이가 약 10초.</li>
+      </ol>
+      <div class="shot"><img src="img11.jpg" alt="두 층 타임라인"></div>
+      <details class="box stuck"><summary><b>막힐 때: 사진 4장이 전부 메인 트랙에 들어갔어요</b></summary>미디어 칸에서 4장이 다 선택된 채로 끌면 한꺼번에 들어갑니다. 사진 ① 클립을 눌러 <span class="kbd">Delete</span>로 지우고, 미디어 칸에서 사진 ①만 다시 위쪽 줄에 끌어 놓으세요.</details>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 3</b><a href="#s3-idea">쌓는 방법</a><a href="#s3-len">길이</a><a href="#s3-do">따라 하기</a></div></aside></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" data-title="STEP 4 숨긴 사진 키프레임">
+  <div class="step-head"><div class="no">STEP 4</div><h2>숨긴 사진(위층)에 키프레임 걸기</h2><p>끝 모습부터 먼저 정하는 게 쉽습니다. 끝에는 작게 숨어 있고, 처음에는 화면을 꽉 채웁니다.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card wide" id="s4-end">
+      <h3><span class="n">1</span>끝 모습: 10%로 줄여 숨기기 <span class="kind do">실습</span></h3>
+      <ol>
+        <li>재생 막대를 구간 1 <b>끝나기 조금 전</b>에 둡니다.</li>
+        <li><b>① 위층 사진 ①</b> 클립을 누릅니다. 오른쪽 <b>동영상 → 기본</b> 칸이 열립니다.</li>
+        <li><b>② 확대</b>에 <b>10</b>을 입력합니다.</li>
+        <li><b>③ 위치 X·Y</b>를 바꿔 가며 미리보기에서 <b>④ 작은 사진</b>이 숨길 자리에 가도록 옮깁니다. (Y는 + 가 위쪽, − 가 아래쪽)</li>
+        <li>확대와 위치 오른쪽의 <b>◇(키프레임)</b>을 하나씩 눌러 파랗게 만듭니다.</li>
+      </ol>
+      <div class="shot"><img src="img12.jpg" alt="숨긴 사진 끝 키프레임"></div>
+      <div class="box set"><span class="t"><b>시연본 숫자</b></span>사진 ① 끝: 확대 <b>10%</b>, 위치 <b>X −60, Y −430</b> (사진 ② 골목 끝 먼 거리)</div>
+    </div>
+    <div class="card wide" id="s4-start">
+      <h3><span class="n">2</span>시작 모습: 화면 꽉 채우기 <span class="kind do">실습</span></h3>
+      <ol>
+        <li>재생 막대를 <b>① 구간 1 시작</b>(0초)으로 옮깁니다. (<span class="kbd">Home</span> 키)</li>
+        <li><b>② 확대 100</b>, <b>③ 위치 X 0, Y 0</b>을 입력합니다. 키프레임이 있으니 ◇가 자동으로 찍힙니다.</li>
+      </ol>
+      <div class="shot"><img src="img13.jpg" alt="숨긴 사진 시작 키프레임"></div>
+    </div>
+    <div class="card wide" id="s4-tip">
+      <h3><span class="n">3</span>막힐 때 · 한 걸음 더</h3>
+      <details class="box stuck"><summary><b>막힐 때: 숫자를 넣었는데 다른 숫자로 바뀌어요</b></summary>숫자 칸을 <b>더블클릭 → <span class="kbd">Backspace</span>로 다 지우기 → 키보드로 한 글자씩 입력 → <span class="kbd">Enter</span></b> 순서로 하세요. 다른 곳에서 복사해 붙이면 숫자가 틀어질 때가 있습니다.</details>
+      <details class="box stuck"><summary><b>막힐 때: 키프레임을 안 누르고 숫자부터 바꿨어요</b></summary>키프레임 없이 숫자를 바꾸면 클립 전체가 그 숫자가 됩니다. 그 상태에서 ◇를 누르면 지금 값으로 키프레임이 찍히니, 그다음 시작 지점으로 가서 숫자를 바꾸면 됩니다.</details>
+      <details class="box more"><summary><b>한 걸음 더: 중간은 어떻게 보이나요?</b></summary>
+        <p>시작과 끝만 정하면 캡컷이 중간을 채웁니다. 중간에는 숨긴 사진이 창문처럼 작아지고, 그 바깥으로 확대된 다음 사진이 보입니다. (아래층 키프레임까지 걸어야 이렇게 보입니다 → STEP 5)</p>
+        <div class="shot" style="max-width:320px;margin:0 auto"><img src="img14.jpg" alt="중간 모습"></div>
+      </details>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 4</b><a href="#s4-end">끝 모습</a><a href="#s4-start">시작 모습</a><a href="#s4-tip">막힐 때</a></div></aside></div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" data-title="STEP 5 바깥 사진 키프레임">
+  <div class="step-head"><div class="no">STEP 5</div><h2>바깥 사진(아래층)에 키프레임 걸기</h2><p>바깥 사진은 처음에 10배로 커져 있다가 원래 크기로 돌아옵니다. 숫자는 계산기로 구하세요.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card wide" id="s5-calc">
+      <h3><span class="n">1</span>숫자 계산기 <span class="kind do">실습</span></h3>
+      <p>STEP 4에서 넣은 <b>숨긴 사진의 끝 숫자</b>를 넣으면 바깥 사진의 <b>시작 숫자</b>가 나옵니다.</p>
+      <div class="box set" style="font-size:1rem">
+        숨긴 사진 확대 <input id="cs" type="number" value="10" style="width:5em;font-size:1rem"> %
+        &nbsp; X <input id="cx" type="number" value="-60" style="width:6em;font-size:1rem">
+        &nbsp; Y <input id="cy" type="number" value="-430" style="width:6em;font-size:1rem">
+        <p id="cout" style="margin:10px 0 0;font-weight:800;color:var(--ac)"></p>
+      </div>
+      <p class="cap">계산 원리: 바깥 사진 확대 = 100 ÷ 숨긴 확대 × 100, 위치 = 숨긴 위치 × (−100 ÷ 숨긴 확대). 원본 릴스 숫자(10%, X −999, Y 470 → 1000%, X 9990, Y −4700)와 같은 계산입니다.</p>
+    </div>
+    <div class="card wide" id="s5-start">
+      <h3><span class="n">2</span>시작 모습: 10배로 확대 <span class="kind do">실습</span></h3>
+      <ol>
+        <li>재생 막대를 구간 1 시작(0초)에 둡니다.</li>
+        <li><b>① 아래층 사진 ②</b> 클립을 누릅니다.</li>
+        <li><b>② 확대</b>와 <b>③ 위치</b>에 계산기 숫자를 넣습니다. (시연본: <b>1000%, X 600, Y 4300</b>)</li>
+        <li><b>④ ◇ 두 개</b>를 눌러 키프레임을 찍습니다.</li>
+      </ol>
+      <div class="shot"><img src="img15.jpg" alt="바깥 사진 시작 숫자"></div>
+    </div>
+    <div class="card wide" id="s5-end">
+      <h3><span class="n">3</span>끝 모습: 원래대로 <span class="kind do">실습</span></h3>
+      <ol>
+        <li>재생 막대를 STEP 4의 끝 키프레임과 <b>① 같은 위치</b>에 둡니다.</li>
+        <li><b>② 확대 100</b>, <b>③ 위치 X 0, Y 0</b>을 입력합니다.</li>
+        <li>미리보기에 사진 ②가 원래대로 보이고, 숨길 자리에 사진 ①이 작게 있으면 성공입니다.</li>
+      </ol>
+      <div class="shot"><img src="img16.jpg" alt="바깥 사진 끝 키프레임"></div>
+      <div class="box warn"><span class="t"><b>⚠ 두 층의 키프레임 위치를 꼭 맞추세요</b></span>위층·아래층의 시작 키프레임끼리, 끝 키프레임끼리 같은 시간에 있어야 두 사진이 한 덩어리처럼 움직입니다.</div>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 5</b><a href="#s5-calc">숫자 계산기</a><a href="#s5-start">시작 모습</a><a href="#s5-end">끝 모습</a></div></aside></div>
+</section>
+
+<!-- STEP 6 -->
+<section class="step" data-title="STEP 6 나머지 반복">
+  <div class="step-head"><div class="no">STEP 6</div><h2>나머지 구간도 똑같이</h2><p>구간 2, 구간 3에 STEP 4·5를 그대로 반복합니다. 숨길 자리만 사진마다 다시 찾습니다.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card wide" id="s6-nums">
+      <h3><span class="n">1</span>시연본 숫자표 <span class="kind do">실습</span></h3>
+      <table class="nums">
+        <tr><th>구간</th><th>숨긴 사진 끝 (위층)</th><th>바깥 사진 시작 (아래층)</th><th>숨긴 자리</th></tr>
+        <tr><td>1</td><td>① 10% · X −60 · Y −430</td><td>② 1000% · X 600 · Y 4300</td><td>골목 끝 먼 거리</td></tr>
+        <tr><td>2</td><td>② 10% · X −150 · Y 200</td><td>③ 1000% · X 1500 · Y −2000</td><td>노을 언덕 안개</td></tr>
+        <tr><td>3</td><td>③ 10% · X −60 · Y −40</td><td>④ 1000% · X 600 · Y 400</td><td>해 바로 아래 빛</td></tr>
+      </table>
+      <p>숨긴 사진의 시작은 언제나 <b>100% · X 0 · Y 0</b>, 바깥 사진의 끝도 언제나 <b>100% · X 0 · Y 0</b>입니다.</p>
+    </div>
+    <div class="card wide" id="s6-shot">
+      <h3><span class="n">2</span>구간 2 숨길 자리 예시</h3>
+      <p><b>① 위층 사진 ②</b> 클립을 고르고 <b>② 위치</b>를 바꾸면 <b>③</b>처럼 노을 언덕의 안개 속에 숨습니다.</p>
+      <div class="shot"><img src="img17.jpg" alt="구간 2 숨길 자리"></div>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 6</b><a href="#s6-nums">숫자표</a><a href="#s6-shot">구간 2 예시</a></div></aside></div>
+</section>
+
+<!-- STEP 7 -->
+<section class="step" data-title="STEP 7 테두리 없애기">
+  <div class="step-head"><div class="no">STEP 7</div><h2>테두리 없애기: 마스크 + 페더</h2><p>원본 작가도 "테두리를 넣은 게 첫 실수"라고 했습니다. 숨긴 사진 가장자리를 부드럽게 흐려서 바깥 사진에 녹입니다.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card wide" id="s7-do">
+      <h3><span class="n">1</span>따라 하기 (위층 클립 3개 모두) <span class="kind do">실습</span></h3>
+      <ol>
+        <li>위층 클립을 누르고 오른쪽 <b>① 마스크</b> 탭 → <b>마스크 추가 → 직사각형</b>을 고릅니다.</li>
+        <li><b>마스크 설정</b>을 펼쳐 <b>② 크기</b>를 <b>1040 × 1880</b>(사진보다 살짝 작게)으로 넣습니다.</li>
+        <li><b>③ 페더</b>를 <b>10</b>으로 넣습니다.</li>
+      </ol>
+      <div class="shot"><img src="img18.jpg" alt="마스크 설정"></div>
+      <details class="box more"><summary><b>한 걸음 더: 색도 맞추기</b></summary>숨긴 사진이 바깥 사진보다 너무 밝거나 어두우면 조각이 튀어 보입니다. 위층 클립의 <b>조정</b> 탭에서 밝기·색온도를 바깥 사진 쪽에 가깝게 살짝 맞추면 더 자연스럽습니다.</details>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 7</b><a href="#s7-do">따라 하기</a></div></aside></div>
+</section>
+
+<!-- STEP 8 -->
+<section class="step" data-title="STEP 8 손맛 더하기">
+  <div class="step-head"><div class="no">STEP 8</div><h2>손맛 더하기: 이즈아웃 + 흔들림</h2><p>빠르게 빠지다가 천천히 멈추게 하고, 줌 되는 동안만 살짝 흔듭니다.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card wide" id="s8-ease">
+      <h3><span class="n">1</span>이즈아웃 (클립 6개 모두) <span class="kind do">실습</span></h3>
+      <ol>
+        <li>클립을 누르면 클립 위에 키프레임 ◇가 보입니다. <b>① ◇를 마우스 오른쪽 버튼</b>으로 누릅니다.</li>
+        <li><b>② 이즈아웃</b>을 고릅니다.</li>
+        <li>위층 3개, 아래층 3개, <b>6개 클립 모두</b> 똑같이 합니다.</li>
+      </ol>
+      <div class="shot"><img src="img19.jpg" alt="이즈아웃 메뉴"></div>
+      <div class="box warn"><span class="t"><b>⚠ 한 쌍은 같은 곡선으로</b></span>위층은 이즈아웃, 아래층은 선형처럼 서로 다르면 두 사진이 어긋나 숨긴 사진이 미끄러져 보입니다.</div>
+    </div>
+    <div class="card wide" id="s8-shake">
+      <h3><span class="n">2</span>흔들림 효과 <span class="tag pro">💎 Pro</span> <span class="kind do">실습</span></h3>
+      <ol>
+        <li>재생 막대를 구간 시작에 두고 <b>① 편집효과</b>를 누릅니다.</li>
+        <li><b>② 검색</b>에 <b>shake</b>를 입력합니다.</li>
+        <li><b>③ 미세한 흔들림</b>을 타임라인 맨 위 빈 줄로 끌어 구간 시작에 놓습니다.</li>
+      </ol>
+      <div class="shot"><img src="img20.jpg" alt="흔들림 효과 찾기"></div>
+      <ol start="4">
+        <li>효과 클립을 구간마다 하나씩, <b>① 구간 앞쪽 약 2초</b>만 덮게 길이를 줄입니다. (빨리 움직이는 동안만 흔들림)</li>
+        <li><b>② 흐리게</b> 값을 <b>20</b>으로 낮춥니다.</li>
+      </ol>
+      <div class="shot"><img src="img21.jpg" alt="미세한 흔들림 설정"></div>
+      <details class="box stuck"><summary><b>막힐 때: Pro가 없어요 / 무료 효과를 쓰고 싶어요</b></summary>무료 「흔들림」 효과는 잔상이 커서 줌이 잘 안 보였습니다(범위 15까지 낮춰도 마찬가지). Pro가 없다면 흔들림은 <b>빼도</b> 충분히 멋집니다.</details>
+      <details class="box more"><summary><b>한 걸음 더: FPS 라그 💎</b></summary>원본 릴스는 손으로 찍은 듯한 프레임 끊김을 주려고 <b>FPS 라그</b> 효과도 썼습니다. 편집효과에서 <b>lag</b>로 검색하면 나옵니다. 다만 시연할 때 이 효과를 전체에 깔았더니 미리보기가 멈추고 화면이 심하게 번져서 시연본에서는 뺐습니다. 넣는다면 짧은 구간에만 시험해 보세요.</details>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 8</b><a href="#s8-ease">이즈아웃</a><a href="#s8-shake">흔들림</a></div></aside></div>
+</section>
+
+<!-- STEP 9 -->
+<section class="step" data-title="STEP 9 음악·무한 루프">
+  <div class="step-head"><div class="no">STEP 9</div><h2>음악에 맞추고 무한 루프 만들기 <span class="tag opt">선택</span></h2><p>원본 릴스의 마지막 두 단계입니다. 시연본에는 넣지 않았습니다.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card" id="s9-beat">
+      <h3><span class="n">1</span>박자에 맞추기 <span class="kind learn">설명</span></h3>
+      <ul>
+        <li>음악을 먼저 넣고, 강한 박자(쿵) 위치를 확인합니다.</li>
+        <li>사진이 <b>멈추는 순간(끝 키프레임)</b>이 강한 박자에 오도록 구간 길이를 조절합니다.</li>
+        <li>구간 길이를 바꾸면 위층·아래층 클립과 키프레임을 함께 옮겨야 합니다. 그래서 <b>음악을 먼저 정하고</b> 길이를 맞추는 게 편합니다.</li>
+      </ul>
+    </div>
+    <div class="card" id="s9-loop">
+      <h3><span class="n">2</span>무한 루프 <span class="kind learn">설명</span></h3>
+      <ul>
+        <li>마지막 사진(④) 안에 <b>첫 사진(①)</b>을 숨기는 구간을 하나 더 만듭니다. (위층 ①, 아래층 ④)</li>
+        <li>그러면 영상의 마지막 화면이 첫 화면으로 이어져, 반복 재생할 때 끝이 안 보입니다.</li>
+        <li>이 경우 사진 ①은 ④ 속 숨길 자리와 색이 맞아야 하니 STEP 1에서 미리 고려합니다.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 9</b><a href="#s9-beat">박자</a><a href="#s9-loop">무한 루프</a></div></aside></div>
+</section>
+
+<!-- STEP 10 -->
+<section class="step" data-title="STEP 10 점검·내보내기">
+  <div class="step-head"><div class="no">STEP 10</div><h2>점검하고 내보내기</h2><p>완성된 타임라인과 내보내기 설정입니다.</p></div>
+  <div class="layout"><div class="grid">
+    <div class="card wide" id="s10-tl">
+      <h3><span class="n">1</span>완성 타임라인 <span class="kind learn">설명</span></h3>
+      <p><b>①</b> 흔들림 효과(구간마다 앞쪽 2초) · <b>②</b> 구간 3의 숨긴 사진 · <b>③</b> 구간 1·2의 숨긴 사진 · <b>④</b> 바깥 사진 3장</p>
+      <div class="shot"><img src="img22.jpg" alt="완성 타임라인"></div>
+      <ul class="check">
+        <li>처음부터 재생해서 숨긴 사진이 미끄러지지 않고 그 자리에 쏙 들어가는지</li>
+        <li>구간이 바뀌는 순간 화면이 튀지 않는지</li>
+        <li>숨긴 사진 가장자리 선이 보이지 않는지</li>
+      </ul>
+    </div>
+    <div class="card wide" id="s10-ex">
+      <h3><span class="n">2</span>내보내기 <span class="kind do">실습</span></h3>
+      <ol>
+        <li>오른쪽 위 <b>내보내기</b>를 누릅니다.</li>
+        <li><b>① 이름</b>과 <b>② 저장 위치</b>를 확인합니다. 해상도 1080P, 형식 mp4 그대로 둡니다.</li>
+        <li><b>③ 내보내기</b>를 누릅니다. 공유 창이 뜨면 <b>닫기</b>를 누르면 됩니다.</li>
+      </ol>
+      <div class="shot"><img src="img23.jpg" alt="내보내기 창"></div>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 10</b><a href="#s10-tl">완성 타임라인</a><a href="#s10-ex">내보내기</a></div></aside></div>
+</section>
+
+<div class="nav-btn"><button id="prev">← 이전 STEP</button><button id="next" class="go">다음 STEP →</button></div>
+</main>
+
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var tabs=document.getElementById('tabs');var cur=0;
+  steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=s.dataset.title;b.onclick=function(){show(i,true)};tabs.appendChild(b);});
+  function show(i,scroll){cur=Math.max(0,Math.min(steps.length-1,i));
+    steps.forEach(function(s,k){s.classList.toggle('on',k===cur)});
+    [].forEach.call(tabs.children,function(b,k){b.classList.toggle('on',k===cur)});
+    var t=tabs.children[cur];if(t&&t.scrollIntoView){try{tabs.scrollTo({left:t.offsetLeft-40,behavior:'smooth'})}catch(e){}}
+    document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===steps.length-1;
+    if(scroll){window.scrollTo({top:0,behavior:'smooth'})}}
+  document.getElementById('prev').onclick=function(){show(cur-1,true)};
+  document.getElementById('next').onclick=function(){show(cur+1,true)};
+  document.querySelectorAll('.sidebox a').forEach(function(a){a.addEventListener('click',function(e){var el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}})});
+  var fs=20;function setfs(v){fs=Math.max(16,Math.min(28,v));document.documentElement.style.setProperty('--fs',fs+'px')}
+  document.getElementById('fsp').onclick=function(){setfs(fs+2)};document.getElementById('fsm').onclick=function(){setfs(fs-2)};
+  document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){var t=b.parentNode.childNodes[0].textContent.trim();
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨'},function(){b.textContent='길게 눌러 복사'});setTimeout(function(){b.textContent='복사'},1500)}});
+  show(0,false);
+})();
+</script>
+<script>(function(){var s=document.getElementById('cs'),x=document.getElementById('cx'),y=document.getElementById('cy'),o=document.getElementById('cout');
+function r(v){return Math.round(v*10)/10}
+function u(){var S=parseFloat(s.value),X=parseFloat(x.value)||0,Y=parseFloat(y.value)||0;if(!S||S<=0){o.textContent='확대 값을 넣어 주세요';return}
+var k=100/S;o.textContent='→ 바깥 사진 시작: 확대 '+r(100*k)+'%, 위치 X '+r(-X*k)+', Y '+r(-Y*k)+'  /  끝: 확대 100%, X 0, Y 0'}
+[s,x,y].forEach(function(e){e.addEventListener('input',u)});u()})();</script>
+<script>document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&(t.closest(".shots")||t.closest(".shot"))){window.open(t.src,"_blank")}});</script>
+</body>
+</html>
