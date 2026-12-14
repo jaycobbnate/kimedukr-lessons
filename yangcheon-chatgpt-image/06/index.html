@@ -118,6 +118,18 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 .cn-band figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.cn-band img{width:100%;display:block}
 .cn-band figcaption{font-size:.8rem;padding:.5rem .7rem;line-height:1.6}.cn-band ol{margin:.3rem 0 0 1.1rem;padding:0}
 .cn-legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.78rem;color:var(--sub);margin:.3rem 0}.cn-legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;margin-right:.3rem;vertical-align:-2px}
+.pn{border:1px solid var(--line);border-radius:12px;background:#FAFBFB;padding:.4rem .8rem;margin:.6rem 0}
+.pn-row{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;padding:.55rem 0;border-bottom:1px dashed var(--line);align-items:start}.pn-row:last-child{border-bottom:0}
+.pn-k{font-weight:700;color:var(--point);padding-top:.35rem}
+.pn select,.pn input[type=text],.pn input:not([type]),.pn textarea{font:inherit;font-size:.9rem;padding:.35rem .5rem;border:1px solid #CBD3D6;border-radius:8px;background:#fff}
+.pn textarea{width:100%;box-sizing:border-box}.pn-own{margin-top:.5rem;display:grid;gap:.45rem}.pn-own label{font-size:.82rem;color:var(--sub);display:grid;gap:.2rem}
+.pn-inl{display:flex;flex-wrap:wrap;gap:.4rem}.pn-inl input{flex:1 1 9rem}
+.pn-radio{display:inline-flex;gap:.8rem;flex-wrap:wrap}.pn-radio label{display:inline-flex;gap:.25rem;align-items:center;cursor:pointer}
+.pn-note{font-size:.78rem;color:var(--sub);margin:.3rem 0 0}
+.pn-castrow{display:flex;gap:.5rem;align-items:center;margin:.2rem 0;flex-wrap:wrap}.pn-castrow b{min-width:7rem}
+.pn-cos{margin-top:.5rem;background:#FFF6E8;border:1px solid #EBCFA0;border-radius:8px;padding:.45rem .6rem;font-size:.85rem}
+@media(max-width:600px){.pn-row{grid-template-columns:1fr}}
+#s3-panel [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -142,9 +154,10 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <div class="grid">
 <div class="card" id="s0-goal"><h2>오늘의 학습 목표</h2>
 <ol>
+<li>강사 카드뉴스에서 <b>캐릭터 나누기와 배치</b>를 읽고 내 작품에 가져올 수 있다.</li>
 <li>스킬을 Work에서 불러 <b>형식(카드뉴스/인스타툰)을 정확히 지정</b>하고, 내 작품 한 편을 끝까지 완성할 수 있다.</li>
 <li>스킬이 만든 결과물을 검수표로 점검하고, 고칠 곳을 한 줄로 요청할 수 있다.</li>
-<li>저작권이 끝난 옛이야기를 골라 <b>내 캐릭터들로 각색</b>하고, 표지 1장 + 본문 6장면으로 나눌 수 있다.</li>
+<li>설계 패널에서 옛이야기나 <b>내가 쓴 이야기</b>를 골라 <b>내 캐릭터로 각색</b>하고, 표지 1장 + 본문 장면으로 나눌 수 있다. 캐릭터가 하나·둘뿐이면 인형 모자나 탈로 여러 역을 맡길 수 있다.</li>
 <li>재질·화풍이 다른 캐릭터들을 <b>동화용 캐릭터 시트 한 장</b>으로 맞출 수 있다.</li>
 <li>같은 규칙으로 3:4 세로 장면 그림을 이어서 만들고, 계절·구도 오류를 찾아 고칠 수 있다.</li>
 <li>챗GPT의 캔바 앱으로 그림책 디자인을 만들고, <b>헤이진 플립북</b>으로 내보내 링크로 나눌 수 있다.</li>
@@ -153,13 +166,11 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <div class="card" id="s0-ready"><h2>오늘 필요한 것</h2>
 <ul>
 <li>챗GPT 플러스 계정 — 지난 시간에 설치한 스킬 「카드뉴스·인스타툰 만들기 (김에듀 공개판)」</li>
-<li>내 캐릭터 <b>세 명</b>(참고 이미지에 저장된 것). 한두 명뿐이면 STEP 3의 "캐릭터가 모자라면"을 보세요.</li>
+<li>내 캐릭터 <b>한 명에서 세 명</b>(참고 이미지에 저장된 것). 한두 명뿐이어도 됩니다. STEP 4의 「캐릭터가 하나·둘뿐일 때」를 보세요.</li>
 <li>캔바(Canva) 무료 계정 — 구글 계정으로 로그인해 두면 편합니다.</li>
 <li>휴대폰 — 플립북 링크를 폰에서 열어 보기</li>
 </ul>
-<h3>내 캐릭터 이름 넣기</h3>
-<p>아래에 이름을 넣으면 이 교안의 모든 프롬프트(AI에게 보내는 요청문)가 내 캐릭터 이름으로 바뀝니다. <b>참고 이미지에 저장한 이름과 똑같이</b> 적으세요.</p>
-<div class="namebar"><label>베짱이 역 <input id="nmN" placeholder="예: 귀찮냥"></label><label>개미 역 1 <input id="nmY" placeholder="예: 귀찮양"></label><label>개미 역 2 <input id="nmW" placeholder="예: 왁뿌냥"></label></div>
+<p>내 캐릭터 이름과 동화 고르기는 <b>STEP 4 「동화 설계 패널」</b>에서 합니다.</p>
 </div>
 
 <div class="card full" id="s0-flow"><h2>오늘의 흐름 한눈에 보기</h2>
@@ -169,18 +180,18 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <text x="135" y="55" text-anchor="middle" font-size="17" font-weight="700" fill="#7A4B00">1교시 · 스킬로 완성</text>
 <g font-size="14" fill="#1F2A30">
 <rect x="30" y="72" width="210" height="62" rx="10" fill="#fff" stroke="#EBCFA0"/><text x="135" y="98" text-anchor="middle">STEP 1 스킬 확인</text><text x="135" y="120" text-anchor="middle" fill="#5C676D">Work에서 @로 부르기</text>
-<rect x="30" y="148" width="210" height="62" rx="10" fill="#fff" stroke="#EBCFA0"/><text x="135" y="174" text-anchor="middle">STEP 2 끝까지 만들기</text><text x="135" y="196" text-anchor="middle" fill="#5C676D">형식 지정 → 검수</text>
+<rect x="30" y="148" width="210" height="62" rx="10" fill="#fff" stroke="#EBCFA0"/><text x="135" y="174" text-anchor="middle">STEP 2~3 샘플 보고 만들기</text><text x="135" y="196" text-anchor="middle" fill="#5C676D">배치 읽기 → 형식 지정 → 검수</text>
 </g>
 <line x1="265" y1="125" x2="305" y2="125" stroke="#9AA5AA" stroke-width="2" marker-end="url(#ar0)"/>
 <rect x="310" y="20" width="780" height="210" rx="16" fill="#EFF0FA" stroke="#CCCFEE"/>
-<text x="700" y="55" text-anchor="middle" font-size="17" font-weight="700" fill="#3C3F8A">2교시 · 내 캐릭터 동화책 (STEP 3~8)</text>
+<text x="700" y="55" text-anchor="middle" font-size="17" font-weight="700" fill="#3C3F8A">2교시 · 내 캐릭터 동화책 (STEP 4~9)</text>
 <g font-size="14" fill="#1F2A30">
-<rect x="330" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="387" y="103" text-anchor="middle">3 각색·나누기</text><text x="387" y="125" text-anchor="middle" fill="#5C676D">표지+6장면</text>
-<rect x="455" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="512" y="103" text-anchor="middle">4 동화용 시트</text><text x="512" y="125" text-anchor="middle" fill="#5C676D">재질 맞추기</text>
-<rect x="580" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="637" y="103" text-anchor="middle">5 장면 그리기</text><text x="637" y="125" text-anchor="middle" fill="#5C676D">3:4 · 글자 자리</text>
-<rect x="705" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="762" y="103" text-anchor="middle">6 검수·고치기</text><text x="762" y="125" text-anchor="middle" fill="#5C676D">계절·표지</text>
-<rect x="830" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="887" y="103" text-anchor="middle">7 캔바로 책</text><text x="887" y="125" text-anchor="middle" fill="#5C676D">@Canva</text>
-<rect x="955" y="75" width="115" height="70" rx="10" fill="#FFF1D9" stroke="#E6D3AE"/><text x="1012" y="103" text-anchor="middle" fill="#7A4B00" font-weight="700">8 플립북</text><text x="1012" y="125" text-anchor="middle" fill="#5C676D">헤이진 링크</text>
+<rect x="330" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="387" y="103" text-anchor="middle">4 설계·각색</text><text x="387" y="125" text-anchor="middle" fill="#5C676D">표지+6장면</text>
+<rect x="455" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="512" y="103" text-anchor="middle">5 동화용 시트</text><text x="512" y="125" text-anchor="middle" fill="#5C676D">재질 맞추기</text>
+<rect x="580" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="637" y="103" text-anchor="middle">6 장면 그리기</text><text x="637" y="125" text-anchor="middle" fill="#5C676D">3:4 · 글자 자리</text>
+<rect x="705" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="762" y="103" text-anchor="middle">7 검수·고치기</text><text x="762" y="125" text-anchor="middle" fill="#5C676D">계절·표지</text>
+<rect x="830" y="75" width="115" height="70" rx="10" fill="#fff" stroke="#CCCFEE"/><text x="887" y="103" text-anchor="middle">8 캔바로 책</text><text x="887" y="125" text-anchor="middle" fill="#5C676D">@Canva</text>
+<rect x="955" y="75" width="115" height="70" rx="10" fill="#FFF1D9" stroke="#E6D3AE"/><text x="1012" y="103" text-anchor="middle" fill="#7A4B00" font-weight="700">9 플립북</text><text x="1012" y="125" text-anchor="middle" fill="#5C676D">헤이진 링크</text>
 </g>
 <g stroke="#9AA5AA" stroke-width="2" marker-end="url(#ar0)"><line x1="445" y1="110" x2="453" y2="110"/><line x1="570" y1="110" x2="578" y2="110"/><line x1="695" y1="110" x2="703" y2="110"/><line x1="820" y1="110" x2="828" y2="110"/><line x1="945" y1="110" x2="953" y2="110"/></g>
 <text x="700" y="185" text-anchor="middle" font-size="14" fill="#3C3F8A">앞 단계 결과물이 다음 단계 재료가 됩니다 — 각색 표 → 시트 → 장면 → 캔바 → 플립북</text>
@@ -200,7 +211,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <figure><img src="img/sc6.jpg" alt="6장면"><figcaption>6 겨울밤을 채운 노래</figcaption></figure>
 </div>
 <p><a class="dl" href="https://heyzine.com/flip-book/8bb7f6e4a4.html" target="_blank" rel="noopener">📖 완성 플립북 열어 보기 (새 창)</a> <a class="dl" href="files/antgrasshopper-storybook.pdf" download target="_blank" rel="noopener">⬇ 자료 받기 · 완성 동화책 PDF (8쪽)</a></p>
-<p>플립북과 PDF는 STEP 8 「완성 동화책 보기·내려받기」에서 책장을 넘겨 볼 수 있습니다.</p>
+<p>플립북과 PDF는 STEP 9 「완성 동화책 보기·내려받기」에서 책장을 넘겨 볼 수 있습니다.</p>
 </div>
 </div>
 </section>
@@ -245,10 +256,10 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 </div>
 </section>
 
-<!-- ================= STEP 2 ================= -->
-<section class="step" id="s2" data-title="내 작품 끝까지">
-<div class="stephead"><div class="no">STEP 2 · 1교시</div><h1>뉴스·이슈·내 이야기로 카드뉴스, 인스타툰 끝까지 만들기</h1>
-<p><b>재료</b>(뉴스·이슈·내 이야기) 하나와 <b>형식</b>(카드뉴스·인스타툰) 하나를 골라 내 작품 한 편을 끝까지 만듭니다. 같은 일을 <b>스킬을 쓸 때</b>와 <b>안 쓸 때</b> 두 가지 프롬프트로 모두 실어 두었습니다. 둘 다 수업 전에 강사 계정에서 그대로 보내 확인한 결과입니다.</p></div>
+<!-- ================= STEP 2 (샘플) ================= -->
+<section class="step" id="s2s" data-title="샘플 예시 파악하기">
+<div class="stephead"><div class="no">STEP 2 · 1교시</div><h1>샘플 예시 파악하기 — 캐릭터를 어디에 놓고 어떻게 이야기를 만들었나</h1>
+<p>내 작품을 만들기 전에, 강사가 실제로 올린 카드뉴스를 보며 <b>캐릭터 나누기와 배치</b>를 읽어 봅니다. 여기서 본 틀을 다음 STEP에서 그대로 써먹습니다.</p></div>
 <div class="zone ex"><span>설명</span></div>
 <div class="grid">
 <div class="card full" id="s2-kimedu"><h2>김에듀 카드뉴스로 보는 캐릭터 나누기·배치</h2>
@@ -423,6 +434,15 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <li><b>순서</b> — 질문으로 시작해서, 사례와 주의를 거쳐, 러닝·언러닝·리러닝 같은 내 결론으로 끝내기</li></ul></div>
 </div>
 
+</div>
+</section>
+
+<!-- ================= STEP 2 ================= -->
+<section class="step" id="s2" data-title="내 작품 끝까지">
+<div class="stephead"><div class="no">STEP 3 · 1교시</div><h1>뉴스·이슈·내 이야기로 카드뉴스, 인스타툰 끝까지 만들기</h1>
+<p><b>재료</b>(뉴스·이슈·내 이야기) 하나와 <b>형식</b>(카드뉴스·인스타툰) 하나를 골라 내 작품 한 편을 끝까지 만듭니다. 같은 일을 <b>스킬을 쓸 때</b>와 <b>안 쓸 때</b> 두 가지 프롬프트로 모두 실어 두었습니다. 둘 다 수업 전에 강사 계정에서 그대로 보내 확인한 결과입니다.</p></div>
+<div class="zone ex"><span>설명</span></div>
+<div class="grid">
 <div class="card full" id="s2-map"><h2>재료 × 형식 고르기</h2>
 <svg viewBox="0 0 1000 230" width="100%" role="img" aria-label="재료 세 가지와 형식 두 가지를 골라 스킬 사용 또는 미사용으로 만들기">
 <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E66"/></marker></defs>
@@ -541,8 +561,40 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 
 <!-- ================= STEP 3 ================= -->
 <section class="step" id="s3" data-title="동화 고르고 나누기">
-<div class="stephead"><div class="no">STEP 3 · 2교시</div><h1>옛이야기 고르기 → 내 캐릭터로 각색 → 표지 + 6장면</h1>
-<p>동화책은 <b>장면을 먼저 나누고 그림은 나중에</b> 그립니다. 오늘 실습은 이솝 우화 「개미와 베짱이」입니다. 결말을 내 식으로 바꿔도 됩니다.</p></div>
+<div class="stephead"><div class="no">STEP 4 · 2교시</div><h1>동화 고르고 나누기 — 설계 패널로 내 동화 정하고 각색 표 받기</h1>
+<p>동화책은 <b>장면을 먼저 나누고 그림은 나중에</b> 그립니다. 시연은 이솝 우화 「개미와 베짱이」이고, <b>동화 설계 패널</b>에서 다른 옛이야기나 <b>내가 쓴 이야기</b>, 캐릭터 수, 장면 수를 골라 내 프롬프트를 만들 수 있습니다.</p></div>
+<div class="zone do"><span>먼저 설계</span></div>
+<div class="grid">
+<div class="card full" id="s3-panel"><h2>동화 설계 패널 — 고르고 넣으면 프롬프트가 만들어집니다</h2>
+<p>동화·내 캐릭터·배역·분량을 고르면, 이 STEP부터 장면 그리기까지 쓸 <b>프롬프트 다섯 개</b>가 아래에 자동으로 채워집니다. 「개미와 베짱이」 시연을 그대로 따라 해도 되고, 다른 옛이야기나 <b>내가 쓴 이야기</b>로 바꿔도 됩니다.</p>
+<div class="pn">
+<div class="pn-row"><span class="pn-k">① 동화</span><div class="pn-v">
+<select id="pnStory"><option>개미와 베짱이</option><option>토끼와 거북이</option><option>해와 바람</option><option>사자와 생쥐</option><option>시골 쥐와 서울 쥐</option><option>직접 쓰기</option></select>
+<div id="pnOwn" class="pn-own" hidden>
+<label>제목 <input id="pnTitle" placeholder="예: 김장하는 날"></label>
+<label>줄거리 (처음 → 고비 → 끝을 서너 문장으로)<textarea id="pnPlot" rows="3" placeholder="예: 김장하는 날 할머니 집에 모인 두 친구가 배추 절이기를 맡는다. 한 친구가 소금을 두 번 넣어 배추가 짜지고, 둘은 혼날까 걱정하다가 할머니에게 사실대로 말한다. 할머니는 웃으며 물에 헹구는 법을 알려 주고, 셋이 함께 김치를 완성한다."></textarea></label>
+<label>이야기 속 역할 (2개 또는 3개) — 한 캐릭터가 여러 역을 맡을 땐 <b>동물이나 모습이 드러나게</b> 쓰세요(예: 꼼꼼이 다람쥐, 부엉이 할머니). 그 말이 그대로 모자·탈 모양이 됩니다. <span class="pn-inl"><input id="pnR1" placeholder="예: 덜렁이 친구"><input id="pnR2" placeholder="예: 꼼꼼이 다람쥐"><input id="pnR3" placeholder="예: 부엉이 할머니 (없으면 비우기)"></span></label>
+</div></div></div>
+<div class="pn-row"><span class="pn-k">② 내 캐릭터</span><div class="pn-v">
+<span class="pn-radio"><label><input type="radio" name="pnCnt" value="1">1명</label><label><input type="radio" name="pnCnt" value="2">2명</label><label><input type="radio" name="pnCnt" value="3" checked>3명</label></span>
+<div class="namebar"><label>캐릭터 1 <input id="nmN" placeholder="예: 귀찮냥"></label><label class="c2">캐릭터 2 <input id="nmY" placeholder="예: 귀찮양"></label><label class="c3">캐릭터 3 <input id="nmW" placeholder="예: 왁뿌냥"></label></div>
+<p class="pn-note">참고 이미지에 저장한 이름과 <b>똑같이</b> 적으세요. 시연(개미와 베짱이)에서는 캐릭터 1 = 베짱이, 2·3 = 개미입니다.</p></div></div>
+<div class="pn-row"><span class="pn-k">③ 배역</span><div class="pn-v"><div id="pnCast"></div>
+<div id="pnCos" class="pn-cos" hidden><b>한 캐릭터가 두 역 이상을 맡습니다.</b> 무엇으로 구분할까요? <span class="pn-radio"><label><input type="radio" name="pnCosT" value="인형 모자" checked>인형 모자 (추천)</label><label><input type="radio" name="pnCosT" value="탈">탈</label></span></div></div></div>
+<div class="pn-row"><span class="pn-k">④ 분량</span><div class="pn-v"><select id="pnN"><option>6</option><option>8</option><option>10</option><option>12</option></select> 장면 + 표지 1장</div></div>
+<div class="pn-row"><span class="pn-k">⑤ 읽을 사람</span><div class="pn-v"><select id="pnRd"><option>유아·부모</option><option>초등</option><option>어른</option></select></div></div>
+<div class="pn-row"><span class="pn-k">⑥ 결말</span><div class="pn-v"><select id="pnEnd"><option>따뜻하게</option><option>원작대로</option><option>반전</option></select></div></div>
+</div>
+<div class="box tip"><div class="t">장면 수는 이렇게 고르세요</div>이솝 우화는 짧아서 <b>6장면</b>이면 처음·중간·고비·끝이 다 들어갑니다. 내가 쓴 이야기가 길거나 장면을 더 보여 주고 싶으면 8·10·12로 늘리세요. 장면이 늘수록 그림 그리는 시간도 늘어납니다(시연 기준 한 장에 1분 안팎).</div>
+<h3>내 프롬프트 — 순서대로 같은 채팅에 보내세요</h3>
+<div class="prompt gen"><div class="ph">1 · 각색 표 (STEP 4 · @로 내 캐릭터를 먼저 넣고 붙이기)<button onclick="cp(this)">복사</button></div><pre id="pp1"></pre></div>
+<div class="prompt gen"><div class="ph">2 · 동화용 캐릭터 시트 (STEP 5 · @로 내 캐릭터 시트를 넣거나 +로 첨부하고 붙이기)<button onclick="cp(this)">복사</button></div><pre id="pp2"></pre></div>
+<div class="prompt gen"><div class="ph">3 · 1장면 (STEP 6)<button onclick="cp(this)">복사</button></div><pre id="pp3"></pre></div>
+<div class="prompt gen"><div class="ph">4 · 2장면 (STEP 6)<button onclick="cp(this)">복사</button></div><pre id="pp4"></pre></div>
+<div class="prompt gen"><div class="ph">5 · 나머지 장면과 표지 (STEP 6)<button onclick="cp(this)">복사</button></div><pre id="pp5"></pre></div>
+</div>
+
+</div>
 <div class="zone ex"><span>설명</span></div>
 <div class="grid">
 <div class="card" id="s3-copy"><h2>왜 「개미와 베짱이」인가 — 저작권이 끝난 이야기</h2>
@@ -555,12 +607,50 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <ul><li><b>6장면</b>이면 처음(여름) → 중간(가을·첫눈) → 고비(문 두드리기) → 끝(함께 겨울)이 다 들어가면서 2교시 안에 그릴 수 있습니다.</li>
 <li>장면마다 <b>본문 두세 문장 + 그림 설명(계절·표정·동작·샷·앵글)</b>을 먼저 정해 두면, 그림이 장면마다 흔들리지 않습니다.</li>
 <li>판형은 <b>3:4 세로</b>. 폰에서 보기 좋고, 그림책 느낌이 납니다.</li></ul>
-<div class="box set"><div class="t">캐릭터가 모자라면</div>캐릭터가 둘뿐이면 개미를 한 명으로, 하나뿐이면 베짱이만 내 캐릭터로 하고 "개미는 새로 만들어 줘"라고 쓰세요. 프롬프트의 이름 칸에서 없는 이름은 지우면 됩니다.</div>
+<div class="box set"><div class="t">캐릭터가 하나·둘뿐이면</div>아래 「캐릭터가 하나·둘뿐일 때」 카드처럼 <b>인형 모자(또는 탈)</b>를 바꿔 쓰며 한 캐릭터가 여러 역을 맡습니다. 패널이 프롬프트에 자동으로 넣어 줍니다.</div>
+</div>
+<div class="card full" id="s3-one"><h2>캐릭터가 하나·둘뿐일 때 — 인형 모자(또는 탈)로 한 캐릭터가 여러 역</h2>
+<p>연극에서 배우 한 명이 <b>모자만 바꿔 쓰고</b> 여러 역을 하는 것과 같습니다. 내 캐릭터의 <b>얼굴·몸·무늬·색은 그대로</b> 두고, <b>머리에 쓴 것만</b> 배역마다 바꿉니다. 그러면 캐릭터가 하나뿐이어도 「토끼와 거북이」처럼 여러 동물이 나오는 이야기를 만들 수 있습니다.</p>
+<svg viewBox="0 0 900 190" width="100%" role="img" aria-label="한 캐릭터가 모자를 바꿔 세 역을 맡는 그림">
+<g font-size="14" text-anchor="middle" fill="#1F2A30">
+<rect x="10" y="20" width="200" height="150" rx="14" fill="#FFF6E8" stroke="#EBCFA0"/><text x="110" y="60" font-weight="700" fill="#7A4B00">내 캐릭터 하나</text><text x="110" y="88">귀찮냥</text><text x="110" y="120" font-size="12" fill="#5C676D">얼굴·몸·무늬·색은</text><text x="110" y="140" font-size="12" fill="#5C676D">모든 역에서 똑같이</text>
+<rect x="300" y="20" width="180" height="150" rx="14" fill="#fff" stroke="#E8B4A6"/><circle cx="390" cy="60" r="18" fill="#D64534"/><text x="390" y="105" font-weight="700">토끼 역</text><text x="390" y="130" font-size="12">빨간 토끼 인형 모자</text>
+<rect x="500" y="20" width="180" height="150" rx="14" fill="#fff" stroke="#B9C8EC"/><circle cx="590" cy="60" r="18" fill="#285AC8"/><text x="590" y="105" font-weight="700">거북이 역</text><text x="590" y="130" font-size="12">파란 거북이 인형 모자</text>
+<rect x="700" y="20" width="180" height="150" rx="14" fill="#fff" stroke="#BFDCD5"/><circle cx="790" cy="60" r="18" fill="#0F6E66"/><text x="790" y="105" font-weight="700">숲 친구 역</text><text x="790" y="130" font-size="12">초록 다람쥐 인형 모자</text></g>
+<g stroke="#9AA5AA" stroke-width="2" fill="none" marker-end="url(#ar2)"><path d="M212 95 C250 95 260 95 296 95"/></g></svg>
+<table><tr><th></th><th>인형 모자 (추천)</th><th>탈</th></tr>
+<tr><td>모습</td><td>동물 머리 모양 털모자를 씀</td><td>동물 얼굴 탈을 <b>이마 위로 올려</b> 씀</td></tr>
+<tr><td>좋은 점</td><td>얼굴이 그대로 보여 <b>같은 캐릭터</b>라는 게 잘 유지됨</td><td>전통 탈놀이 느낌, 역할이 분명함</td></tr>
+<tr><td>조심할 점</td><td>모자 색이 비슷하면 헷갈림 → 역마다 색을 다르게</td><td>탈이 얼굴을 가리면 다른 캐릭터처럼 보임 → 패널이 "이마 위로"를 자동으로 넣음</td></tr></table>
+<h3>이렇게 합니다 — 다섯 단계</h3>
+<ol class="steps">
+<li><b>패널에서</b> ② 내 캐릭터 「1명」(또는 2명)을 고르면, ③ 배역이 같은 캐릭터로 채워지고 <b>「인형 모자 / 탈」</b> 선택이 나타납니다. 같은 동물 역이 둘이면(개미 1·2) 모자 <b>색</b>으로 나눕니다(빨강·파랑·초록 순서로 자동).</li>
+<li><b>각색 표</b>: 프롬프트 1을 보내면, 표의 그림 설명에 <b>장면마다 누가 어떤 모자를 썼는지</b>가 적혀 나옵니다. 이 줄이 빠졌으면 "그림 설명마다 모자를 적어 줘"라고 한 번 더 말합니다.</li>
+<li><b>동화용 시트</b>: 프롬프트 2를 보낼 때 <span class="kbd">@</span>로 내 캐릭터 시트를 함께 넣습니다. 윗줄에 <b>배역별로 모자 쓴 모습</b>이 나란히 나오면 성공입니다.</li>
+<li><b>장면</b>: 프롬프트 3~5로 그립니다. 장면마다 모자가 바뀌지 않았는지 봅니다.</li>
+<li><b>검수</b>: 모자를 안 쓰고 나온 장면은 "<b>N장면에서 토끼 역 귀찮냥이 빨간 토끼 인형 모자를 안 썼어. 다시 씌워 줘. 다른 건 그대로.</b>"로 고칩니다.</li></ol>
+<div class="box set"><div class="t">캐릭터가 둘이면</div>한 명은 모자 없이 <b>원래 모습</b>으로 주인공을 맡고, 다른 한 명이 나머지 역을 <b>모자를 바꿔 가며</b> 맡습니다. 패널 ③ 배역에서 누가 어떤 역을 맡을지 직접 바꿀 수 있습니다. <b>한 장면에 같은 캐릭터가 둘·셋 함께 나와도 괜찮습니다</b> — 머리에 쓴 것으로 배역이 구분됩니다.</div>
+<h3>시연 — 귀찮냥 하나로 「토끼와 거북이」 8장면</h3>
+<div class="shots shots2">
+<figure class="shot"><img src="img/one/one_adapt.jpg" alt="모자가 적힌 각색 표"><figcaption>① 각색 표 — 그림 설명마다 "빨간 토끼 인형 모자를 쓴 귀찮냥", "파란 거북이 인형 모자를 쓴 귀찮냥"이 적혀 나옴</figcaption></figure>
+<figure class="shot"><img src="img/one/one_sheet_input.jpg" alt="@로 시트를 넣은 입력창"><figcaption>② 시트 프롬프트 — <span class="kbd">@</span>로 「귀찮냥시트」를 넣고 프롬프트 2를 붙인 모습</figcaption></figure>
+</div>
+<figure class="shot"><img src="img/one/one_sheet.jpg" alt="배역별 모자 시트"><figcaption>③ 동화용 시트 — 윗줄은 배역별 정면(빨간 토끼·파란 거북이·초록 다람쥐 인형 모자), 아랫줄은 대표 포즈. 얼굴·귀 무늬·몸은 세 역 모두 똑같은 귀찮냥</figcaption></figure>
+<div class="shots shots2">
+<figure class="shot"><img src="img/one/one_sc1.jpg" alt="1장면"><figcaption>④ 1장면 — 토끼 역(빨간 모자)이 돌을 뛰어넘고, 거북이 역(파란 모자)이 바라봄. 위쪽 하늘은 글자 자리로 비어 있음</figcaption></figure>
+<figure class="shot"><img src="img/one/one_sc2.jpg" alt="3장면"><figcaption>⑤ 3장면 「하나, 둘, 셋!」 — 한 장면에 귀찮냥이 셋 나와도 모자 색만으로 다람쥐·거북이·토끼 역이 구분됨</figcaption></figure>
+<h3>시연 2 — 캐릭터 둘(귀찮냥·귀찮양) + 탈, 내가 쓴 이야기 「김장하는 날」 6장면</h3>
+<p>패널에서 「직접 쓰기」로 줄거리와 역할(덜렁이 친구 · 꼼꼼이 다람쥐 · 부엉이 할머니)을 넣고, 캐릭터 2명, 구분은 「탈」을 고른 결과입니다. 귀찮냥은 원래 모습으로 덜렁이 친구, 귀찮양은 탈을 바꿔 쓰며 다람쥐와 할머니를 맡았습니다.</p>
+<div class="shots shots2">
+<figure class="shot"><img src="img/one/two_adapt.jpg" alt="탈이 적힌 각색 표"><figcaption>① 각색 표 — "빨간 꼼꼼이 다람쥐 탈을 이마 위에 쓴 귀찮양", "탈 없는 귀찮냥"처럼 장면마다 적힘</figcaption></figure>
+<figure class="shot"><img src="img/one/two_sheet.jpg" alt="탈 시트"><figcaption>② 동화용 시트 — 귀찮냥은 탈 없이, 귀찮양은 빨간 다람쥐 탈·파란 부엉이 탈을 이마 위에. 얼굴은 그대로 보여 같은 귀찮양임을 알 수 있음. 아랫줄은 소금 뿌리기·소금 그릇·배추 헹구기 포즈</figcaption></figure>
+</div>
+</div>
 </div>
 </div>
 <div class="zone do"><span>실행</span></div>
 <div class="grid">
-<div class="card full" id="s3-do"><h2>① 각색 표 받기</h2>
+<div class="card full" id="s3-do"><h2>① 각색 표 받기 — 시연 「개미와 베짱이」 (패널을 썼다면 패널의 프롬프트 1을 보내세요)</h2>
 <ol class="steps"><li>새 채팅 → <span class="menu">Work</span> → 모델 <b>GPT-6.2 Sol · Medium</b></li>
 <li>입력창에 <span class="kbd">@</span>를 치고 내 캐릭터 세 명을 하나씩 골라 넣습니다. (파란 글자로 바뀌면 들어간 것)</li>
 <li>그 뒤에 아래 프롬프트를 붙여 보냅니다. <b>이미지는 아직 만들지 않습니다.</b></li></ol>
@@ -578,7 +668,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 
 <!-- ================= STEP 4 ================= -->
 <section class="step" id="s4" data-title="동화용 캐릭터 시트">
-<div class="stephead"><div class="no">STEP 4 · 2교시</div><h1>동화용 캐릭터 시트 — 세 캐릭터를 한 그림책 식구로</h1>
+<div class="stephead"><div class="no">STEP 5 · 2교시</div><h1>동화용 캐릭터 시트 — 세 캐릭터를 한 그림책 식구로</h1>
 <p>캐릭터를 따로 만들었다면 <b>재질·화풍이 서로 다를 수 있습니다.</b> 그대로 한 장면에 넣으면 한 명만 다른 책에서 온 것처럼 보입니다. 장면을 그리기 전에 세 캐릭터를 <b>한 장의 시트</b>로 맞춥니다.</p></div>
 <div class="zone ex"><span>설명</span></div>
 <div class="grid">
@@ -594,7 +684,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 </div>
 <div class="zone do"><span>실행</span></div>
 <div class="grid">
-<div class="card full" id="s4-do"><h2>① 동화용 시트 만들기 (STEP 3과 같은 채팅에서)</h2>
+<div class="card full" id="s4-do"><h2>① 동화용 시트 만들기 (STEP 4와 같은 채팅에서)</h2>
 <ol class="steps"><li>각색 표를 받은 <b>같은 채팅</b>에서 이어 합니다. (앞의 표를 기억해야 하니까요)</li>
 <li>입력창 왼쪽 <span class="menu">+</span> → 내 캐릭터 시트 세 장을 <b>베짱이 → 개미1 → 개미2 순서로</b> 첨부합니다. 시트가 없으면 캐릭터 그림 한 장씩이라도 괜찮습니다.</li>
 <li>아래 프롬프트를 붙여 보냅니다.</li></ol>
@@ -607,7 +697,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 
 <!-- ================= STEP 5 ================= -->
 <section class="step" id="s5" data-title="장면 그리기">
-<div class="stephead"><div class="no">STEP 5 · 2교시</div><h1>장면 그리기 — 1장면은 자세히, 나머지는 "같은 규칙으로"</h1>
+<div class="stephead"><div class="no">STEP 6 · 2교시</div><h1>장면 그리기 — 1장면은 자세히, 나머지는 "같은 규칙으로"</h1>
 <p>첫 장면에서 규칙(시트 유지·3:4·글자 없이·위쪽 빈자리)을 정해 주면, 그다음부터는 <b>짧은 한 줄</b>로도 같은 규칙을 지킵니다. 남은 장면은 <b>한 번에 몰아서</b> 시켜도 됩니다.</p></div>
 <div class="zone ex"><span>설명</span></div>
 <div class="grid">
@@ -652,7 +742,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 
 <!-- ================= STEP 6 ================= -->
 <section class="step" id="s6" data-title="검수·고치기">
-<div class="stephead"><div class="no">STEP 6 · 2교시</div><h1>검수하고 고치기 — 계절, 표지, 캐릭터</h1>
+<div class="stephead"><div class="no">STEP 7 · 2교시</div><h1>검수하고 고치기 — 계절, 표지, 캐릭터</h1>
 <p>AI 그림은 한 장씩 보면 예쁘지만, <b>책으로 이어 보면</b> 틀린 곳이 보입니다. 사람이 마지막에 확인하는 단계입니다.</p></div>
 <div class="zone ex"><span>설명</span></div>
 <div class="grid">
@@ -688,7 +778,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 
 <!-- ================= STEP 7 ================= -->
 <section class="step" id="s7" data-title="캔바로 책 만들기">
-<div class="stephead"><div class="no">STEP 7 · 2교시</div><h1>캔바로 그림책 만들기 — 챗GPT 안의 캔바 앱으로</h1>
+<div class="stephead"><div class="no">STEP 8 · 2교시</div><h1>캔바로 그림책 만들기 — 챗GPT 안의 캔바 앱으로</h1>
 <p>그림 일곱 장을 하나하나 내려받아 올리지 않아도 됩니다. 챗GPT 입력창에서 <span class="kbd">@Canva</span>를 부르면 <b>같은 채팅의 그림으로 캔바 디자인</b>을 바로 만들어 줍니다.</p></div>
 <div class="zone ex"><span>설명</span></div>
 <div class="grid">
@@ -733,7 +823,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 
 <!-- ================= STEP 8 ================= -->
 <section class="step" id="s8" data-title="헤이진 플립북">
-<div class="stephead"><div class="no">STEP 8 · 2교시</div><h1>헤이진 플립북으로 내보내기 — 로그인 없이 링크 하나</h1>
+<div class="stephead"><div class="no">STEP 9 · 2교시</div><h1>헤이진 플립북으로 내보내기 — 로그인 없이 링크 하나</h1>
 <p>헤이진(Heyzine)은 PDF나 캔바 디자인을 <b>책장 넘기듯 보는 전자책</b>으로 바꿔 주는 서비스입니다. 캔바 공유 메뉴에서 바로 보낼 수 있고, <b>로그인 없이도</b> 링크가 나옵니다.</p></div>
 <div class="zone do"><span>실행</span></div>
 <div class="grid">
@@ -787,7 +877,7 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,tabs=document.getElementById('tabs');
 var btns=[],r1=document.createElement('div'),r2=document.createElement('div');r1.className='row';r2.className='row toon';
 tabs.appendChild(r1);tabs.appendChild(r2);r1.innerHTML='<span class="lab">1교시 스킬</span>';r2.innerHTML='<span class="lab">2교시 동화책</span>';
-steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=i+' '+s.dataset.title;if(i>=3)b.className='tt';b.onclick=function(){go(i)};(i<3?r1:r2).appendChild(b);btns.push(b)});
+steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=i+' '+s.dataset.title;if(i>=4)b.className='tt';b.onclick=function(){go(i)};(i<4?r1:r2).appendChild(b);btns.push(b)});
 var OPT=['s2-ref','s0-result','s3-why'];
 [].slice.call(document.querySelectorAll('.card[id]')).forEach(function(c){var h=c.querySelector('h2');if(!h)return;c.dataset.t=h.textContent;var o=OPT.indexOf(c.id)>-1;c.dataset.lv=o?'opt':'req';h.insertAdjacentHTML('afterbegin','<span class="lv '+(o?'opt">나중에 연습':'req">필수')+'</span>')});
 function side(){var s=steps[cur],h='<b>STEP '+cur+' 안의 카드</b>',mode='';
@@ -798,15 +888,71 @@ function go(i){if(i<0||i>=steps.length)return;cur=i;steps.forEach(function(s,j){
  btns.forEach(function(b,j){b.classList.toggle('on',j===i)});
  document.getElementById('pos').textContent='STEP '+i+' / '+(steps.length-1);document.getElementById('prev').style.visibility=i?'visible':'hidden';document.getElementById('next').style.visibility=i<steps.length-1?'visible':'hidden';
  side();window.scrollTo(0,0)}
-var raw=[].slice.call(document.querySelectorAll('.prompt pre')).map(function(p){return p.textContent});
+var raw=[].slice.call(document.querySelectorAll('.prompt:not(.gen) pre')).map(function(p){return p.textContent});
 function names(){var n=document.getElementById('nmN').value.trim()||'베짱이 캐릭터',y=document.getElementById('nmY').value.trim()||'개미 캐릭터1',w=document.getElementById('nmW').value.trim()||'개미 캐릭터2';
- document.querySelectorAll('.prompt pre').forEach(function(p,i){p.textContent=raw[i].replace(/\{N\}/g,n).replace(/\{Y\}/g,y).replace(/\{W\}/g,w)});
+ document.querySelectorAll('.prompt:not(.gen) pre').forEach(function(p,i){p.textContent=raw[i].replace(/\{N\}/g,n).replace(/\{Y\}/g,y).replace(/\{W\}/g,w)});
  document.querySelectorAll('.card p,.card li,.box').forEach(function(el){if(el.dataset.r===undefined&&/\{[NYW]\}/.test(el.innerHTML))el.dataset.r=el.innerHTML;if(el.dataset.r!==undefined)el.innerHTML=el.dataset.r.replace(/\{N\}/g,n).replace(/\{Y\}/g,y).replace(/\{W\}/g,w)})}
 document.getElementById('nmN').oninput=names;document.getElementById('nmY').oninput=names;document.getElementById('nmW').oninput=names;
 function cp(b){var t=b.closest('.prompt').querySelector('pre').textContent;var done=function(){var o=b.textContent;b.textContent='복사됨';setTimeout(function(){b.textContent=o},1200)};
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t);done()})}else{fb(t);done()}}
 function fb(t){var a=document.createElement('textarea');a.value=t;a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
 var f=20;function fs(d){f=Math.max(16,Math.min(28,f+d));document.documentElement.style.setProperty('--fs',f+'px')}
-names();go(0);
+// 동화 설계 패널: 입력값 → 프롬프트 5개
+var STORIES={
+ '개미와 베짱이':{src:'이솝 우화 「개미와 베짱이」',roles:['베짱이','개미 1','개미 2'],hat:['베짱이','개미','개미'],end:'원작의 교훈은 살리되, 마지막에 개미들이 베짱이를 집에 들여 겨울을 함께 나고 베짱이는 노래로 보답하는'},
+ '토끼와 거북이':{src:'이솝 우화 「토끼와 거북이」',roles:['토끼','거북이','응원하는 숲 친구'],hat:['토끼','거북이','다람쥐'],end:'거북이가 이기는 원작 줄거리는 지키되, 마지막에 토끼가 거북이를 축하하고 둘이 함께 다시 걷는'},
+ '해와 바람':{src:'이솝 우화 「해와 바람」',roles:['해','바람','외투 입은 나그네'],hat:['해님','구름','나그네 모자'],end:'해가 이기는 원작 줄거리는 지키되, 마지막에 바람이 해에게 따뜻함을 배우는'},
+ '사자와 생쥐':{src:'이솝 우화 「사자와 생쥐」',roles:['사자','생쥐','숲 친구'],hat:['사자','생쥐','다람쥐'],end:'생쥐가 그물을 갉아 사자를 구하는 원작 줄거리는 지키되, 마지막에 둘이 친구가 되는'},
+ '시골 쥐와 서울 쥐':{src:'이솝 우화 「시골 쥐와 서울 쥐」',roles:['시골 쥐','서울 쥐','고양이'],hat:['시골 쥐','서울 쥐','고양이'],end:'시골 쥐가 집으로 돌아가는 원작 줄거리는 지키되, 마지막에 서울 쥐가 시골로 놀러 오는'}
+};
+var ENDS={'원작대로':'원작 그대로의 교훈으로 끝나는','따뜻하게':null,'반전':'마지막 장면에서 아이가 웃을 만한 작은 반전이 있는'};
+var READERS={'유아·부모':'5세에서 8세 아이와 함께 읽는 부모','초등':'초등학생이 혼자 읽는','어른':'어른이 읽는 짧은 그림 에세이'};
+var COLORS=['빨간','파란','초록'];
+function jo(w,a,b){var t=w.replace(/[^가-힣]+$/,'');var c=t.charCodeAt(t.length-1);if(c<0xAC00||c>0xD7A3)return w+a;return w+(((c-0xAC00)%28)?a:b)}
+function build(o){
+ // o: {story, own:{title,plot,roles[]}, chars[], assign[] (role->char index), costume:'인형 모자'|'탈', scenes, reader, end}
+ var st=o.story==='직접 쓰기'?{src:'내가 쓴 이야기 「'+(o.own.title||'(제목)')+'」',roles:o.own.roles.filter(Boolean),end:null,plot:o.own.plot}:STORIES[o.story];
+ var roles=st.roles, chars=o.chars, n=o.scenes;
+ var count={}; roles.forEach(function(r,i){var c=o.assign[i];count[c]=(count[c]||0)+1});
+ var multi=Object.keys(count).some(function(k){return count[k]>1});
+ var look=[], ci={};
+ roles.forEach(function(r,i){var c=o.assign[i],name=chars[c],k=(ci[c]=(ci[c]||0)+1)-1;
+  var base=(st.hat&&st.hat[i])||r.replace(/ \d$/,'');
+  if(count[c]>1){var w=COLORS[k]+' '+base+(o.costume==='탈'?' 탈':' 인형 모자');look.push({r:r,name:name,desc:name+' + '+w});}
+  else look.push({r:r,name:name,desc:name+' 그대로'});});
+ var cast=look.map(function(l){return l.r+'='+l.desc}).join(', ');
+ var endTxt=ENDS[o.end]||(st.end?st.end:'마음이 따뜻해지는');
+ var who=Array.from(new Set(o.assign.map(function(c){return chars[c]}))).join('·');
+ var costumeRule=multi?' 같은 캐릭터가 여러 역을 맡으니, 역마다 머리에 쓴 것('+o.costume+')으로만 구분하고 얼굴·몸·무늬·색은 똑같이 유지해 줘.'+(o.costume==='탈'?' 탈은 얼굴을 가리지 않게 이마 위로 올려 쓴 모습으로 그려 줘.':'')+' 표의 그림 설명에는 장면마다 누가 어떤 '+jo(o.costume,'을','를')+' 썼는지 꼭 적어 줘.':'';
+ var p1='위 캐릭터('+who+')로 '+jo(st.src,'을','를')+' 그림책으로 각색하려고 해.'+(st.plot?' 줄거리: '+st.plot:'')+' 배역: '+cast+'.'+costumeRule+' 읽을 사람: '+READERS[o.reader]+'. 분량: 표지 1장 + 본문 '+n+'장면, 판형 3:4 세로. 결말: '+endTxt+' 결말. 장면마다 ① 장면 제목 ② 그림책 본문(두세 문장, 읽기 쉬운 말) ③ 그림 설명(계절·배경, 등장 캐릭터와 표정·동작, 샷 크기와 앵글)을 표로 정리해 줘. 표지 제목 후보 3개도 함께 제안해 주고, 이미지는 아직 만들지 마.';
+ var uniq=Array.from(new Set(o.assign)).map(function(c){return chars[c]});
+ var p2='이 메시지에 넣은 그림은 '+uniq.join(', ')+'의 캐릭터 시트야. 위에서 정한 그림책에 쓸 "동화용 캐릭터 시트"를 한 장으로 만들어 줘. 재질 통일: 보송한 펠트·양모 질감, 무광. 얼굴·무늬·색은 원래 캐릭터와 똑같이 유지. 구성: 윗줄은 배역마다 정면 모습을 나란히 — '+look.map(function(l){return l.r+' 역은 '+l.desc}).join(', ')+'. 아랫줄은 각 배역이 동화 속에서 하는 대표 포즈. '+(multi?'같은 캐릭터라도 머리에 쓴 '+o.costume+'만 보고 배역을 알아볼 수 있게 크고 또렷하게. ':'')+'흰 배경, 따뜻하고 부드러운 조명, 글자 없이, 가로 16:9.';
+ var p3='좋아. 방금 만든 동화용 캐릭터 시트를 기준으로, 위 표의 1장면 그림을 만들어 줘. 표의 그림 설명(계절·배경, 표정·동작, 샷 크기·앵글)을 그대로 따르고, 캐릭터의 펠트 질감과 생김새'+(multi?', 배역별 '+o.costume:'')+'까지 시트와 똑같이 유지. 판형 3:4 세로, 그림 안에 글자 넣지 말고, 화면 위쪽 4분의 1은 본문 글을 얹을 수 있게 비워 둬.';
+ var p4='좋아. 같은 규칙으로 2장면 그림을 만들어 줘.';
+ var p5='좋아. 같은 규칙으로 3장면부터 '+n+'장면까지, 그리고 표지까지 한 장씩 차례로 만들어 줘. 표지는 표의 표지 그림 설명대로, 위쪽에 제목 넣을 자리를 넉넉히 비워 둬.';
+ return [p1,p2,p3,p4,p5];
+}
+
+
+function pnVal(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+function pnChars(){var c=+pnVal('pnCnt'),ids=['nmN','nmY','nmW'],dflt=['캐릭터 1','캐릭터 2','캐릭터 3'];return ids.slice(0,c).map(function(id,i){return document.getElementById(id).value.trim()||dflt[i]})}
+function pnRoles(){var s=document.getElementById('pnStory').value;if(s==='직접 쓰기'){var r=['pnR1','pnR2','pnR3'].map(function(i){return document.getElementById(i).value.trim()});if(!r[0])r[0]='역할 1';if(!r[1])r[1]='역할 2';return r.filter(Boolean)}return STORIES[s].roles}
+var pnAssign=null,pnKey='';
+function pnCastUI(){var roles=pnRoles(),chars=pnChars(),key=roles.join('|')+'#'+chars.length;
+ if(key!==pnKey||!pnAssign){pnAssign=roles.map(function(r,i){return Math.min(i,chars.length-1)});pnKey=key}
+ var h='';roles.forEach(function(r,i){h+='<div class="pn-castrow"><b>'+r+' 역</b><select data-i="'+i+'">'+chars.map(function(c,j){return '<option value="'+j+'"'+(pnAssign[i]===j?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>'});
+ var box=document.getElementById('pnCast');box.innerHTML=h;
+ box.querySelectorAll('select').forEach(function(s){s.onchange=function(){pnAssign[+s.dataset.i]=+s.value;pnGo()}})}
+function pnGo(){var cnt=+pnVal('pnCnt');document.querySelectorAll('#s3-panel .namebar .c2').forEach(function(e){e.style.display=cnt>=2?'':'none'});document.querySelectorAll('#s3-panel .namebar .c3').forEach(function(e){e.style.display=cnt>=3?'':'none'});
+ var st=document.getElementById('pnStory').value;document.getElementById('pnOwn').hidden=st!=='직접 쓰기';
+ pnCastUI();var roles=pnRoles(),cnts={};pnAssign.slice(0,roles.length).forEach(function(c){cnts[c]=(cnts[c]||0)+1});
+ var multi=Object.keys(cnts).some(function(k){return cnts[k]>1});document.getElementById('pnCos').hidden=!multi;
+ var o={story:st,own:{title:document.getElementById('pnTitle').value.trim(),plot:document.getElementById('pnPlot').value.trim()||'(줄거리를 적어 주세요)',roles:roles},chars:pnChars(),assign:pnAssign.slice(0,roles.length),costume:pnVal('pnCosT')||'인형 모자',scenes:+document.getElementById('pnN').value,reader:document.getElementById('pnRd').value,end:document.getElementById('pnEnd').value};
+ var p=build(o);for(var i=0;i<5;i++)document.getElementById('pp'+(i+1)).textContent=p[i]}
+['pnStory','pnN','pnRd','pnEnd'].forEach(function(id){document.getElementById(id).addEventListener('change',pnGo)});
+['pnTitle','pnPlot','pnR1','pnR2','pnR3','nmN','nmY','nmW'].forEach(function(id){document.getElementById(id).addEventListener('input',pnGo)});
+document.querySelectorAll('input[name="pnCnt"],input[name="pnCosT"]').forEach(function(e){e.addEventListener('change',pnGo)});
+
+names();pnGo();go(0);
 </script>
 </body></html>
