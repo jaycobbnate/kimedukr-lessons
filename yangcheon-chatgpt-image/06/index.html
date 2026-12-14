@@ -102,6 +102,22 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 .thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}@media(max-width:900px){.thumbs{grid-template-columns:repeat(4,1fr)}}
 .thumbs figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.thumbs figcaption{font-size:.62rem;color:var(--sub);padding:.2rem .3rem;line-height:1.3}
 .check{list-style:none;padding-left:0!important}.check li:before{content:"☐ ";color:var(--point)}
+.cn-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.45rem;margin:.6rem 0}
+.cn-strip img{width:100%;display:block;border:1px solid var(--line);border-radius:8px}
+.cn-strip4{grid-template-columns:repeat(4,1fr)}@media(max-width:700px){.cn-strip4{grid-template-columns:repeat(2,1fr)}}
+.cn-strip figure{margin:0}.cn-strip figcaption{font-size:.68rem;color:var(--sub);padding:.25rem 0;line-height:1.4}
+.cn-more details,.cn-detail{border:1px solid var(--line);border-radius:12px;margin:.5rem 0;background:#fff}
+.cn-more summary,.cn-detail summary{cursor:pointer;list-style:none;padding:.7rem 1rem;font-weight:700;color:var(--point);display:flex;gap:.5rem;align-items:center}
+.cn-more summary::-webkit-details-marker,.cn-detail summary::-webkit-details-marker{display:none}
+.cn-more summary::before,.cn-detail summary::before{content:'▶';font-size:.7em;transition:transform .2s}
+.cn-more details[open] summary::before,.cn-detail[open] summary::before{transform:rotate(90deg)}
+.cn-more details[open] summary,.cn-detail[open] summary{border-bottom:1px solid var(--line);background:#F7FAF9;border-radius:12px 12px 0 0}
+.cn-body{padding:.3rem 1rem .8rem}
+.cn-who{background:#FAFBFB;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin:.8rem 0}
+.cn-band{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}@media(max-width:700px){.cn-band{grid-template-columns:1fr}}
+.cn-band figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.cn-band img{width:100%;display:block}
+.cn-band figcaption{font-size:.8rem;padding:.5rem .7rem;line-height:1.6}.cn-band ol{margin:.3rem 0 0 1.1rem;padding:0}
+.cn-legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.78rem;color:var(--sub);margin:.3rem 0}.cn-legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;margin-right:.3rem;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -235,6 +251,178 @@ svg text{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-ser
 <p><b>재료</b>(뉴스·이슈·내 이야기) 하나와 <b>형식</b>(카드뉴스·인스타툰) 하나를 골라 내 작품 한 편을 끝까지 만듭니다. 같은 일을 <b>스킬을 쓸 때</b>와 <b>안 쓸 때</b> 두 가지 프롬프트로 모두 실어 두었습니다. 둘 다 수업 전에 강사 계정에서 그대로 보내 확인한 결과입니다.</p></div>
 <div class="zone ex"><span>설명</span></div>
 <div class="grid">
+<div class="card full" id="s2-kimedu"><h2>김에듀 카드뉴스로 보는 캐릭터 나누기·배치</h2>
+<p>강사가 실제로 만들어 인스타에 올린 카드뉴스입니다. <b>대표 예시 한 세트</b>를 같이 보면서 "캐릭터에게 역할을 어떻게 나눴는지, 한 장 안에 무엇을 어디에 놓았는지, 몇 장을 어떤 순서로 기획했는지"를 읽어 봅니다. 아래 버튼을 누르면 다른 세트도 설명과 함께 펼쳐집니다. 그림을 누르면 크게 볼 수 있습니다.</p>
+<div class="box tip"><div class="t">보기 전에</div>모두 <b>세로 9:16</b>(인스타 스토리·릴스 크기)으로 만든 것입니다. 오늘 실습은 피드용 <b>4:5</b>라서 세로가 조금 짧아집니다. 배치 원리는 같습니다. 카드 속 요금·기능 정보는 <b>만든 날짜 기준</b>이라 지금은 달라졌을 수 있으니, 내용이 아니라 <b>디자인과 기획</b>을 보세요.</div>
+
+<h3>가장 중요한 것 · 두 명, 세 명을 어디에 놓고 어떻게 이야기를 만들었나</h3>
+<p>강사 카드뉴스 네 장 위에 <b>색 띠</b>로 구역을 표시했습니다. 왼쪽 번호 순서대로 읽힙니다. 앞의 두 장은 <b>"글은 위, 캐릭터는 아래"</b>, 뒤의 두 장은 <b>"캐릭터는 가운데, 내용은 아래"</b>입니다. 그림을 누르면 크게 볼 수 있습니다.</p>
+<div class="cn-legend"><span><i style="background:#285AC8"></i>대제목</span><span><i style="background:#0F6E66"></i>내용</span><span><i style="background:#E6821A"></i>캐릭터</span><span><i style="background:#D64534"></i>행동 한 줄</span></div>
+
+<div class="cn-who"><h3>두 명 — 글은 위, 캐릭터는 아래 · "묻고 답하며" 이야기가 굴러갑니다</h3>
+<p><b>이야기 틀</b>: 귀찮냥이 <b>독자의 궁금증</b>을 대신 묻고, 귀찮양이 <b>근거를 들어 답합니다</b>. 장마다 질문 하나·답 하나가 오가니 장을 넘길수록 이야기가 앞으로 나갑니다.</p>
+<div class="cn-band">
+<figure><a href="img/cn/b_jb04.jpg" target="_blank"><img src="img/cn/b_jb04.jpg" alt="일자리 4장 배치"></a><figcaption><b>기본형</b> · 일자리 4장
+<ol><li><b>대제목</b>에서 "두 숫자를 빼면 답이 나올까?" 하고 묻습니다.</li>
+<li>바로 밑 <b>내용</b>에서 설명 두 줄 + 숫자 말풍선 둘로 답을 전합니다. 숫자 하나는 냥, 하나는 양 — 말풍선도 나눠 가졌습니다.</li>
+<li>맨 아래 <b>캐릭터</b>는 말풍선의 주인이 되어 장면을 받쳐 줍니다. 냥은 계산기, 양은 손가락.</li></ol></figcaption></figure>
+<figure><a href="img/cn/b_cr01.jpg" target="_blank"><img src="img/cn/b_cr01.jpg" alt="코드 레드 1장 배치"></a><figcaption><b>문답형</b> · 코드 레드 1장(표지)
+<ol><li><b>대제목</b> + 부제 한 줄로 주제를 던집니다.</li>
+<li>가운데는 설명 대신 <b>대화 한 번</b>: 왼쪽 질문(냥) → 오른쪽 답(양). 눈이 왼쪽에서 오른쪽으로 읽으니 순서대로 읽힙니다.</li>
+<li>아래 <b>캐릭터</b>: 냥은 엎드려 긴장, 양은 서서 설명 — 자세 높이를 달리해 답하는 쪽에 힘을 줬습니다.</li></ol></figcaption></figure>
+</div></div>
+
+<div class="cn-who"><h3>세 명 — 캐릭터는 가운데, 내용은 아래 · "성격이 다른 셋"이 이야기를 만듭니다</h3>
+<p><b>이야기 틀</b>: 셋에게 <b>서로 다른 태도</b>를 줍니다. 왁뿌냥은 "써 보자!"(신남), 귀찮냥은 "꼭 해야 돼?"(귀찮음·의문), 귀찮양은 "확인했어?"(검토). 한 주제를 세 태도로 보면 장점·걱정·주의가 저절로 다 나오고, 마지막 장에서 셋의 말을 하나씩 모아 결론을 냅니다.</p>
+<div class="cn-band">
+<figure><a href="img/cn/b_ag04.jpg" target="_blank"><img src="img/cn/b_ag04.jpg" alt="AI 비서 4장 배치"></a><figcaption><b>정보형</b> · AI 비서 4장
+<ol><li><b>대제목</b> 두 줄, 아랫줄 질문만 초록.</li>
+<li><b>캐릭터</b>를 가운데로 올렸습니다. 둥근 받침대 위 양·냥·왁뿌냥 — 이 자리는 10장 내내 그대로입니다.</li>
+<li>글이 많은 장이라 <b>내용</b>을 그림 아래로 모았습니다. 도구 이름은 초록 굵게, 따라 할 말은 따옴표.</li>
+<li>맨 아래 <b>행동 한 줄</b>로 "그래서 무엇을 하라"를 남깁니다.</li></ol></figcaption></figure>
+<figure><a href="img/cn/b_du01.jpg" target="_blank"><img src="img/cn/b_du01.jpg" alt="듀엣 1장 배치"></a><figcaption><b>반전형</b> · 듀엣 1장(표지)
+<ol><li><b>대제목</b> 세 줄, 핵심 "먼저 일하는 AI"만 주황.</li>
+<li>가운데 <b>캐릭터</b>: 왁뿌냥과 양은 붙어서 폰을 보고, 냥만 따로 엎드려 "난 아직 안 시켰는데?" — 한 명을 떨어뜨려 궁금증을 만듭니다.</li>
+<li>아래 <b>내용</b>에서 그 궁금증에 답합니다(기능 이름 + 설명 두 줄).</li></ol></figcaption></figure>
+</div></div>
+
+<details class="cn-detail"><summary>자세히 보기 · 말풍선 주인, 소품, 앞뒤 자리까지 표시한 8장</summary><div class="cn-body">
+<p>색 점선 상자에 이름표를 붙여 <b>누가 무엇을 맡았는지</b>까지 표시했습니다. 회색 점선은 화면을 가로·세로 3등분한 선입니다.</p>
+<div class="cn-strip cn-strip4">
+<figure><a href="img/cn/a_cr01.jpg" target="_blank"><img src="img/cn/a_cr01.jpg" alt=""></a><figcaption>마주 보고 문답 — 말풍선 꼬리는 자기 머리 위로</figcaption></figure>
+<figure><a href="img/cn/a_jb04.jpg" target="_blank"><img src="img/cn/a_jb04.jpg" alt=""></a><figcaption>숫자 둘을 한 명에 하나씩 — 말풍선 바로 아래 주인</figcaption></figure>
+<figure><a href="img/cn/a_cr04.jpg" target="_blank"><img src="img/cn/a_cr04.jpg" alt=""></a><figcaption>나란히 — "합쳤다"를 퍼즐 맞추기 동작으로</figcaption></figure>
+<figure><a href="img/cn/a_cr03.jpg" target="_blank"><img src="img/cn/a_cr03.jpg" alt=""></a><figcaption>앞뒤로 — 주인공 양은 앞에 크게, 냥은 문 뒤에서 빼꼼</figcaption></figure>
+<figure><a href="img/cn/a_ag04.jpg" target="_blank"><img src="img/cn/a_ag04.jpg" alt=""></a><figcaption>한 줄 무대 — 양(검토)·냥(독자)·왁뿌냥(써 보기)</figcaption></figure>
+<figure><a href="img/cn/a_du01.jpg" target="_blank"><img src="img/cn/a_du01.jpg" alt=""></a><figcaption>둘 + 하나 — 떨어진 냥이 독자의 의문을 말함</figcaption></figure>
+<figure><a href="img/cn/a_mz01.jpg" target="_blank"><img src="img/cn/a_mz01.jpg" alt=""></a><figcaption>각자 소품 — 지도·캐리어로 "부산 여행" 줄거리 하나</figcaption></figure>
+<figure><a href="img/cn/a_du09.jpg" target="_blank"><img src="img/cn/a_du09.jpg" alt=""></a><figcaption>한 명씩 세로로 — 냥=러닝, 왁뿌냥=언러닝, 양=리러닝</figcaption></figure>
+</div></div></details>
+
+<table><tr><th></th><th>두 명</th><th>세 명</th></tr>
+<tr><td>이야기 엔진</td><td>질문 ↔ 답 (대화)</td><td>신남 · 귀찮음 · 검토 (세 태도)</td></tr>
+<tr><td>자주 쓴 배치</td><td>글은 위, 캐릭터는 아래</td><td>캐릭터는 가운데, 내용은 아래</td></tr>
+<tr><td>잘 맞는 주제</td><td>뉴스 해설, 숫자 비교, 사건 흐름</td><td>도구 비교, 생활 활용, 여행·모임 같은 상황극</td></tr>
+<tr><td>말풍선</td><td>장마다 두 개(왼쪽 질문, 오른쪽 답)</td><td>장마다 하나만 — 셋 다 말하면 화면이 시끄럽습니다</td></tr>
+<tr><td>주의</td><td>묻는 쪽·답하는 쪽을 중간에 바꾸지 않기</td><td>자리와 성격을 고정하기, 한 장에 주인공은 한 명</td></tr></table>
+
+<h3>대표 예시 · 「AI 비서가 너무 많다! 누구를 뽑을까?」 (2026.12.13, 3인)</h3>
+<div class="cn-strip">
+<a href="img/cn/ag01.jpg" target="_blank"><img src="img/cn/ag01.jpg" alt="1장 표지"></a><a href="img/cn/ag02.jpg" target="_blank"><img src="img/cn/ag02.jpg" alt="2장"></a><a href="img/cn/ag03.jpg" target="_blank"><img src="img/cn/ag03.jpg" alt="3장"></a><a href="img/cn/ag04.jpg" target="_blank"><img src="img/cn/ag04.jpg" alt="4장"></a><a href="img/cn/ag05.jpg" target="_blank"><img src="img/cn/ag05.jpg" alt="5장"></a><a href="img/cn/ag06.jpg" target="_blank"><img src="img/cn/ag06.jpg" alt="6장"></a><a href="img/cn/ag07.jpg" target="_blank"><img src="img/cn/ag07.jpg" alt="8장"></a><a href="img/cn/ag08.jpg" target="_blank"><img src="img/cn/ag08.jpg" alt="9장"></a><a href="img/cn/ag09.jpg" target="_blank"><img src="img/cn/ag09.jpg" alt="10장"></a>
+</div>
+
+<div class="grid">
+<div><h3>① 역할 나누기 — 성격이 다른 셋에게 일을 하나씩</h3>
+<table><tr><th>캐릭터</th><th>맡은 역할</th><th>카드에서 하는 일</th></tr>
+<tr><td><b>귀찮양</b> (왼쪽)</td><td>따져 보는 사람</td><td>돋보기·서류·영수증을 들고 확인합니다. "정말 내 편일까?" 같은 <b>검토·주의</b> 장면을 맡습니다.</td></tr>
+<tr><td><b>귀찮냥</b> (가운데)</td><td>보는 사람 = 독자 자신</td><td>"다 맡겨도 돼?", "해지해도 돼?"처럼 <b>독자가 할 법한 질문</b>을 말풍선으로 합니다. 늘 가운데라 눈이 먼저 갑니다.</td></tr>
+<tr><td><b>왁뿌냥</b> (오른쪽)</td><td>신나서 써 보는 사람</td><td>헤드셋·폰·카드를 들고 <b>직접 써 보는 장면</b>을 맡습니다. 표정이 가장 밝아 "해 보자"는 기운을 줍니다.</td></tr></table>
+<p>세 캐릭터의 <b>자리(왼·가운데·오른)를 10장 내내 바꾸지 않았습니다.</b> 그래서 장을 넘겨도 같은 세트로 보이고, 누가 무슨 역할인지 따로 설명하지 않아도 읽힙니다.</p></div>
+
+<div><h3>② 한 장 안의 배치 — 위에서 아래로 다섯 칸</h3>
+<svg viewBox="0 0 360 470" width="100%" role="img" aria-label="카드 한 장의 다섯 구역 배치도">
+<rect x="70" y="5" width="220" height="460" rx="12" fill="#fff" stroke="#BFC6CA"/>
+<rect x="82" y="15" width="196" height="22" rx="5" fill="#E3F1EE"/><text x="180" y="31" font-size="12" text-anchor="middle" fill="#0A4F49">머리줄 · 김에듀 AI 소식 ── 04/10</text>
+<rect x="82" y="45" width="196" height="70" rx="5" fill="#EAF0F7"/><text x="180" y="75" font-size="14" text-anchor="middle" font-weight="700" fill="#1F2A30">큰 제목 두 줄</text><text x="180" y="96" font-size="11" text-anchor="middle" fill="#5C676D">윗줄 검정 · 아랫줄 초록</text>
+<rect x="82" y="123" width="196" height="150" rx="5" fill="#FFF6E8"/><text x="180" y="190" font-size="14" text-anchor="middle" font-weight="700" fill="#7A4B00">캐릭터 셋 · 둥근 받침대</text><text x="180" y="212" font-size="11" text-anchor="middle" fill="#5C676D">양 · 냥 · 왁뿌냥 + 주제 소품</text>
+<rect x="82" y="281" width="196" height="110" rx="5" fill="#F4F5F6"/><text x="180" y="325" font-size="14" text-anchor="middle" font-weight="700" fill="#1F2A30">정보 덩어리</text><text x="180" y="347" font-size="11" text-anchor="middle" fill="#5C676D">도구 이름(초록 굵게) · 따라 할 말(따옴표)</text>
+<rect x="82" y="399" width="196" height="28" rx="14" fill="#E3F7E9"/><text x="180" y="418" font-size="12" text-anchor="middle" fill="#B3261E" font-weight="700">행동 한 줄 띠</text>
+<text x="180" y="448" font-size="11" text-anchor="middle" fill="#5C676D">맨 아래 · 출처와 날짜</text>
+<g font-size="11" fill="#0F6E66"><text x="62" y="30" text-anchor="end">1</text><text x="62" y="82" text-anchor="end">2</text><text x="62" y="200" text-anchor="end">3</text><text x="62" y="338" text-anchor="end">4</text><text x="62" y="418" text-anchor="end">5</text></g>
+</svg>
+<ul><li><b>제목은 두 줄, 색은 한 단어씩</b> — 윗줄은 상황("업무를 맡긴다면"), 아랫줄은 질문("어떤 비서가 좋을까?")을 초록으로.</li>
+<li><b>그림은 가운데 한 덩어리</b> — 세 캐릭터를 둥근 나무 받침대 위에 올려 무대처럼 묶었습니다. 주제 소품(로봇, 기차, 장바구니)만 장마다 바뀝니다.</li>
+<li><b>정보는 그림 아래에만</b> — 도구 이름은 초록 굵게, 실제로 할 말은 따옴표로 써서 바로 따라 할 수 있게 했습니다.</li>
+<li><b>맨 아래 띠 한 줄</b>에 "그래서 어떻게 하라"를 빨강·초록으로 넣어, 그 장의 결론을 남깁니다.</li></ul></div>
+</div>
+
+<h3>③ 열 장의 기획 순서 — 질문에서 시작해 내 결론으로</h3>
+<svg viewBox="0 0 1000 120" width="100%" role="img" aria-label="AI 비서 카드뉴스 열 장의 기획 흐름">
+<g font-size="12" text-anchor="middle" fill="#1F2A30">
+<rect x="5" y="20" width="150" height="80" rx="12" fill="#E3F1EE" stroke="#0F6E66"/><text x="80" y="50" font-weight="700" fill="#0A4F49">1장 · 질문</text><text x="80" y="72">너무 많다!</text><text x="80" y="88">누구를 뽑을까?</text>
+<rect x="170" y="20" width="150" height="80" rx="12" fill="#fff" stroke="#BFDCD5"/><text x="245" y="50" font-weight="700">2~3장 · 기초</text><text x="245" y="72">챗봇·직원·비서 차이</text><text x="245" y="88">무료/유료</text>
+<rect x="335" y="20" width="150" height="80" rx="12" fill="#fff" stroke="#BFDCD5"/><text x="410" y="50" font-weight="700">4~6장 · 쓰임새</text><text x="410" y="72">업무·여행·모임</text><text x="410" y="88">도구 + 따라 할 말</text>
+<rect x="500" y="20" width="150" height="80" rx="12" fill="#fff" stroke="#BFDCD5"/><text x="575" y="50" font-weight="700">8장 · 실제 사례</text><text x="575" y="72">KTX 예약은 성공,</text><text x="575" y="88">결제는 직접</text>
+<rect x="665" y="20" width="150" height="80" rx="12" fill="#FDE3DC" stroke="#E8B4A6"/><text x="740" y="50" font-weight="700" fill="#8A3A22">9장 · 주의</text><text x="740" y="72">정말 내 편일까?</text><text x="740" y="88">광고·권한 확인</text>
+<rect x="830" y="20" width="165" height="80" rx="12" fill="#FFF1D9" stroke="#E6D3AE"/><text x="912" y="50" font-weight="700" fill="#7A4B00">10장 · 결론</text><text x="912" y="72">러닝·언러닝·리러닝</text><text x="912" y="88">하나면 충분해요</text></g>
+<g stroke="#0F6E66" stroke-width="1.6" fill="none" marker-end="url(#ar2)"><path d="M155 60h13"/><path d="M320 60h13"/><path d="M485 60h13"/><path d="M650 60h13"/><path d="M815 60h13"/></g></svg>
+<p>1장에서 독자의 고민을 질문으로 던지고, 기초 → 쓰임새 → 실제 사례 → 주의 순서로 풀어 간 뒤, 마지막 장에서 <b>러닝(배우기)·언러닝(버릴 생각)·리러닝(다시 배우기)</b>으로 결론을 냅니다. 정보만 나열하지 않고 "실제로 해 보니 결제는 막혔다(8장)", "추천이 광고일 수 있다(9장)"를 넣어 <b>믿을 만한 카드</b>가 됩니다.</p>
+
+<h3>따라 해 보기 · 세 캐릭터에게 역할을 정해 주고 기획표 받기</h3>
+<ol class="steps"><li>새 채팅 → <span class="menu">Work</span> → 입력창에 <span class="kbd">@</span> + 캐릭터 이름을 쳐서 <b>참고 이미지</b>에서 셋을 하나씩 클릭합니다(귀찮양 → 귀찮냥 → 왁뿌냥 순서).</li>
+<li>세 캐릭터가 붙은 뒤에 아래 프롬프트를 붙여 보냅니다. 따옴표 안 주제만 내 주제로 바꾸세요.</li>
+<li>기획표에서 캐릭터 행동이 역할대로 나왔는지 확인하고 "좋아, 이 기획표대로 1장만 인스타 피드용 세로 4:5로 먼저 만들어 줘."</li></ol>
+<div class="prompt"><div class="ph">따라 쓰기 · 역할·자리 고정 기획표 (@로 캐릭터 셋을 고른 뒤)<button onclick="cp(this)">복사</button></div><pre>'연말 모임 준비에 AI 비서 쓰기'로 인스타 카드뉴스 10장을 기획해 줘. 등장 캐릭터와 역할은 이렇게 고정해 줘. {Y}: 왼쪽, 돋보기나 서류를 들고 따져 보는 역. {N}: 가운데, 독자가 할 법한 질문을 말풍선으로 하는 역. {W}: 오른쪽, 신나서 직접 써 보는 역. 세 캐릭터의 자리는 모든 장에서 같게 하고, 둥근 받침대 위에 함께 서 있게 해 줘. 장 순서: 1장 질문 → 기초 2장 → 쓰임새 4장 → 실제 사례 1장 → 주의 1장 → 마지막 장 러닝·언러닝·리러닝 결론. 한 장의 배치: 맨 위 머리줄과 장 번호, 큰 제목 두 줄(아랫줄 한 단어만 색), 가운데 캐릭터, 아래 정보 덩어리, 맨 아래 행동 한 줄과 출처. 장별 기획표(장·제목·캐릭터 행동과 소품·정보 문구·하단 한 줄)만 먼저 보여 줘.</pre></div>
+<div class="prompt"><div class="ph">이어서 보내기<button onclick="cp(this)">복사</button></div><pre>좋아, 이 기획표대로 1장만 인스타 피드용 세로 4:5로 먼저 만들어 줘.</pre></div>
+<div class="shots shots2">
+<figure class="shot"><img src="img/cn/role_plan.jpg" alt="역할대로 나온 기획표"><figcaption>결과 ① 10장 기획표 — 장마다 "귀찮양은 따지고, 귀찮냥은 묻고, 왁뿌냥은 써 본다"가 그대로 들어감 (GPT-6.2 Sol Medium)</figcaption></figure>
+<figure class="shot"><img src="img/cn/role_card1.jpg" alt="1장 결과"><figcaption>결과 ② 1장 완성 — 왼쪽 양은 체크 서류(따지기), 가운데 냥은 말풍선 질문, 오른쪽 왁뿌냥은 폰을 들고 신남. 받침대 위 자리도 기획표 그대로</figcaption></figure></div>
+
+<h3>다른 세트도 보기 — 버튼을 누르세요</h3>
+<div class="cn-more">
+
+<details><summary>① 코드 레드는 왜 두 번 울렸나? · 2인 대화형 · 9장</summary><div class="cn-body">
+<div class="cn-strip">
+<a href="img/cn/cr01.jpg" target="_blank"><img src="img/cn/cr01.jpg" alt=""></a><a href="img/cn/cr02.jpg" target="_blank"><img src="img/cn/cr02.jpg" alt=""></a><a href="img/cn/cr03.jpg" target="_blank"><img src="img/cn/cr03.jpg" alt=""></a><a href="img/cn/cr04.jpg" target="_blank"><img src="img/cn/cr04.jpg" alt=""></a><a href="img/cn/cr05.jpg" target="_blank"><img src="img/cn/cr05.jpg" alt=""></a><a href="img/cn/cr06.jpg" target="_blank"><img src="img/cn/cr06.jpg" alt=""></a><a href="img/cn/cr07.jpg" target="_blank"><img src="img/cn/cr07.jpg" alt=""></a><a href="img/cn/cr08.jpg" target="_blank"><img src="img/cn/cr08.jpg" alt=""></a><a href="img/cn/cr09.jpg" target="_blank"><img src="img/cn/cr09.jpg" alt=""></a></div>
+<ul><li><b>재료</b>: 유튜브 영상 한 편. 장마다 하단에 <b>영상 몇 분 몇 초</b>를 출처로 달았습니다(예: 출처 영상 05:09). 영상으로 만든 카드뉴스의 출처 표기 방법입니다.</li>
+<li><b>역할</b>: 귀찮냥은 "이번엔 누가 긴장했대?" 하고 <b>묻고</b>, 귀찮양은 "3년 사이에 서로 바뀌었어."라고 <b>답합니다</b>. 말풍선 두 개가 그 장의 질문과 답이라, 본문을 안 읽어도 내용이 잡힙니다.</li>
+<li><b>배치</b>: 큰 제목 두 줄 → 부제 한두 줄 → 양옆 말풍선 + 가운데 캐릭터와 소품(바둑판, 퍼즐 두 조각, 서버) → 출처.</li>
+<li><b>기획</b>: 질문 표지 → 2016년부터 시간 순서로 흐름 정리 → "2026년에도 경쟁은 계속" → 마지막 장 러닝·언러닝·리러닝.</li></ul></div></details>
+
+<details><summary>② AI가 암호의 약점을 찾는 시대 · 2인 해설형 · 7장</summary><div class="cn-body">
+<div class="cn-strip">
+<a href="img/cn/cy01.jpg" target="_blank"><img src="img/cn/cy01.jpg" alt=""></a><a href="img/cn/cy02.jpg" target="_blank"><img src="img/cn/cy02.jpg" alt=""></a><a href="img/cn/cy03.jpg" target="_blank"><img src="img/cn/cy03.jpg" alt=""></a><a href="img/cn/cy04.jpg" target="_blank"><img src="img/cn/cy04.jpg" alt=""></a><a href="img/cn/cy05.jpg" target="_blank"><img src="img/cn/cy05.jpg" alt=""></a><a href="img/cn/cy06.jpg" target="_blank"><img src="img/cn/cy06.jpg" alt=""></a><a href="img/cn/cy07.jpg" target="_blank"><img src="img/cn/cy07.jpg" alt=""></a></div>
+<ul><li><b>재료</b>: 어려운 기술 뉴스. 겁만 주지 않도록 2장에 "<b>실사용 AES가 깨진 것은 아니에요</b>"를 빨간색으로 넣어 <b>오해를 먼저 바로잡았습니다</b>.</li>
+<li><b>역할</b>: 말풍선을 거의 쓰지 않고, 두 캐릭터가 자물쇠·모래시계·실험 기구를 <b>들고 보여 주는</b> 역할만 합니다. 글이 많은 장은 캐릭터가 말을 줄여야 화면이 덜 복잡합니다.</li>
+<li><b>배치</b>: 제목 아래에 <b>문단 두 개</b>를 두고, 중요한 말만 초록·빨강으로 칠했습니다. 그림은 아래쪽에 작게.</li>
+<li><b>기획</b>: 무슨 일이? → AI가 찾은 것 → 왜 중요한가 → 실제로 쓸 수 있나 → 정부·기업 반응 → 내 생활과의 관계 → 다음 뉴스 볼 때 체크리스트.</li></ul></div></details>
+
+<details><summary>③ AI가 만든 새 일자리, 누구에게 열릴까? · 2인 숫자 강조형 · 8장</summary><div class="cn-body">
+<div class="cn-strip">
+<a href="img/cn/jb01.jpg" target="_blank"><img src="img/cn/jb01.jpg" alt=""></a><a href="img/cn/jb02.jpg" target="_blank"><img src="img/cn/jb02.jpg" alt=""></a><a href="img/cn/jb03.jpg" target="_blank"><img src="img/cn/jb03.jpg" alt=""></a><a href="img/cn/jb04.jpg" target="_blank"><img src="img/cn/jb04.jpg" alt=""></a><a href="img/cn/jb05.jpg" target="_blank"><img src="img/cn/jb05.jpg" alt=""></a><a href="img/cn/jb06.jpg" target="_blank"><img src="img/cn/jb06.jpg" alt=""></a><a href="img/cn/jb07.jpg" target="_blank"><img src="img/cn/jb07.jpg" alt=""></a><a href="img/cn/jb08.jpg" target="_blank"><img src="img/cn/jb08.jpg" alt=""></a></div>
+<ul><li><b>재료</b>: 해외 기사 한 편 + 한국어 참고 기사. 하단에 <b>원문과 한국어 참고</b>를 나눠 적었습니다.</li>
+<li><b>기획</b>: 장 맨 위에 <b>러·Learning / 언·Unlearning / 리·Relearning</b> 단계 이름표를 달아, 지금 어느 단계인지 보이게 했습니다(2~3장 러, 4~6장 언, 7~8장 리).</li>
+<li><b>배치</b>: 숫자가 주인공인 장은 <b>숫자를 제목 자리에 가장 크게</b>(20만 8천 명, 31만 9천 개) 놓고 밑줄을 그었습니다. 4장은 두 숫자를 <b>말풍선 두 개에 나눠</b> 비교합니다.</li>
+<li><b>마지막 장</b>: 「AI에 맡겨볼 일 / 내가 키울 역량」 <b>빈칸 두 개</b>를 두어 보는 사람이 직접 적어 보게 했습니다. 댓글·저장을 부르는 마무리입니다.</li></ul></div></details>
+
+<details><summary>④ 나노 바나나 3, 무료로 열렸다 · 2인 팩트체크형 · 8장</summary><div class="cn-body">
+<div class="cn-strip">
+<a href="img/cn/nb01.jpg" target="_blank"><img src="img/cn/nb01.jpg" alt=""></a><a href="img/cn/nb02.jpg" target="_blank"><img src="img/cn/nb02.jpg" alt=""></a><a href="img/cn/nb03.jpg" target="_blank"><img src="img/cn/nb03.jpg" alt=""></a><a href="img/cn/nb04.jpg" target="_blank"><img src="img/cn/nb04.jpg" alt=""></a><a href="img/cn/nb05.jpg" target="_blank"><img src="img/cn/nb05.jpg" alt=""></a><a href="img/cn/nb06.jpg" target="_blank"><img src="img/cn/nb06.jpg" alt=""></a><a href="img/cn/nb07.jpg" target="_blank"><img src="img/cn/nb07.jpg" alt=""></a><a href="img/cn/nb08.jpg" target="_blank"><img src="img/cn/nb08.jpg" alt=""></a></div>
+<ul><li><b>배치</b>: 제목 아래에 <b>초록 알약 띠</b>(가장 중요한 한 줄) → <b>꺾쇠 줄</b>(조건 2~3개) 순서로 정보를 쌓았습니다. 문단 대신 짧은 줄이라 폰에서 읽기 쉽습니다.</li>
+<li><b>정직하게 쓰기</b>: 확인하지 못한 것은 "<b>미확인</b>"이라고 빨간색으로 그대로 적었습니다. 모르는 것을 숨기지 않는 것이 정보 카드의 신뢰를 만듭니다.</li>
+<li><b>역할</b>: 캐릭터는 아래쪽에서 레이어 판·액자·꽃병 같은 <b>기능을 뜻하는 소품</b>을 들고 있습니다. 말풍선 없이 소품으로 기능을 설명합니다.</li>
+<li><b>마지막 장</b>: 「배운 점 / 버릴 습관 / 다음 행동」 세 줄로 러닝·언러닝·리러닝을 쉬운 말로 바꿨습니다.</li></ul></div></details>
+
+<details><summary>⑤ 포스터 날짜 하나 틀렸는데, 다시 만들어야 할까? · 2인 따라 하기형 · 픽셀 아트</summary><div class="cn-body">
+<div class="cn-strip">
+<a href="img/cn/px01.jpg" target="_blank"><img src="img/cn/px01.jpg" alt=""></a><a href="img/cn/px02.jpg" target="_blank"><img src="img/cn/px02.jpg" alt=""></a><a href="img/cn/px03.jpg" target="_blank"><img src="img/cn/px03.jpg" alt=""></a><a href="img/cn/px05.jpg" target="_blank"><img src="img/cn/px05.jpg" alt=""></a><a href="img/cn/px06.jpg" target="_blank"><img src="img/cn/px06.jpg" alt=""></a><a href="img/cn/px07.jpg" target="_blank"><img src="img/cn/px07.jpg" alt=""></a><a href="img/cn/px08.jpg" target="_blank"><img src="img/cn/px08.jpg" alt=""></a><a href="img/cn/px09.jpg" target="_blank"><img src="img/cn/px09.jpg" alt=""></a><a href="img/cn/px10.jpg" target="_blank"><img src="img/cn/px10.jpg" alt=""></a><a href="img/cn/px11.jpg" target="_blank"><img src="img/cn/px11.jpg" alt=""></a></div>
+<ul><li><b>화풍을 바꿔도 캐릭터는 그대로</b>: 같은 귀찮냥·귀찮양을 <b>픽셀 아트(네모 점으로 그린 옛날 게임 그림)</b>로 바꿨습니다. 귀 색, 뿔, 눈매가 남아 있어 누구인지 알아봅니다. 2교시 "재질 맞추기"와 같은 원리입니다.</li>
+<li><b>배치</b>: 장 왼쪽 위에 <b>기능 이름표</b>(시작하기·스타일·부분 수정·개체 삭제…), 가운데 그림, 아래 민트 상자에 <b>실제로 칠 말</b>을 주황 따옴표로("오른쪽 아래 날짜를 12월 20일로 바꿔줘.").</li>
+<li><b>기획</b>: 1장 고민 → 2~9장 기능 하나씩 → 10장 "오늘의 실습" 체크리스트. 한 장에 기능 하나라서 따라 하기 좋습니다.</li></ul></div></details>
+
+<details><summary>⑥ 메타 뮤즈 한국 출시 · 3인 이야기형 · 9장</summary><div class="cn-body">
+<div class="cn-strip">
+<a href="img/cn/mz01.jpg" target="_blank"><img src="img/cn/mz01.jpg" alt=""></a><a href="img/cn/mz02.jpg" target="_blank"><img src="img/cn/mz02.jpg" alt=""></a><a href="img/cn/mz03.jpg" target="_blank"><img src="img/cn/mz03.jpg" alt=""></a><a href="img/cn/mz04.jpg" target="_blank"><img src="img/cn/mz04.jpg" alt=""></a><a href="img/cn/mz05.jpg" target="_blank"><img src="img/cn/mz05.jpg" alt=""></a><a href="img/cn/mz06.jpg" target="_blank"><img src="img/cn/mz06.jpg" alt=""></a><a href="img/cn/mz07.jpg" target="_blank"><img src="img/cn/mz07.jpg" alt=""></a><a href="img/cn/mz08.jpg" target="_blank"><img src="img/cn/mz08.jpg" alt=""></a><a href="img/cn/mz09.jpg" target="_blank"><img src="img/cn/mz09.jpg" alt=""></a></div>
+<ul><li><b>세 번째 캐릭터 왁뿌냥이 처음 들어온 세트</b>입니다. 기능 설명을 "<b>세 친구의 부산 여행 준비</b>"라는 이야기 하나로 묶었습니다.</li>
+<li><b>역할</b>: 왁뿌냥은 폰을 들고 신나게 써 보고, 귀찮냥은 노트북에 엎드려 "알아서 해 줘" 하고, 귀찮양은 예산·숙소를 챙깁니다.</li>
+<li><b>배치</b>: 큰 제목 → 가운데 캐릭터 → <b>아래 두 줄 설명</b>(핵심 단어만 빨강) → 출처. 1장과 9장에 같은 <b>광안대교 배경</b>을 넣어 처음과 끝을 맞췄습니다.</li>
+<li><b>마지막 장</b>: "조사는 뮤즈에게, 예약 결정은 내가" — AI에게 맡길 일과 내가 할 일을 나눠 끝냈습니다.</li></ul></div></details>
+
+<details><summary>⑦ 시키기도 전에 먼저 일하는 AI가 나왔다 · 3인 3막형 · 9장</summary><div class="cn-body">
+<div class="cn-strip">
+<a href="img/cn/du01.jpg" target="_blank"><img src="img/cn/du01.jpg" alt=""></a><a href="img/cn/du02.jpg" target="_blank"><img src="img/cn/du02.jpg" alt=""></a><a href="img/cn/du03.jpg" target="_blank"><img src="img/cn/du03.jpg" alt=""></a><a href="img/cn/du04.jpg" target="_blank"><img src="img/cn/du04.jpg" alt=""></a><a href="img/cn/du05.jpg" target="_blank"><img src="img/cn/du05.jpg" alt=""></a><a href="img/cn/du06.jpg" target="_blank"><img src="img/cn/du06.jpg" alt=""></a><a href="img/cn/du07.jpg" target="_blank"><img src="img/cn/du07.jpg" alt=""></a><a href="img/cn/du08.jpg" target="_blank"><img src="img/cn/du08.jpg" alt=""></a><a href="img/cn/du09.jpg" target="_blank"><img src="img/cn/du09.jpg" alt=""></a></div>
+<ul><li><b>기획</b>: 머리줄 아래에 <b>LEARNING(1~3장) → UNLEARNING(4~6장) → RELEARNING(7~9장)</b>을 영어 대문자로 달아 세 막으로 나눴습니다.</li>
+<li><b>색</b>: 이 세트는 포인트 색을 <b>주황</b>으로 바꿨습니다. 세트마다 색을 하나 정해 두면 피드에서 주제별로 구분됩니다.</li>
+<li><b>배치</b>: 그림 아래에 주황 굵은 소제목 + 설명 두 줄을 두세 번 반복하고, 맨 아래 <b>노란 띠</b>에 실천 팁을 넣었습니다. 영상 사례는 출처에 <b>시간(07:47)</b>까지 적었습니다.</li>
+<li><b>마지막 장</b>: 세 캐릭터가 <b>러닝·언러닝·리러닝을 한 줄씩 나눠 맡아</b> 말합니다. 역할 나누기가 결론까지 이어집니다.</li></ul></div></details>
+
+</div>
+<div class="box warn"><div class="t">내 카드뉴스에 가져올 것 세 가지</div><ul>
+<li><b>역할</b> — 캐릭터마다 성격에 맞는 일(묻기·따지기·써 보기)을 하나씩 정하고 끝까지 바꾸지 않기</li>
+<li><b>자리</b> — 제목·그림·정보·행동 한 줄의 위치를 모든 장에서 같게 두기</li>
+<li><b>순서</b> — 질문으로 시작해서, 사례와 주의를 거쳐, 러닝·언러닝·리러닝 같은 내 결론으로 끝내기</li></ul></div>
+</div>
+
 <div class="card full" id="s2-map"><h2>재료 × 형식 고르기</h2>
 <svg viewBox="0 0 1000 230" width="100%" role="img" aria-label="재료 세 가지와 형식 두 가지를 골라 스킬 사용 또는 미사용으로 만들기">
 <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E66"/></marker></defs>
