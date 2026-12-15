@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캡컷 프로 6회차 · 글자 뒤로 걷기 · 글자 쫓아오기 · 무한 줌</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--line:#e4e6ec;--ink:#1d2433;--sub:#5b6476;--ac:#6d3fd8;--ac2:#f3eefe;--ac3:#dccff8;
+--set:#eef4ff;--setl:#cfdcf7;--warn:#fff1f0;--warnl:#f6cfcb;--more:#eef8f2;--morel:#c5e6d1;--stuck:#f7f5ff;--stuckl:#ddd5f5;--fs:20px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all}
+a{color:var(--ac)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.97);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 20px;max-width:1400px;margin:0 auto}
+.bar h1{font-size:.95rem;margin:0;flex:1;font-weight:800}
+.bar h1 small{color:var(--sub);font-weight:600;margin-left:8px}
+.fsb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-size:.8rem;cursor:pointer;color:var(--ink)}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 10px;max-width:1400px;margin:0 auto;scrollbar-width:thin}
+#tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-size:.78rem;cursor:pointer;color:var(--sub);font-weight:700}
+#tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:1400px;margin:0 auto;padding:22px 20px 40px}
+.step{display:none}.step.on{display:block}
+.step-head{margin-bottom:18px}
+.step-head .no{color:var(--ac);font-weight:800;font-size:.8rem;letter-spacing:.03em}
+.step-head h2{margin:2px 0 6px;font-size:1.5rem;line-height:1.35}
+.step-head p{margin:0;color:var(--sub)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
+.side{position:sticky;top:120px}
+.sidebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.sidebox b{font-size:.75rem;color:var(--ac);margin-bottom:4px}
+.sidebox a{font-size:.75rem;color:var(--sub);text-decoration:none;padding:5px 8px;border-radius:8px;line-height:1.4}
+.sidebox a:hover{background:var(--ac2);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;scroll-margin-top:130px}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 12px;font-size:1.08rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h3 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:.8rem;flex:0 0 auto}
+.kind{font-size:.68rem;font-weight:800;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub);background:#fafafa}
+.kind.learn{background:var(--set);border-color:var(--setl);color:#2456b8}
+.kind.do{background:var(--ac2);border-color:var(--ac3);color:var(--ac)}
+.tag{font-size:.68rem;font-weight:800;padding:2px 10px;border-radius:999px;background:#f2f3f6;color:var(--sub)}
+.tag.must{background:#e8f0ff;color:#2456b8}
+.tag.opt{background:var(--more);color:#25834d}
+.tag.pro{background:#f6efff;color:#7a3ff0}
+.tag.free{background:#ecf8f0;color:#25834d}
+ol,ul{padding-left:1.3em;margin:8px 0}
+li{margin:5px 0}
+.box{border:1px solid;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.92rem}
+.box .t{display:block;margin-bottom:4px}
+.box.set{background:var(--set);border-color:var(--setl)}
+.box.warn{background:var(--warn);border-color:var(--warnl)}
+.box.more{background:var(--more);border-color:var(--morel)}
+.box.stuck{background:var(--stuck);border-color:var(--stuckl)}
+.svgbox{background:#fcfcfd;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.svgbox svg{display:block;width:100%;height:auto}
+.cap{color:var(--sub);font-size:.82rem;margin:6px 0 0}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 7px;font-size:.8em;background:#fff;font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f7f7fa;font-weight:800}
+table.nums td,table.nums th{text-align:center}
+.prompt{position:relative;background:#f7f5ff;border:1px dashed var(--ac3);border-radius:12px;padding:14px 90px 14px 16px;font-size:.92rem;margin:10px 0}
+.cp{position:absolute;right:10px;top:10px;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:8px;padding:3px 12px;font-size:.75rem;cursor:pointer;font-weight:700}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.dlb{display:flex;flex-direction:column;gap:2px;border:1px solid var(--ac3);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fff}
+.dlb:hover{background:var(--ac2)}
+.dlb b{color:var(--ac);font-size:.9rem}
+.dlb span{font-size:.72rem;color:var(--sub)}
+.goals{counter-reset:g;list-style:none;padding:0}
+.goals li{counter-increment:g;padding-left:44px;position:relative;margin:10px 0}
+.goals li::before{content:counter(g);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.nav-btn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.nav-btn button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 20px;font-size:.85rem;cursor:pointer;color:var(--ink);font-weight:700}
+.nav-btn button.go{background:var(--ac);border-color:var(--ac);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;margin:6px 0}
+.check li{list-style:none;margin-left:-1.3em}
+.check li::before{content:"☐ ";color:var(--ac);font-weight:800}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}.side{display:none}.grid{grid-template-columns:1fr}.dl{grid-template-columns:1fr}}
+@media (max-width:600px){:root{--fs:18px}.card{padding:18px 16px}.bar{padding:10px 16px}#tabs{padding:0 16px 10px}main{padding:18px 16px 36px}}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.shots.one{grid-template-columns:1fr}.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}.shots figure{margin:0}.shots img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}.shots figcaption{font-size:.78rem;color:var(--sub);margin-top:6px}@media (max-width:600px){.shots,.shots.three{grid-template-columns:1fr}}
+.shot{margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1d1f24;text-align:center}
+.shot img{max-width:100%;display:block;margin:0 auto;cursor:zoom-in}
+.do-only .card h3 .kind.learn{display:none}
+.must-later{font-size:.68rem;font-weight:800;padding:2px 10px;border-radius:999px;background:#fff4e5;color:#b25e00}
+.goal{background:var(--ac2);border:1px solid var(--ac3);border-radius:12px;padding:10px 16px;margin:0 0 14px;font-size:.92rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <h1>캡컷 프로 6회차<small>글자 뒤로 걷기 · 글자 쫓아오기 · 무한 줌</small></h1>
+    <div class="fsb"><button id="fsm" aria-label="글자 작게">가-</button> <button id="fsp" aria-label="글자 크게">가+</button></div>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+<section class="step" data-title="STEP 0 오늘 할 것">
+  <div class="step-head"><div class="no">STEP 0</div><h2>오늘 할 것</h2><p>설명은 짧게, 따라 하기 위주입니다. 자료부터 받아 두고 STEP 1부터 차례로 따라 하세요.</p></div>
+  <div class="layout"><div class="grid">
+
+    <div class="card wide" id="s0-goal">
+      <h3><span class="n">1</span>학습 목표</h3>
+      <ul class="goals">
+        <li>분할 마스크로 <b>글자 뒤로 사람이 걸어가는</b> 자막을 만들 수 있다.</li>
+        <li>💎 모션 트래킹으로 <b>사람을 쫓아다니는 글자</b>를 만들 수 있다.</li>
+        <li>키프레임 두 개와 숫자 세 개(10%·1000%·100%)로 <b>사진 속 사진 무한 줌</b>을 만들고, <b>복제 → 사진 교체</b>로 여러 장을 이어 붙일 수 있다.</li>
+        <li>캡컷 <b>템플릿</b>으로 같은 무한 줌을 1분 만에 만들고, 직접 만든 것과 비교할 수 있다.</li>
+      </ul>
+    </div>
+    <div class="card wide" id="s0-flow">
+      <h3><span class="n">2</span>오늘 만드는 것</h3>
+      <div class="svgbox"><svg viewBox="0 0 1000 250" role="img" aria-label="오늘의 흐름">
+        <defs><marker id="z0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#9aa3b2" stroke-width="1.6"/></marker></defs>
+        <g font-family="inherit" text-anchor="middle">
+          <text x="250" y="22" font-size="14" font-weight="800" fill="#25834d">걷는 영상 하나로 (5회차 이어서)</text>
+          <rect x="40" y="34" width="190" height="80" rx="12" fill="#eef8f2" stroke="#c5e6d1"/><text x="135" y="64" font-size="13" fill="#25834d" font-weight="700">STEP 1 · 작품 ①</text><text x="135" y="92" font-size="17" font-weight="800">글자 뒤로 걷기</text>
+          <line x1="232" y1="74" x2="262" y2="74" stroke="#9aa3b2" stroke-width="2" marker-end="url(#z0)"/>
+          <rect x="265" y="34" width="190" height="80" rx="12" fill="#eef8f2" stroke="#c5e6d1"/><text x="360" y="64" font-size="13" fill="#25834d" font-weight="700">STEP 2 · 작품 ②</text><text x="360" y="92" font-size="17" font-weight="800">글자 쫓아오기 💎</text>
+          <text x="740" y="22" font-size="14" font-weight="800" fill="#6d3fd8">사진 여러 장으로: 무한 줌</text>
+          <line x1="457" y1="74" x2="497" y2="74" stroke="#9aa3b2" stroke-width="2" marker-end="url(#z0)"/>
+          <rect x="500" y="34" width="220" height="80" rx="12" fill="#fff" stroke="#6d3fd8" stroke-width="2"/><text x="610" y="64" font-size="13" fill="#6d3fd8" font-weight="700">STEP 3 · 작품 ③</text><text x="610" y="92" font-size="17" font-weight="800">무한 줌 직접 만들기</text>
+          <line x1="722" y1="74" x2="752" y2="74" stroke="#9aa3b2" stroke-width="2" marker-end="url(#z0)"/>
+          <rect x="755" y="34" width="215" height="80" rx="12" fill="#f3eefe" stroke="#dccff8"/><text x="862" y="64" font-size="13" fill="#6d3fd8" font-weight="700">STEP 4 · 보너스</text><text x="862" y="92" font-size="17" font-weight="800">템플릿으로 1분 컷</text>
+          <rect x="500" y="140" width="470" height="46" rx="10" fill="#fcfcfd" stroke="#e4e6ec"/>
+          <text x="735" y="169" font-size="14" fill="#5b6476">같은 사진으로 STEP 3 · 4를 해 보고 결과를 비교합니다</text>
+          <text x="500" y="225" font-size="15" fill="#1d2433" font-weight="700">STEP 5 · 내보내기 → 스페이스 업로드 → 로그아웃</text>
+        </g></svg></div>
+      <p class="cap">STEP마다 <span class="tag must">필수</span>와 <span class="must-later">나중에 연습</span> 표시가 있습니다. 시간이 모자라면 「나중에 연습」은 집에서 이 교안을 보며 따라 하세요.</p>
+    </div>
+    <div class="card wide" id="s0-down">
+      <h3><span class="n">3</span>자료 받기</h3>
+      <p style="margin:4px 0 0"><b>STEP 1·2 · 걷는 사람 영상</b> — 하나만 골라 받으세요. 같은 영상으로 두 STEP을 다 합니다.</p>
+      <div class="dl">
+        <a class="dlb" href="https://flow.google.com/shared/video/ca08f3e8-2b83-405c-a77a-dc40f87ef8ca" target="_blank" rel="noopener"><b>⬇ 플로우 걷는 영상 ① 꽃집 앞 여자</b><span>세로 9:16 · 왼→오</span></a>
+        <a class="dlb" href="https://flow.google.com/shared/video/035a2e56-a2eb-48cd-8f4a-d1987dcb45ba" target="_blank" rel="noopener"><b>⬇ 플로우 걷는 영상 ② 나무 카페 남자</b><span>세로 9:16 · 왼→오</span></a>
+        <a class="dlb" href="https://flow.google.com/shared/video/a1da38be-ebc5-4a62-8419-ace9b036b970" target="_blank" rel="noopener"><b>⬇ 플로우 걷는 영상 ③ 벽돌 카페 남자</b><span>가로 16:9 · 왼→오</span></a>
+        <a class="dlb" href="https://drive.google.com/file/d/1P1al5fcRYEIS5mzobk7fZETEAScWCJPO/view?usp=sharing" target="_blank" rel="noopener"><b>⬇ 걷는 사람 · 보라색 벽</b><span>16:9 · 1080p · 드라이브</span></a>
+        <a class="dlb" href="https://www.pexels.com/video/8126439/" target="_blank" rel="noopener"><b>⬇ 펙셀스 · 노란 벽·빨간 문</b><span>16:9 · 왼→오</span></a>
+        <a class="dlb" href="https://www.pexels.com/video/5899455/" target="_blank" rel="noopener"><b>⬇ 펙셀스 · 셔터 앞</b><span>16:9 · 오→왼 (분할 회전 90°)</span></a>
+      </div>
+      <p style="margin:10px 0 0"><b>STEP 3·4 · 무한 줌 사진</b> — 연습용 4장 (펙셀스 무료 사진). 내 여행 사진이 있으면 <b>7~8장</b> 준비해도 좋아요.</p>
+      <div class="dl">
+        <a class="dlb" href="https://www.pexels.com/photo/charming-street-view-in-zagreb-during-winter-29714981/" target="_blank" rel="noopener"><b>⬇ 사진 ① 밝은 대로</b><span>펙셀스 · 무료 다운로드</span></a>
+        <a class="dlb" href="https://www.pexels.com/photo/cars-parked-on-cobblestone-street-19855233/" target="_blank" rel="noopener"><b>⬇ 사진 ② 햇살 골목</b><span>펙셀스 · 무료 다운로드</span></a>
+        <a class="dlb" href="https://www.pexels.com/photo/32465086/" target="_blank" rel="noopener"><b>⬇ 사진 ③ 노을 도시</b><span>펙셀스 · 무료 다운로드</span></a>
+        <a class="dlb" href="https://www.pexels.com/photo/silhouettes-of-pedestrians-on-the-street-in-the-light-of-the-setting-sun-24973206/" target="_blank" rel="noopener"><b>⬇ 사진 ④ 빌딩 사이 해</b><span>펙셀스 · 무료 다운로드</span></a>
+        <a class="dlb" href="zoom-demo.mp4" download><b>⬇ 무한 줌 완성 예시</b><span>강사 시연본 mp4</span></a>
+        <a class="dlb" href="https://www.capcut.com/tv2/ZSsKG1bbh/" target="_blank" rel="noopener"><b>⬇ 템플릿 「recap 2026」</b><span>STEP 4 · 휴대폰에서 열기</span></a>
+      </div>
+      <p style="margin:10px 0 0"><b>음악 · 모음 폴더 · 참고 영상</b></p>
+      <div class="dl">
+        <a class="dlb" href="https://drive.google.com/drive/folders/1IltTJ6CfjU9MhtrJg840YlZE_h0-gb1m" target="_blank" rel="noopener"><b>📁 캡컷 수업 소재 폴더</b><span>회차별 소재 모음 (드라이브)</span></a>
+        <a class="dlb" href="https://pixabay.com/ko/music/" target="_blank" rel="noopener"><b>♪ 픽사베이 음악</b><span>무료 배경음악</span></a>
+        <a class="dlb" href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener"><b>♪ 유튜브 오디오 보관함</b><span>무료 배경음악</span></a>
+        <a class="dlb" href="https://www.instagram.com/p/Dgw03q4AZ1v/" target="_blank" rel="noopener"><b>▶ 참고 릴스 · 필컷</b><span>사진 7~8장 줌아웃 만드는 법 (STEP 3)</span></a>
+        <a class="dlb" href="https://www.instagram.com/reel/Dgrb2ESNiN6/" target="_blank" rel="noopener"><b>▶ 참고 릴스 · 녹</b><span>템플릿으로 만든 결과 (STEP 4)</span></a>
+        <a class="dlb" href="https://www.kimedu.kr/%EC%88%98%EC%97%85/%EC%96%91%EC%B2%9C%EC%BA%A1%EC%BB%B7-%ED%94%84%EB%A1%9Ccapcut-pro-200-%ED%99%9C%EC%9A%A9/4%ED%9A%8C%EC%B0%A8-%EB%A7%88%EC%8A%A4%ED%81%AC%ED%82%A4%ED%94%84%EB%A0%88%EC%9E%84-%EC%82%AC%EB%9E%8C-%EB%92%A4-%EC%9E%90%EB%A7%89-%EC%86%90%EA%B0%80%EB%9D%BD-%EC%B0%BD" target="_blank" rel="noopener"><b>📖 4회차 교안 (마스크 원리)</b><span>겹치기 · 마스크 · 키프레임 복습</span></a>
+      </div>
+      <div class="box set"><b class="t">받는 법</b><b>드라이브</b>: 링크를 연 뒤 오른쪽 위 <b>다운로드(↓)</b> → 「바이러스 검사를 할 수 없습니다」 창이 뜨면 <b>무시하고 다운로드</b>. <b>플로우</b>: 영상 위 <b>다운로드(↓)</b> → <b>720p</b>. <b>펙셀스</b>: 「무료 다운로드」 옆 <b>∨</b> → <b>Full HD</b>. 받은 파일은 <b>D드라이브 내 폴더 → 6회차 폴더</b>에 모아 두세요.</div>
+    </div>
+    <div class="card wide" id="s0-pro">
+      <h3><span class="n">4</span>보석(💎) 표시 = 프로 기능</h3>
+      <p style="margin-top:0">오늘도 <b>프로 구독으로 💎 기능을 모두 씁니다.</b> 프로가 아닌 계정은 편집 화면에서 써 보는 것까지는 되지만 <b>내보내기</b>가 막힙니다.</p>
+      <div class="legend"><span class="tag must">필수</span> 모두 함께 <span class="must-later">나중에 연습</span> 집에서 복습 <span class="tag pro">💎</span> 프로 기능 <span class="tag free">Free</span> 무료</div>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 0</b><a href="#s0-goal">학습 목표</a><a href="#s0-flow">오늘 만드는 것</a><a href="#s0-down">자료 받기</a><a href="#s0-pro">💎 프로 기능</a></div></aside>
+  </div>
+</section>
+<section class="step" data-title="STEP 1 글자 뒤로 걷기">
+  <div class="step-head"><div class="no">STEP 1 · 작품 ① · 5회차 이어서</div><h2>글자 뒤로 사람이 걸어가는 자막</h2><p>사람이 지나간 자리부터 글자가 드러납니다. 맨 위 = 사람만 오린 복사본, 가운데 = 글자(분할 마스크), 맨 아래 = 원본의 3겹입니다.</p></div>
+  <div class="goal"><b>이 STEP을 마치면</b> 걷는 사람 뒤에서 글자가 드러나는 영상 1편을 내보냅니다.</div><div class="layout"><div class="grid">
+
+    <div class="card wide" id="w-done">
+      <h3><span class="n">1</span>완성 모습과 원리 (3겹) <span class="kind learn">설명</span></h3>
+      <div class="svgbox">
+      <svg viewBox="0 0 1000 250" role="img" aria-label="맨 위 사람만 오린 복사본, 가운데 글자 복합 클립과 분할 마스크, 맨 아래 걷는 영상 원본">
+        <g font-family="inherit" text-anchor="middle">
+          <rect x="20" y="30" width="340" height="44" rx="8" fill="#ece3fd" stroke="#6d3fd8"/><text x="190" y="57" font-size="14" font-weight="700" fill="#6d3fd8">맨 위: 걷는 영상 복사본 → 배경 제거 💎</text>
+          <rect x="20" y="84" width="340" height="44" rx="8" fill="#fff6dd" stroke="#c89a1c"/><text x="190" y="111" font-size="14" font-weight="700" fill="#8a6a10">가운데: 글자 → 복합 클립 → 분할 마스크</text>
+          <rect x="20" y="138" width="340" height="44" rx="8" fill="#e9ebf0" stroke="#9aa3b2"/><text x="190" y="165" font-size="14" font-weight="700" fill="#5b6476">맨 아래: 걷는 영상 원본</text>
+          <text x="190" y="212" font-size="13" fill="#5b6476">타임라인 줄 순서 = 화면 앞뒤 순서</text>
+          <rect x="400" y="34" width="580" height="170" rx="12" fill="#dfe6ee"/>
+          <text x="560" y="135" font-size="46" font-weight="900" fill="#c89a1c">오늘도</text>
+          <line x1="690" y1="34" x2="690" y2="204" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/>
+          <circle cx="725" cy="78" r="15" fill="#3a3f4b"/><rect x="710" y="94" width="30" height="62" rx="10" fill="#3a3f4b"/><path d="M716 156 L704 198 M734 156 L748 198" stroke="#3a3f4b" stroke-width="9" stroke-linecap="round"/>
+          <text x="850" y="135" font-size="46" font-weight="900" fill="#c89a1c" fill-opacity=".15">한 걸음</text>
+          <text x="760" y="24" font-size="13" fill="#1d2433" font-weight="700">걷는 방향 →</text>
+          <text x="690" y="232" font-size="13" fill="#5b6476">흰 점선(분할선)이 사람 등 바로 뒤를 따라가며, 선 왼쪽에만 글자가 보입니다</text>
+        </g>
+      </svg></div>
+    <div class="shots "><figure><img src="https://jaycobbnate.github.io/kimedukr-lessons/yangcheon-capcut/04/img01.jpg" alt="사람이 지나가는 중: 등 뒤까지만 글자가 보임" loading="lazy"><figcaption>사람이 지나가는 중: 등 뒤까지만 글자가 보임</figcaption></figure><figure><img src="https://jaycobbnate.github.io/kimedukr-lessons/yangcheon-capcut/04/img03.jpg" alt="사람이 나간 뒤: 글자 전체가 보임" loading="lazy"><figcaption>사람이 나간 뒤: 글자 전체가 보임</figcaption></figure></div>
+</div>
+
+    <div class="card wide" id="w-flow">
+      <h3><span class="n">2</span>플로우로 걷는 영상 만들기 (시작·끝 사진) <span class="kind do">실행</span> <span class="must-later">나중에 연습</span></h3>
+      <p style="margin-top:0">STEP 0 「자료 받기」의 <b>플로우 걷는 영상</b>을 쓰면 이 카드는 건너뛰세요. 새로 만들 때는 <b>시작 사진 → 끝 사진 → 영상</b> 순서예요. 프롬프트는 <b>가로 16:9</b> 기준입니다. 세로로 만들려면 프롬프트의 <code>Wide 16:9</code>를 <code>Vertical 9:16</code>으로 바꾸고 설정도 9:16으로 고르세요.</p>
+      <div class="grid" style="gap:14px">
+        <div>
+          <h3 style="font-size:.95rem;margin-top:6px">① 시작 사진 (이미지 · 16:9 · Nano Banana 2.1)</h3>
+          <p class="cap" style="margin:8px 0 0"><b>👨 남자 · 카페 앞</b></p><div class="prompt">Wide 16:9 photo, straight side view (pure profile) of a Korean street in front of a small cafe with a warm wooden storefront, soft daylight. A Korean man in his 30s wearing a navy jacket, white T-shirt, beige trousers and white sneakers is walking from left to right: he is at the far LEFT side of the frame, full body visible from head to shoes, his face and body clearly facing RIGHT (the direction he walks), mid-stride with one foot forward. Plenty of empty space on the right side of the frame. Camera at chest height, perfectly level, completely still, wide enough to see the whole body with space above the head. Photorealistic. No text, no logo, no other people.<button class="cp">복사</button></div>
+          <p class="cap" style="margin:8px 0 0"><b>👩 여자 · 꽃집 앞</b></p><div class="prompt">Wide 16:9 photo, straight side view (pure profile) of a Korean street in front of a small flower shop with large windows full of plants and flowers, soft daylight. A Korean woman in her 30s wearing a beige trench coat, light blue jeans and white sneakers is walking from left to right: she is at the far LEFT side of the frame, full body visible from head to shoes, her face and body clearly facing RIGHT (the direction she walks), mid-stride with one foot forward. Plenty of empty space on the right side of the frame. Camera at chest height, perfectly level, completely still, wide enough to see the whole body with space above the head. Photorealistic. No text, no logo, no other people.<button class="cp">복사</button></div>
+          <p class="cap">장소를 바꾸려면 <code>small cafe with a warm wooden storefront</code> 부분만 바꿔요. 예: bakery(빵집), bookstore(서점). 이미지는 크레딧이 들지 않아요.</p>
+          <h3 style="font-size:.95rem;margin-top:14px">② 끝 사진: 시작 사진을 [+]로 첨부</h3>
+          <ol><li>아래 입력창 왼쪽 <b>+</b> → 목록에서 시작 사진 누르기 → <b>「프롬프트에 추가」</b></li><li>입력창 위에 사진이 붙었는지 보고 → 아래 프롬프트 붙여 넣기 → 만들기</li></ol>
+          <p class="cap" style="margin:8px 0 0"><b>👨 남자용</b></p><div class="prompt">Use the attached image as the base. Keep EVERYTHING exactly the same: same place, same camera position and framing, same light, same man with the same clothes. Only change: the man has walked to the far RIGHT side of the frame, close to the right edge, still facing RIGHT and still walking toward the right, mid-stride with the other foot forward. The left and center of the frame now show only the empty street and the shop. Wide 16:9, photorealistic, no text.<button class="cp">복사</button></div>
+          <p class="cap" style="margin:8px 0 0"><b>👩 여자용</b></p><div class="prompt">Use the attached image as the base. Keep EVERYTHING exactly the same: same place, same camera position and framing, same light, same woman with the same clothes. Only change: the woman has walked to the far RIGHT side of the frame, close to the right edge, still facing RIGHT and still walking toward the right, mid-stride with the other foot forward. The left and center of the frame now show only the empty street and the shop. Wide 16:9, photorealistic, no text.<button class="cp">복사</button></div>
+          <div class="box set"><b class="t">확인 3가지</b>① 배경이 시작 사진과 같은가 ② 오른쪽 끝에 있는가 ③ 여전히 <b>오른쪽을 보고 걷는</b> 자세인가. 아니면 다시 만들어요.</div>
+          <div class="box warn"><b class="t">함정: 사진을 크게 연 화면에서 「수정」하지 마세요.</b>새 사진이 아니라 같은 사진의 새 버전으로 덮어써서, 영상 만들 때 시작 사진을 고를 수 없게 돼요. 끝 사진은 꼭 바깥 입력창의 <b>[+] 첨부</b>로 새로 만들어요.</div>
+        </div>
+        <div>
+          <h3 style="font-size:.95rem;margin-top:6px">③ 영상 설정</h3>
+          <ol><li><b>동영상 → 프레임 → 16:9</b></li><li>모델 <b>Omni 1.2 Flash</b> · 연습은 <b>360p</b>, 올릴 것은 720p</li><li>길이 <b>10초</b> (시작+끝 사진을 쓰면 10초까지만 돼요) · x1 → 크레딧 숫자 확인</li></ol>
+          <h3 style="font-size:.95rem;margin-top:14px">④ 시작·종료 칸에 사진 넣기</h3>
+          <ol><li><b>시작</b> 칸 → 시작 사진 → 「프롬프트에 추가」 / <b>종료</b> 칸 → 끝 사진 → 「프롬프트에 추가」</li><li>시작 = 왼쪽 끝 사람, 종료 = 오른쪽 끝 사람인지 <b>눈으로 확인</b> (같은 사진이 두 번 들어가는 실수가 잦아요. 칸을 다시 누르면 비워져요.)</li></ol>
+          <h3 style="font-size:.95rem;margin-top:14px">⑤ 영상 프롬프트</h3>
+          <p class="cap" style="margin:8px 0 0"><b>👨 남자용</b></p><div class="prompt">Static locked-off camera, the camera does not move, zoom or pan at all. The man walks from the left side of the frame to the right side in profile, at a steady, constant, relaxed walking pace from start to end, natural arm swing, never stopping, never speeding up. He keeps facing right the whole time. The background, shop and lighting stay exactly the same. Realistic, natural motion. No text, no other people.<button class="cp">복사</button></div>
+          <p class="cap" style="margin:8px 0 0"><b>👩 여자용</b></p><div class="prompt">Static locked-off camera, the camera does not move, zoom or pan at all. The woman walks from the left side of the frame to the right side in profile, at a steady, constant, relaxed walking pace from start to end, natural arm swing, never stopping, never speeding up. She keeps facing right the whole time. The background, shop and lighting stay exactly the same. Realistic, natural motion. No text, no other people.<button class="cp">복사</button></div>
+          <p class="cap">핵심 말: <code>Static locked-off camera</code>(카메라 고정) · <code>steady, constant pace</code>(일정한 걸음) · <code>keeps facing right</code>(계속 오른쪽 보기). 카메라가 움직이면 글자가 배경 위에서 미끄러져 보여요.</p>
+          <h3 style="font-size:.95rem;margin-top:14px">⑥ 결과 확인 → 내려받기</h3>
+          <p style="margin:0">카메라가 고정됐는지, 처음부터 끝까지 오른쪽으로 걷는지 확인하고 → 영상 위 <b>다운로드</b> → 캡컷으로 가져와요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="w-do1">
+      <h3><span class="n">3</span>따라 하기 ① 영상 두 줄 + 사람 오리기 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li><b>새 프로젝트</b> → 미디어 → 가져오기 → 걷는 영상 → 타임라인에 끌어다 놓기</li>
+        <li>타임라인 위 도구 모음에서 <b>메인 트랙 자석</b>(자석 모양) 끄기: 클립이 저절로 앞으로 붙지 않게 해요.</li>
+        <li>걷는 영상 선택 → <span class="kbd">Ctrl</span>+<span class="kbd">C</span> → <span class="kbd">Ctrl</span>+<span class="kbd">V</span> → <b>위 트랙</b>에 같은 영상이 하나 더 생겨요 (시작점이 같아야 해요). 이게 「영상 두 줄」이에요.</li>
+        <li><b>위 복사본</b>만 선택 → 오른쪽 <b>동영상 → 배경 제거 → 자동 삭제</b> 체크 → 사람만 남아요. <span class="tag pro">💎</span></li>
+      </ol>
+      <div class="box set"><b class="t">💎 자동 삭제</b>프로 기능입니다. 프로가 없으면 이 단계를 건너뛰어도 효과는 돼요(팔·다리가 글자 앞으로 지나가지 않을 뿐).</div>
+    <div class="shots one"><figure><img src="https://jaycobbnate.github.io/kimedukr-lessons/yangcheon-capcut/04/img05.jpg" alt="자동 삭제: 옆 보라색 💎 = 프로 기능" loading="lazy"><figcaption>자동 삭제: 옆 보라색 💎 = 프로 기능</figcaption></figure></div>
+</div>
+
+    <div class="card" id="w-do2">
+      <h3><span class="n">4</span>따라 하기 ② 글자 넣고 줄 순서 맞추기 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol start="5">
+        <li>왼쪽 위 <b>텍스트 → 기본 텍스트</b> → 문구 입력 (아래 문구 카드에서 복사)</li>
+        <li>글자를 크게, 높이는 <b>사람 몸통 높이</b>에: 머리 위에 있으면 사람 「뒤」로 안 보여요. 세로(9:16)면 <b>짧은 문구</b>를 두 줄로.</li>
+        <li>글자 클립 길이를 <b>영상 길이와 똑같이</b> 맞추기</li>
+        <li><b>줄 순서 맞추기</b>: 맨 위 = 사람 복사본 · 가운데 = 글자 · 맨 아래 = 원본. 글자 클립을 끌어서 두 영상 <b>사이</b> 트랙에 놓아요.</li>
+        <li>글자 클립 <b>오른쪽 클릭 → 복합 클립(하위 프로젝트) 만들기</b> (단축키 <span class="kbd">Alt</span>+<span class="kbd">G</span>)</li>
+      </ol>
+      <div class="box set"><b class="t">왜 복합 클립으로 바꾸나요?</b>캡컷은 글자 클립에 마스크를 바로 걸 수 없어요. 복합 클립으로 묶으면 글자가 「영상 클립」처럼 취급돼서 마스크 메뉴가 열려요.</div>
+    <div class="shots "><figure><img src="https://jaycobbnate.github.io/kimedukr-lessons/yangcheon-capcut/04/img04.jpg" alt="줄 순서: 맨 위 사람 복사본 · 가운데 「복합 클립1」(글자) · 맨 아래 원본" loading="lazy"><figcaption>줄 순서: 맨 위 사람 복사본 · 가운데 「복합 클립1」(글자) · 맨 아래 원본</figcaption></figure><figure><img src="https://jaycobbnate.github.io/kimedukr-lessons/yangcheon-capcut/04/img06.jpg" alt="오른쪽 클릭 메뉴 가운데쯤의 「복합 클립 만들기」" loading="lazy"><figcaption>오른쪽 클릭 메뉴 가운데쯤의 「복합 클립 만들기」</figcaption></figure></div>
+</div>
+
+    <div class="card" id="w-text">
+      <h3><span class="n">5</span>문구 카드 <span class="kind do">실행</span></h3>
+      <div class="prompt">오늘도 한 걸음<button class="cp">복사</button></div>
+      <div class="prompt">천천히, 그러나 멈추지 않고<button class="cp">복사</button></div>
+      <div class="prompt">나의 하루를 걷다<button class="cp">복사</button></div>
+      <div class="prompt">걷는 만큼 가까워진다<button class="cp">복사</button></div>
+      <p class="cap">짧을수록 잘 보여요. 두 줄이 넘으면 사람 몸에 다 안 가려져요.</p>
+    </div>
+
+    <div class="card" id="w-do3">
+      <h3><span class="n">6</span>따라 하기 ③ 분할 마스크 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol start="10">
+        <li>복합 클립 선택 → 오른쪽 패널 <b>동영상 → 마스크</b> → <b>분할</b></li>
+        <li>패널을 아래로 내려 <b>마스크 설정 → 회전</b>에 <b>270</b> 입력 (사람이 왼쪽 → 오른쪽으로 걸을 때)</li>
+      </ol>
+      <div class="svgbox">
+      <svg viewBox="0 0 460 170" role="img" aria-label="회전 270이면 선 왼쪽에 글자, 90이면 오른쪽에 글자">
+        <g font-family="inherit" text-anchor="middle">
+          <rect x="15" y="20" width="200" height="110" rx="8" fill="#dfe6ee"/><rect x="15" y="20" width="100" height="110" fill="#fff6dd"/><line x1="115" y1="20" x2="115" y2="130" stroke="#6d3fd8" stroke-width="3"/><text x="65" y="82" font-size="16" font-weight="800" fill="#8a6a10">글자</text><text x="165" y="82" font-size="13" fill="#5b6476">→ 걷기</text>
+          <text x="115" y="155" font-size="13" font-weight="700" fill="#1d2433">회전 270° · 왼→오</text>
+          <rect x="245" y="20" width="200" height="110" rx="8" fill="#dfe6ee"/><rect x="345" y="20" width="100" height="110" fill="#fff6dd"/><line x1="345" y1="20" x2="345" y2="130" stroke="#6d3fd8" stroke-width="3"/><text x="395" y="82" font-size="16" font-weight="800" fill="#8a6a10">글자</text><text x="295" y="82" font-size="13" fill="#5b6476">걷기 ←</text>
+          <text x="345" y="155" font-size="13" font-weight="700" fill="#1d2433">회전 90° · 오→왼</text>
+        </g>
+      </svg></div>
+      <p class="cap">화면에 세로 흰 선이 보이면 성공. 이 선의 <b>왼쪽</b>에만 글자가 보여요. 셔터 앞 영상처럼 오른쪽에서 왼쪽으로 걸으면 <b>90°</b>.</p>
+    <div class="shots one"><figure><img src="https://jaycobbnate.github.io/kimedukr-lessons/yangcheon-capcut/04/img07.jpg" alt="분할: 화면을 직선 하나로 나눠요" loading="lazy"><figcaption>분할: 화면을 직선 하나로 나눠요</figcaption></figure><figure><img src="https://jaycobbnate.github.io/kimedukr-lessons/yangcheon-capcut/04/img08.jpg" alt="위치 X = 경계선 좌우 값 · 회전 270° · ◇ 키프레임" loading="lazy"><figcaption>위치 X = 경계선 좌우 값 · 회전 270° · ◇ 키프레임</figcaption></figure><figure><img src="https://jaycobbnate.github.io/kimedukr-lessons/yangcheon-capcut/04/img09.jpg" alt="화면에 세로 흰 선이 보이면 성공" loading="lazy"><figcaption>화면에 세로 흰 선이 보이면 성공</figcaption></figure></div>
+</div>
+
+    <div class="card wide" id="w-do4">
+      <h3><span class="n">7</span>따라 하기 ④ 키프레임으로 사람 따라가기 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol start="12">
+        <li>재생 헤드를 <b>사람이 처음 화면에 들어온 순간</b>으로 옮기기</li>
+        <li>마스크 설정 <b>위치 X</b> 숫자를 바꾸거나 화면의 흰 선을 끌어서, 선을 <b>사람 등 바로 뒤</b>에 두기</li>
+        <li><b>마스크 설정</b> 줄 오른쪽 <b>◇</b>를 눌러 키프레임 만들기 (◆로 바뀜)</li>
+        <li>재생 헤드를 <b>1초 뒤</b>로 → 선을 다시 사람 등 뒤로 옮기기 → 숫자만 바뀌어도 <b>키프레임이 저절로 추가</b>돼요.</li>
+        <li>사람이 화면 밖으로 나갈 때까지 1초마다 반복</li>
+        <li>사람이 나간 뒤에는 선을 <b>화면 오른쪽 끝 밖</b>까지 옮기기 → 글자 전체가 보여요.</li>
+        <li>처음부터 재생해 보고, 글자가 사람보다 앞서 나오는 곳에 <b>키프레임 하나 더</b></li>
+        <li>오른쪽 위 <b>내보내기</b>로 한 편 저장 → <b>프로젝트는 지우지 마세요</b>. STEP 2에서 같은 걷는 영상을 다시 씁니다.</li>
+      </ol>
+      <div class="box set"><b class="t">키프레임은 몇 개?</b>AI 영상은 걸음 빠르기가 조금씩 달라요. 처음·끝 2개만으로는 어긋나니 <b>1초에 하나</b>가 기본이에요. 걸음이 고르면 2초에 하나도 괜찮아요.</div>
+    </div>
+
+    <div class="card" id="w-more">
+      <h3><span class="n">8</span>한 걸음 더 <span class="must-later">나중에 연습</span></h3>
+      <div class="box more"><b class="t">바탕만 흑백</b>맨 아래 원본 선택 → <b>조정 → 기본 → 채도</b>를 끝까지 왼쪽으로. 사람과 글자만 색이 남아요.</div>
+      <div class="box more"><b class="t">스르륵 드러나기</b>마스크 설정 <b>페더</b>(가장자리 흐림)를 5~10으로 올리면 글자가 부드럽게 드러나요.</div>
+      <div class="box more"><b class="t">사람만 반짝</b>맨 위 사람 복사본에만 효과(네온·글로우 등)를 끌어다 놓으면 사람만 빛나요.</div>
+    </div>
+
+    <div class="card" id="w-help">
+      <h3><span class="n">9</span>막힐 때</h3>
+      <table>
+        <tr><th>이럴 때</th><th>이렇게</th></tr>
+        <tr><td>마스크 메뉴가 회색</td><td>글자 클립을 복합 클립으로 바꿨는지 확인 (<span class="kbd">Alt</span>+<span class="kbd">G</span>)</td></tr>
+        <tr><td>글자가 반대쪽에 보임</td><td>회전 270° ↔ 90°</td></tr>
+        <tr><td>글자가 사람보다 먼저 나옴</td><td>그 시점에 키프레임 추가, 위치 X를 사람 등 뒤로</td></tr>
+        <tr><td>글자가 사람 머리 위에 떠 있음</td><td>글자 높이를 몸통 높이로 내리기</td></tr>
+        <tr><td>글자가 사람 앞을 가림</td><td>줄 순서 확인: 사람 복사본이 <b>맨 위</b></td></tr>
+        <tr><td>사람 복사본에 배경이 남음</td><td>「자동 삭제」 체크 확인 · 1080p 영상 쓰기</td></tr>
+        <tr><td>클립이 앞으로 당겨 붙음</td><td>메인 트랙 자석 끄기</td></tr>
+      </table>
+    </div>
+
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 1</b><a href="#w-done">완성 모습과 원리 (3겹)</a><a href="#w-flow">플로우로 걷는 영상 만들기 (시작·끝 사</a><a href="#w-do1">따라 하기 ① 영상 두 줄 + 사람 오리</a><a href="#w-do2">따라 하기 ② 글자 넣고 줄 순서 맞추기</a><a href="#w-text">문구 카드</a><a href="#w-do3">따라 하기 ③ 분할 마스크</a><a href="#w-do4">따라 하기 ④ 키프레임으로 사람 따라가기</a><a href="#w-more">한 걸음 더</a><a href="#w-help">막힐 때</a></div></aside>
+  </div>
+</section>
+<section class="step" data-title="STEP 2 글자 쫓아오기">
+  <div class="step-head"><div class="no">STEP 2 · 작품 ② · 5회차 이어서</div><h2>💎 모션 트래킹: 사람을 쫓아다니는 글자</h2><p>STEP 1의 걷는 영상을 그대로 씁니다. 글자를 사람 옆에 붙여 두면 캡컷이 사람의 움직임을 읽어 글자가 따라다니게 합니다. 키프레임을 손으로 찍지 않아도 됩니다.</p></div>
+  <div class="goal"><b>이 STEP을 마치면</b> 사람 옆에 이름표처럼 따라다니는 글자 영상 1편을 내보냅니다.</div><div class="layout"><div class="grid">
+    <div class="card wide" id="t-done">
+      <h3><span class="n">1</span>완성 모습과 원리 <span class="kind learn">설명</span></h3>
+      <div class="svgbox"><svg viewBox="0 0 1000 220" role="img" aria-label="노란 추적 상자가 사람을 따라가고 글자가 그 상자에 붙어 함께 움직인다">
+        <defs><marker id="t0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#9aa3b2" stroke-width="1.6"/></marker></defs>
+        <g font-family="inherit" text-anchor="middle">
+          <rect x="20" y="20" width="960" height="150" rx="12" fill="#dfe6ee"/>
+          <g><circle cx="170" cy="70" r="14" fill="#3a3f4b"/><rect x="156" y="86" width="28" height="55" rx="9" fill="#3a3f4b"/><rect x="140" y="58" width="60" height="90" fill="none" stroke="#e6b800" stroke-width="3"/><rect x="120" y="28" width="100" height="24" rx="6" fill="#6d3fd8"/><text x="170" y="45" font-size="14" fill="#fff" font-weight="800">오늘의 주인공</text></g>
+          <line x1="250" y1="100" x2="420" y2="100" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#t0)"/>
+          <g><circle cx="500" cy="70" r="14" fill="#3a3f4b"/><rect x="486" y="86" width="28" height="55" rx="9" fill="#3a3f4b"/><rect x="470" y="58" width="60" height="90" fill="none" stroke="#e6b800" stroke-width="3"/><rect x="450" y="28" width="100" height="24" rx="6" fill="#6d3fd8"/><text x="500" y="45" font-size="14" fill="#fff" font-weight="800">오늘의 주인공</text></g>
+          <line x1="580" y1="100" x2="750" y2="100" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#t0)"/>
+          <g><circle cx="830" cy="70" r="14" fill="#3a3f4b"/><rect x="816" y="86" width="28" height="55" rx="9" fill="#3a3f4b"/><rect x="800" y="58" width="60" height="90" fill="none" stroke="#e6b800" stroke-width="3"/><rect x="780" y="28" width="100" height="24" rx="6" fill="#6d3fd8"/><text x="830" y="45" font-size="14" fill="#fff" font-weight="800">오늘의 주인공</text></g>
+          <text x="500" y="200" font-size="15" fill="#5b6476">노란 상자(추적 상자)를 사람에게 붙이면, 캡컷이 사람을 따라가며 글자도 같이 옮겨 줍니다</text>
+        </g></svg></div>
+      <div class="box set"><b class="t">STEP 1과 무엇이 다른가요?</b>STEP 1은 키프레임을 <b>1초마다 손으로</b> 찍었습니다. 모션 트래킹(움직임 추적)은 캡컷 AI가 사람의 움직임을 읽어서 <b>키프레임을 자동으로</b> 만들어 줍니다.</div>
+    </div>
+
+    <div class="card" id="t-ready">
+      <h3><span class="n">2</span>따라 하기 ① 영상과 글자 놓기 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li><b>새 프로젝트</b> → STEP 1에서 쓴 <b>걷는 영상</b> 가져오기 → 타임라인에 놓기</li>
+        <li>왼쪽 위 <b>텍스트 → 기본 텍스트</b> → 아래 문구 카드에서 하나 복사해 입력</li>
+        <li>글자 클립 길이를 <b>영상 길이와 똑같이</b> 늘리기</li>
+        <li>재생 헤드를 <b>사람 몸이 화면에 다 보이는 첫 장면</b>에 두고, 글자를 <b>사람 머리 바로 위</b>로 끌어 놓기 (이름표처럼)</li>
+        <li>글자 크기는 사람 어깨 너비 정도로 작게</li>
+      </ol>
+      <div class="box stuck"><b class="t">막힐 때</b>글자가 안 보이면 글자 클립이 영상 <b>위 트랙</b>에 있는지 확인하세요.</div>
+    </div>
+
+    <div class="card" id="t-text">
+      <h3><span class="n">3</span>문구 카드 <span class="kind do">실행</span></h3>
+      <div class="prompt">오늘의 주인공<button class="cp">복사</button></div>
+      <div class="prompt">☕ 커피 사러 가는 중<button class="cp">복사</button></div>
+      <div class="prompt">출근길 8:30<button class="cp">복사</button></div>
+      <div class="prompt">나 여기 있어요 →<button class="cp">복사</button></div>
+      <p class="cap">짧은 문구가 잘 따라다닙니다. 배경색이 있는 글자(텍스트 → 기본 → 아래 <b>배경</b> 체크)로 하면 이름표처럼 보여요.</p>
+    </div>
+
+    <div class="card wide" id="t-do">
+      <h3><span class="n">4</span>따라 하기 ② 💎 모션 트래킹 켜기 <span class="kind do">실행</span> <span class="tag pro">💎 트래킹</span> <span class="tag must">필수</span></h3>
+      <div>
+        <div>
+          <ol start="6">
+            <li>타임라인에서 <b>글자 클립</b>을 누르기 → 오른쪽 패널 위쪽 탭이 <b>텍스트 · 트래킹 · 텍스트에서 음성으로</b>로 바뀜</li>
+            <li><b>트래킹</b> 탭 누르기 → <b>트래킹 💎</b> 체크</li>
+            <li>아래 두 칸 중 <b>모션 추적</b> 누르기</li>
+            <li>미리보기 화면에 <b>노란 상자(추적 상자)</b>가 생김 → 상자 안쪽을 끌어 <b>사람 몸통 위</b>로 옮기고, 모서리를 끌어 몸통 크기에 맞추기</li>
+            <li>설정은 그대로: <b>방향 「둘 다」</b>, <b>확대 · 개체 추적 따라가기 켬</b>, <b>거리 · 개체 추적 따라가기 켬</b></li>
+            <li>오른쪽 아래 <b>시작</b> → 분석이 끝날 때까지 기다리기 (영상 길이에 따라 잠깐 걸림)</li>
+            <li>처음부터 재생해서 글자가 사람을 따라가는지 확인 → <b>내보내기</b></li>
+          </ol>
+          <table>
+            <tr><th>설정</th><th>뜻</th></tr>
+            <tr><td>방향 · 둘 다</td><td>가로·세로 움직임을 모두 따라감</td></tr>
+            <tr><td>확대 · 개체 추적 따라가기</td><td>사람이 가까워지면 글자도 커지고, 멀어지면 작아짐</td></tr>
+            <tr><td>거리 · 개체 추적 따라가기</td><td>사람이 움직인 거리만큼 글자도 움직임</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="shots one">
+            <figure><img src="img09.jpg" alt="글자 클립을 누르면 오른쪽 위 탭에 「트래킹」이 생김" loading="lazy"><figcaption>글자 클립(COFFEE)을 누르면 오른쪽 위에 「트래킹」 탭이 보입니다.</figcaption></figure>
+            <figure><img src="img10.jpg" alt="트래킹 💎 체크와 없음 · 모션 추적" loading="lazy"><figcaption>「트래킹」 옆 보라색 💎 = 프로 기능. 「없음」과 「모션 추적」 중 모션 추적을 고릅니다.</figcaption></figure>
+            <figure><img src="img11.jpg" alt="모션 추적을 고르면 노란 추적 상자와 방향·확대·거리 설정, 시작 버튼" loading="lazy"><figcaption>모션 추적을 누르면 미리보기에 노란 추적 상자가 생깁니다. 이 상자를 사람 몸통으로 옮긴 뒤 「시작」.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="t-more">
+      <h3><span class="n">5</span>한 걸음 더 <span class="must-later">나중에 연습</span></h3>
+      <div class="box more"><b class="t">스티커도 따라다니게</b>위쪽 <b>스티커</b>에서 화살표·하트 스티커를 넣고, 스티커 클립을 눌렀을 때 오른쪽 위에 「트래킹」 탭이 보이면 같은 방법으로 사람에게 붙여 보세요.</div>
+      <div class="box more"><b class="t">STEP 1과 합치기</b>STEP 1의 「글자 뒤로 걷기」 프로젝트에 이름표 글자를 하나 더 넣고 모션 트래킹을 걸면, 사람 뒤에서 글자가 드러나고 머리 위에는 이름표가 따라다니는 영상이 됩니다.</div>
+      <div class="box more"><b class="t">💎 카메라 트래킹</b>걷는 <b>영상 클립</b>을 누르고 <b>동영상 → 기본</b>을 아래로 내리면 <b>카메라 트래킹 💎</b>이 있습니다. 화면이 사람을 가운데에 두고 따라가게 만드는 기능입니다. 켜고 끄며 비교해 보세요.</div>
+    </div>
+
+    <div class="card" id="t-help">
+      <h3><span class="n">6</span>막힐 때</h3>
+      <table>
+        <tr><th>이럴 때</th><th>이렇게</th></tr>
+        <tr><td>「트래킹」 탭이 안 보여요</td><td><b>글자 클립</b>을 눌렀는지 확인 (영상 클립을 누르면 안 나옴)</td></tr>
+        <tr><td>글자가 엉뚱한 데로 가요</td><td>추적 상자를 사람 <b>몸통</b>에 다시 맞추고 「시작」 다시 누르기</td></tr>
+        <tr><td>중간에 글자가 멈춰요</td><td>사람이 화면 밖으로 나가면 추적이 끝납니다. 글자 클립을 그 앞에서 자르세요</td></tr>
+        <tr><td>처음으로 되돌리고 싶어요</td><td>트래킹 탭에서 <b>없음</b> 누르기</td></tr>
+        <tr><td>결제 창이 떠요</td><td>💎 프로 기능입니다. 프로 계정으로 로그인했는지 확인</td></tr>
+      </table>
+    </div>
+
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 2</b><a href="#t-done">완성 모습과 원리</a><a href="#t-ready">따라 하기 ① 영상과 글자 놓기</a><a href="#t-text">문구 카드</a><a href="#t-do">따라 하기 ② 💎 모션 트래킹 켜기</a><a href="#t-more">한 걸음 더</a><a href="#t-help">막힐 때</a></div></aside>
+  </div>
+</section>
+<section class="step" data-title="STEP 3 무한 줌 직접">
+  <div class="step-head"><div class="no">STEP 3 · 작품 ③</div><h2>사진 속 사진 무한 줌: 한 세트 만들고 복제</h2><p>사진 한 장이 줌아웃되면 다음 사진 속 작은 조각이었다는 게 드러납니다. <b>두 장으로 한 세트</b>만 제대로 만들고, 나머지는 <b>복제 → 사진 교체</b>로 끝냅니다.</p></div>
+  <div class="layout"><div class="grid">
+
+    <div class="card wide" id="z-done">
+      <h3><span class="n">1</span>완성 모습과 원리 <span class="kind learn">설명</span></h3>
+      <div class="shots"><figure><video src="zoom-demo.mp4" poster="z01.jpg" controls loop muted playsinline style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)"></video><figcaption>완성 예시 (사진 4장 · 약 10초)</figcaption></figure><figure><img src="z02.jpg" alt="완성 영상 장면 순서"><figcaption>①이 줌아웃되면 ② 속 작은 조각, ②가 줄어들면 ③ 속 조각…</figcaption></figure></div>
+      <div class="svgbox"><svg viewBox="0 0 1000 230" role="img" aria-label="두 줄과 숫자 세 개">
+        <defs><marker id="z3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#9aa3b2" stroke-width="1.6"/></marker></defs>
+        <g font-family="inherit" text-anchor="middle">
+          <text x="130" y="24" font-size="14" font-weight="800" fill="#6d3fd8">시작 (0초)</text>
+          <rect x="40" y="36" width="180" height="120" rx="8" fill="#f3eefe" stroke="#6d3fd8" stroke-width="2"/>
+          <text x="130" y="90" font-size="15" font-weight="800">위 줄 = 사진 ①</text><text x="130" y="114" font-size="14" fill="#6d3fd8" font-weight="700">크기 100% (화면 가득)</text>
+          <text x="130" y="182" font-size="13" fill="#5b6476">아래 줄 사진 ②는 1000%</text><text x="130" y="202" font-size="13" fill="#5b6476">(너무 커서 안 보임)</text>
+          <line x1="240" y1="96" x2="380" y2="96" stroke="#9aa3b2" stroke-width="2" marker-end="url(#z3)"/>
+          <text x="310" y="84" font-size="13" fill="#5b6476">약 1초 동안</text><text x="310" y="122" font-size="13" fill="#5b6476">함께 작아짐</text>
+          <text x="560" y="24" font-size="14" font-weight="800" fill="#6d3fd8">끝 10프레임 전</text>
+          <rect x="400" y="36" width="320" height="170" rx="8" fill="#eef4ff" stroke="#2456b8" stroke-width="2"/>
+          <text x="560" y="62" font-size="14" fill="#2456b8" font-weight="700">아래 줄 = 사진 ② · 크기 100%</text>
+          <rect x="525" y="100" width="70" height="56" rx="3" fill="#f3eefe" stroke="#6d3fd8" stroke-width="2"/><text x="560" y="133" font-size="12" font-weight="800">① 10%</text>
+          <text x="560" y="190" font-size="13" fill="#5b6476">①은 ② 속 작은 조각이 됨 (가운데 근처)</text>
+          <line x1="740" y1="120" x2="800" y2="120" stroke="#9aa3b2" stroke-width="2" marker-end="url(#z3)"/>
+          <text x="890" y="80" font-size="14" font-weight="800">복제 → 교체</text>
+          <text x="890" y="110" font-size="13" fill="#5b6476">위 줄 ① → ②</text><text x="890" y="134" font-size="13" fill="#5b6476">아래 줄 ② → ③</text><text x="890" y="164" font-size="13" fill="#5b6476">③→④ … 반복</text>
+        </g></svg></div>
+      <div class="box set"><b class="t">외울 숫자는 세 개</b><b>10%</b>(작아진 위 사진) · <b>1000%</b>(커진 아래 사진) · <b>100%</b>(원래 크기). 10배로 줄인 것을 10배로 키워 두면 처음엔 위 사진이 화면을 꽉 채우고, 함께 줄어들면서 아래 사진 속으로 쏙 들어갑니다.</div>
+      <div class="box warn"><b class="t">위 사진은 가운데 근처에</b>가운데에서 멀리 둘수록 줌아웃할 때 어긋나 보입니다. 가운데 근처에서 색이 비슷한 자리를 고르면 위치 숫자를 건드릴 필요가 없어요.</div>
+    </div>
+
+    <div class="card wide" id="z-pick">
+      <h3><span class="n">2</span>사진 고르기 <span class="kind learn">설명</span></h3>
+      <div class="shots three"><figure><img src="z03.jpg" alt="사진 1"><figcaption>① 밝은 대로</figcaption></figure><figure><img src="z04.jpg" alt="사진 2"><figcaption>② 햇살 골목</figcaption></figure><figure><img src="z05.jpg" alt="사진 3"><figcaption>③ 노을 도시</figcaption></figure></div>
+      <ul>
+        <li>여행 사진 <b>7~8장</b>이면 노래 한 소절이 채워집니다. 연습은 4장으로 충분해요.</li>
+        <li>앞 사진의 색이 다음 사진 <b>가운데 근처</b> 어딘가에 비슷하게 있으면 이음매가 안 보여요 (하늘 → 하늘, 길 → 길).</li>
+        <li>사람 얼굴 위에는 숨기지 않습니다.</li>
+      </ul>
+    </div>
+
+    <div class="card wide" id="z-do1">
+      <h3><span class="n">3</span>따라 하기 ① 두 장 겹치고 1.4초로 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li>캡컷 홈 → <b>새 프로젝트</b> → 왼쪽 <b>가져오기</b>로 사진 4장 불러오기</li>
+        <li>사진 <b>②</b>를 타임라인 <b>아래 줄(메인)</b> 맨 앞에 놓기</li>
+        <li>사진 <b>①</b>을 그 <b>위 줄(오버레이)</b>에 놓고 시작점을 맞추기</li>
+        <li>두 클립의 오른쪽 끝을 끌어 길이를 <b>둘 다 약 1.4초</b>로 맞추기</li>
+      </ol>
+      <div class="shots"><figure><img src="z08.jpg" alt="가져오기 메뉴"><figcaption>가져오기 → 사진 선택</figcaption></figure><figure><img src="z11.jpg" alt="두 층 타임라인"><figcaption>위 줄 = 숨길 사진(①), 아래 줄 = 바깥 사진(②)</figcaption></figure></div>
+      <div class="box set"><b class="t">왜 1.4초?</b>줌아웃이 약 1초, 마지막 10프레임(약 0.3초)은 멈춰서 "도착"하는 느낌을 줍니다. 노래가 빠르면 1초, 느리면 2초로 바꿔도 돼요.</div>
+    </div>
+
+    <div class="card wide" id="z-do2">
+      <h3><span class="n">4</span>따라 하기 ② 끝 키프레임: 위 사진 10% <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li>플레이헤드(세로 막대)를 클립 끝에 둔 뒤 키보드 <span class="kbd">←</span>를 <b>10번</b> 눌러 <b>끝 10프레임 전</b>으로 옮기기</li>
+        <li><b>위 줄(①)</b> 클릭 → 오른쪽 <b>동영상 → 기본</b> → <b>크기</b> 옆 <b>◇</b> 눌러 키프레임 찍기</li>
+        <li><b>아래 줄(②)</b> 클릭 → 같은 자리에서 <b>크기</b> 옆 <b>◇</b> 찍기 (크기는 100% 그대로)</li>
+        <li>다시 위 줄(①) 클릭 → <b>크기 10%</b> 입력 → 미리보기 화면에서 작아진 ①을 끌어 <b>가운데 근처, 색이 맞는 자리</b>에 놓기</li>
+      </ol>
+      <div class="shots"><figure><img src="z12.jpg" alt="숨긴 사진 끝 키프레임"><figcaption>위 줄 선택 → 크기 옆 ◇ → 10%</figcaption></figure><figure><img src="z17.jpg" alt="숨길 자리"><figcaption>작아진 사진을 색이 비슷한 자리로</figcaption></figure></div>
+      <div class="box stuck"><b class="t">숫자가 안 들어가요</b>숫자 칸을 <b>두 번 클릭</b> → <span class="kbd">Backspace</span>로 지우기 → 숫자를 하나씩 입력 → <span class="kbd">Enter</span>. 붙여넣기는 숫자가 깨질 수 있어요.</div>
+    </div>
+
+    <div class="card wide" id="z-do3">
+      <h3><span class="n">5</span>따라 하기 ③ 테두리 부드럽게: 사각형 마스크 + 페더 30 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li>위 줄(①) 선택 → 오른쪽 <b>동영상 → 마스크</b> → <b>사각형</b></li>
+        <li>사각형이 사진 테두리에 딱 맞는지 확인</li>
+        <li><b>페더(가장자리 흐림) 30</b>쯤 → 작은 사진의 테두리가 부드럽게 녹아듭니다</li>
+      </ol>
+      <div class="shots one"><figure><img src="z18.jpg" alt="마스크 설정"><figcaption>동영상 → 마스크 → 사각형 → 페더</figcaption></figure></div>
+    </div>
+
+    <div class="card wide" id="z-do4">
+      <h3><span class="n">6</span>따라 하기 ④ 시작 키프레임: 1000% · 100% <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li>플레이헤드를 <b>0초(클립 시작)</b>로 옮기기 (<span class="kbd">Home</span>)</li>
+        <li><b>아래 줄(②)</b> 선택 → <b>크기</b> 옆 <b>◇</b> → <b>크기 1000%</b></li>
+        <li><b>위 줄(①)</b> 선택 → <b>크기</b> 옆 <b>◇</b> → <b>크기 100%</b></li>
+        <li><span class="kbd">Space</span>로 재생 → ①이 화면 가득에서 ② 속으로 줄어드는지 확인</li>
+      </ol>
+      <div class="shots"><figure><img src="z13.jpg" alt="위 사진 시작 키프레임"><figcaption>0초 · 위 줄 크기 100%</figcaption></figure><figure><img src="z15.jpg" alt="아래 사진 시작"><figcaption>0초 · 아래 줄 크기 1000%</figcaption></figure></div>
+      <div class="box stuck"><b class="t">시작에서 어긋나 보여요</b>위 사진이 가운데에서 멀리 있으면 생깁니다. 끝 키프레임 자리로 돌아가 위 사진을 가운데 쪽으로 조금 옮기세요. 그래도 어긋나면 「한 걸음 더」의 위치 맞추기를 보세요.</div>
+    </div>
+
+    <div class="card wide" id="z-do5">
+      <h3><span class="n">7</span>따라 하기 ⑤ 약한 흔들림 <span class="kind do">실행</span> <span class="tag pro">💎</span> <span class="must-later">나중에 연습</span></h3>
+      <ol>
+        <li>위쪽 메뉴 <b>효과 → 동영상 효과</b> → 검색창에 <b>흔들림</b></li>
+        <li><b>미세한 흔들림</b>(💎)을 타임라인 맨 위 줄로 끌어 놓기</li>
+        <li>효과 길이를 <b>줌아웃 구간(0초 ~ 끝 10프레임 전)</b>에 맞추기</li>
+      </ol>
+      <div class="shots"><figure><img src="z20.jpg" alt="흔들림 효과 찾기"><figcaption>효과 → 흔들림 검색</figcaption></figure><figure><img src="z21.jpg" alt="미세한 흔들림 설정"><figcaption>효과 줄을 줌아웃 길이에 맞추기</figcaption></figure></div>
+    </div>
+
+    <div class="card wide" id="z-do6">
+      <h3><span class="n">8</span>따라 하기 ⑥ 복제 → 사진 교체로 이어 붙이기 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li>두 클립(+흔들림 효과)을 드래그로 <b>모두 선택</b> → <span class="kbd">Ctrl</span>+<span class="kbd">C</span></li>
+        <li>플레이헤드를 첫 세트 끝(1.4초)에 두고 <span class="kbd">Ctrl</span>+<span class="kbd">V</span> → 바로 뒤에 같은 세트가 붙음</li>
+        <li>복제한 세트의 <b>위 줄</b>을 사진 <b>②</b>로 교체 (방금 아래 줄에 있던 사진)</li>
+        <li>복제한 세트의 <b>아래 줄</b>을 <b>새 사진 ③</b>으로 교체</li>
+        <li>교체한 위 사진(②)의 자리만 ③ 속 <b>색이 맞는 곳</b>으로 다시 옮기기 (끝 키프레임 위치에서)</li>
+        <li>같은 방법으로 ③→④ … 노래 끝까지 반복</li>
+      </ol>
+      <div class="shots one"><figure><img src="z22.jpg" alt="완성 타임라인"><figcaption>세트가 이어 붙은 완성 타임라인</figcaption></figure></div>
+      <div class="box set"><b class="t">교체하는 법</b>바꿀 클립을 <b>오른쪽 클릭 → 교체(클립 교체)</b> → 새 사진 선택. 키프레임·마스크·크기 숫자가 그대로 남아 있어서 <b>다시 찍을 필요가 없습니다.</b> 이게 이 방법이 쉬운 이유예요.</div>
+      <div class="box stuck"><b class="t">「교체」 메뉴가 안 보여요</b>새 사진을 그 줄에 놓고 원래 클립을 선택 → <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span>(특성 복사) → 새 사진 선택 → <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">V</span>(특성 붙여넣기) → 원래 클립 삭제. 키프레임·마스크가 함께 옮겨집니다.</div>
+    </div>
+
+    <div class="card wide" id="z-do7">
+      <h3><span class="n">9</span>따라 하기 ⑦ 음악 넣고 내보내기 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li>자료 받기의 무료 음악을 맨 아래 줄에 놓기</li>
+        <li>비트가 뚜렷하면 세트 길이를 비트 간격에 맞춰 늘이거나 줄이기 (사진이 박자마다 "도착")</li>
+        <li><b>내보내기</b> → 제목 <b>6회차_무한줌</b> → 1080p</li>
+      </ol>
+      <div class="shots one"><figure><img src="z23.jpg" alt="내보내기 창"><figcaption>내보내기 창</figcaption></figure></div>
+    </div>
+
+    <div class="card wide" id="z-more">
+      <h3><span class="n">10</span>한 걸음 더 <span class="must-later">나중에 연습</span></h3>
+      <div class="box more"><b class="t">무한 반복으로 만들기</b>마지막 사진 속에 <b>첫 사진 ①</b>을 숨기면 끝 장면이 첫 장면으로 그대로 이어져 계속 돌아가는 영상이 됩니다.</div>
+      <div class="box more"><b class="t">가운데가 아닌 곳에 숨기고 싶을 때</b>위 사진을 가운데에서 멀리 두면, 시작 키프레임에서 아래 사진의 <b>위치</b>도 맞춰야 합니다. 위 사진 위치 숫자에 <b>-10을 곱한 값</b>을 아래 사진 위치에 넣으면 됩니다. 예: 위 사진 (-60, -430) → 아래 사진 (600, 4300). 자세한 원리는 <a href="https://sites.google.com/view/kimedu/%EC%88%98%EC%97%85/%EC%96%91%EC%B2%9C%EC%BA%A1%EC%BB%B7-%ED%94%84%EB%A1%9Ccapcut-pro-200-%ED%99%9C%EC%9A%A9/%EC%82%AC%EC%A7%84-%EC%86%8D-%EC%82%AC%EC%A7%84-%EB%AC%B4%ED%95%9C-%EC%A4%8C%EC%95%84%EC%9B%83" target="_blank" rel="noopener">「사진 속 사진 무한 줌아웃」 교안</a>에 있어요.</div>
+      <div class="box more"><b class="t">손으로 찍은 느낌</b>키프레임을 오른쪽 클릭 → <b>이즈 아웃</b>(빠르게 빠지다 천천히 멈춤). 효과에서 <b>FPS Lag</b>을 더하면 프레임이 살짝 끊기는 손맛이 납니다 (미리보기가 느려질 수 있어요).</div>
+    </div>
+    <div class="card wide" id="z-help">
+      <h3><span class="n">11</span>막힐 때</h3>
+      <div class="box stuck"><b class="t">위 사진이 처음부터 작게 보여요</b>0초에서 위 줄 크기가 100%인지, 키프레임 ◇가 0초와 끝 10프레임 전 <b>두 곳</b>에 있는지 확인하세요.</div>
+      <div class="box stuck"><b class="t">줄어들다가 툭 튀어요</b>두 클립의 키프레임 자리가 서로 다릅니다. 플레이헤드를 같은 자리에 두고 위·아래 줄 모두에 ◇를 찍으세요.</div>
+      <div class="box stuck"><b class="t">아래 사진이 처음에 보여요</b>0초의 아래 줄 크기가 1000%가 아닙니다. 다시 입력하세요.</div>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 3</b><a href="#z-done">완성 모습과 원리</a><a href="#z-pick">사진 고르기</a><a href="#z-do1">① 두 장 겹치기</a><a href="#z-do2">② 끝 키프레임 10%</a><a href="#z-do3">③ 마스크 페더 30</a><a href="#z-do4">④ 시작 키프레임</a><a href="#z-do5">⑤ 약한 흔들림</a><a href="#z-do6">⑥ 복제 → 교체</a><a href="#z-do7">⑦ 음악·내보내기</a><a href="#z-more">한 걸음 더</a><a href="#z-help">막힐 때</a></div></aside>
+  </div>
+</section>
+
+<section class="step" data-title="STEP 4 템플릿 1분 컷">
+  <div class="step-head"><div class="no">STEP 4 · 보너스</div><h2>캡컷 템플릿으로 무한 줌 1분 컷</h2><p>사진만 고르면 무한 줌이 완성되는 템플릿이 있습니다. STEP 3에서 직접 만든 것과 같은 사진으로 만들어 보고 비교해 봅니다.</p></div>
+  <div class="layout"><div class="grid">
+
+    <div class="card wide" id="t4-what">
+      <h3><span class="n">1</span>템플릿이란? <span class="kind learn">설명</span></h3>
+      <p style="margin-top:0">템플릿(완성된 편집 틀)은 다른 사람이 만들어 둔 편집을 <b>내 사진으로 바꿔 끼우는 것</b>입니다. 오늘 쓰는 「recap 2026」은 사진·영상 여러 개가 약 1초마다 다음 장면 속 작은 네모로 줌아웃되는 약 9초짜리 틀이에요 (가로세로 4:3).</p>
+      <div class="dl">
+        <a class="dlb" href="https://www.capcut.com/tv2/ZSsKG1bbh/" target="_blank" rel="noopener"><b>⬇ 템플릿 「recap 2026」 열기</b><span>캡컷 템플릿 페이지</span></a>
+        <a class="dlb" href="https://www.instagram.com/reel/Dgrb2ESNiN6/" target="_blank" rel="noopener"><b>▶ 템플릿으로 만든 예시</b><span>인스타 릴스 · 프라하 연말 사진</span></a>
+      </div>
+    </div>
+
+    <div class="card wide" id="t4-do">
+      <h3><span class="n">2</span>따라 하기 · 휴대폰 캡컷으로 <span class="kind do">실행</span> <span class="tag must">필수</span></h3>
+      <ol>
+        <li>위 템플릿 링크를 카톡 <b>나와의 채팅</b>으로 보내 <b>휴대폰에서</b> 열기</li>
+        <li><b>이 템플릿 사용</b> → 캡컷 앱이 열림 (로그인은 PC와 같은 계정)</li>
+        <li>사진·영상 고르는 화면에서 STEP 3과 <b>같은 사진</b>을 순서대로 고르기 (칸 수가 모자라면 같은 사진을 한 번 더)</li>
+        <li><b>미리보기</b>로 확인 → <b>내보내기</b></li>
+      </ol>
+      <div class="box set"><b class="t">PC 캡컷에서 하려면</b>PC 캡컷 홈의 <b>템플릿</b>에서 <b>recap 2026</b>을 검색해 보세요. 안 나오면 휴대폰으로 하는 것이 가장 빠릅니다.</div>
+    </div>
+
+    <div class="card wide" id="t4-cmp">
+      <h3><span class="n">3</span>직접 만든 것과 비교 <span class="kind learn">설명</span></h3>
+      <table>
+        <tr><th></th><th>STEP 3 직접 만들기</th><th>STEP 4 템플릿</th></tr>
+        <tr><td>걸리는 시간</td><td>첫 세트 10~15분, 이후 복제·교체</td><td>약 1분</td></tr>
+        <tr><td>숨길 자리·속도</td><td>내가 정함 (색 맞추기 가능)</td><td>틀에 정해져 있음</td></tr>
+        <tr><td>화면 비율</td><td>16:9 · 9:16 마음대로</td><td>템플릿이 정한 비율 (4:3)</td></tr>
+        <tr><td>사진 수·음악</td><td>마음대로 늘리고 바꿈</td><td>템플릿 칸 수에 맞춤</td></tr>
+        <tr><td>배우는 것</td><td>키프레임·마스크·복제·교체</td><td>빠른 완성</td></tr>
+      </table>
+      <div class="box more"><b class="t">한 걸음 더 · 휴대폰 캡컷 AI 랩</b>휴대폰 캡컷 아래쪽 <b>AI Lab</b>에 <b>2026</b>을 입력하면 연말 회고 템플릿을 추천해 주고, 고른 사진으로 비슷한 영상을 AI가 만들어 <b>편집 화면으로 열어 줍니다</b>. 여기서 STEP 3에서 배운 대로 글자·음악을 더 손볼 수 있어요.</div>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 4</b><a href="#t4-what">템플릿이란?</a><a href="#t4-do">따라 하기 · 휴대폰</a><a href="#t4-cmp">직접 만든 것과 비교</a></div></aside>
+  </div>
+</section>
+
+<section class="step" data-title="STEP 5 저장">
+  <div class="step-head"><div class="no">STEP 5</div><h2>저장 · 마무리</h2><p>오늘 만든 작품을 파일로 내보내고 스페이스에 올립니다.</p></div>
+  <div class="layout"><div class="grid">
+
+    <div class="card wide" id="e-do">
+      <h3><span class="n">1</span>내보내고, 올리고, 로그아웃 <span class="tag must">필수</span></h3>
+      <ol>
+        <li>프로젝트마다 오른쪽 위 <b>내보내기</b> → 제목 바꾸기 (예: <b>6회차_글자뒤</b>, <b>6회차_글자추적</b>, <b>6회차_무한줌</b>) → 해상도 <b>1080p</b> → 내보내기</li>
+        <li>저장 위치는 <b>D드라이브 내 폴더 → 6회차 폴더</b></li>
+        <li>집에서 이어서 고치려면 홈 화면에서 프로젝트 <b>⋯ → 스페이스에 업로드</b></li>
+        <li>공용 PC이므로 끝나면 캡컷 <b>로그아웃</b></li>
+      </ol>
+      <ul class="check">
+        <li>글자 뒤로 걷기</li>
+        <li>글자 쫓아오기 (나중에 연습이면 집에서)</li>
+        <li>무한 줌 직접 만들기</li>
+        <li>무한 줌 템플릿 (휴대폰)</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="side"><div class="sidebox"><b>STEP 5</b><a href="#e-do">내보내기·업로드</a></div></aside>
+  </div>
+</section>
+<div class="nav-btn"><button id="prev">← 이전 STEP</button><button id="next" class="go">다음 STEP →</button></div>
+</main>
+
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var tabs=document.getElementById('tabs');var cur=0;
+  steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=s.dataset.title;b.onclick=function(){show(i,true)};tabs.appendChild(b);});
+  function show(i,scroll){cur=Math.max(0,Math.min(steps.length-1,i));
+    steps.forEach(function(s,k){s.classList.toggle('on',k===cur)});
+    [].forEach.call(tabs.children,function(b,k){b.classList.toggle('on',k===cur)});
+    var t=tabs.children[cur];if(t&&t.scrollIntoView){try{tabs.scrollTo({left:t.offsetLeft-40,behavior:'smooth'})}catch(e){}}
+    document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===steps.length-1;
+    if(scroll){window.scrollTo({top:0,behavior:'smooth'})}}
+  document.getElementById('prev').onclick=function(){show(cur-1,true)};
+  document.getElementById('next').onclick=function(){show(cur+1,true)};
+  document.querySelectorAll('.sidebox a').forEach(function(a){a.addEventListener('click',function(e){var el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}})});
+  var fs=20;function setfs(v){fs=Math.max(16,Math.min(28,v));document.documentElement.style.setProperty('--fs',fs+'px')}
+  document.getElementById('fsp').onclick=function(){setfs(fs+2)};document.getElementById('fsm').onclick=function(){setfs(fs-2)};
+  document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){var t=b.parentNode.childNodes[0].textContent.trim();
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨'},function(){b.textContent='길게 눌러 복사'});setTimeout(function(){b.textContent='복사'},1500)}});
+  show(0,false);
+})();
+</script>
+<script>document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&(t.closest(".shots")||t.closest(".shot"))){window.open(t.src,"_blank")}});</script>
+</body>
+</html>
