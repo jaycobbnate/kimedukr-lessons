@@ -84,14 +84,15 @@ table.nums td,table.nums th{text-align:center}
 .do-only .card h3 .kind.learn{display:none}
 .must-later{font-size:.68rem;font-weight:800;padding:2px 10px;border-radius:999px;background:#fff4e5;color:#b25e00}
 .goal{background:var(--ac2);border:1px solid var(--ac3);border-radius:12px;padding:10px 16px;margin:0 0 14px;font-size:.92rem}
-@media (max-width:600px){.bar h1 small{display:none}.bar h1{font-size:.95rem}.fsb button{padding:4px 10px;font-size:.8rem}#tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}#tabs button{font-size:.72rem;padding:5px 12px}.step-head h2{font-size:1.25rem}}
+@media (max-width:600px){.bar h1 small{display:none}.bar h1{font-size:.95rem;white-space:nowrap}.fsb button{padding:4px 10px;font-size:.8rem}#tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}#tabs button{font-size:.72rem;padding:5px 12px}.step-head h2{font-size:1.25rem}}
+#fullv{display:none;font-size:.78rem;font-weight:800;color:#fff;background:var(--ac);border-radius:8px;padding:5px 10px;text-decoration:none;margin-right:4px}@media (max-width:600px){#fullv{display:inline-block}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="bar">
     <h1>캡컷 프로 7회차<small>글자 뒤로 걷기 · 무한 줌 · 템플릿</small></h1>
-    <div class="fsb"><button id="fsm" aria-label="글자 작게">가-</button> <button id="fsp" aria-label="글자 크게">가+</button></div>
+    <div class="fsb"><a id="fullv" href="#" target="_blank" rel="noopener">↗ 크게 보기</a> <button id="fsm" aria-label="글자 작게">가-</button> <button id="fsp" aria-label="글자 크게">가+</button></div>
   </div>
   <nav id="tabs"></nav>
 </header>
@@ -611,5 +612,6 @@ table.nums td,table.nums th{text-align:center}
 })();
 </script>
 <script>document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&(t.closest(".shots")||t.closest(".shot"))){window.open(t.src,"_blank")}});</script>
+<script>(function(){var a=document.getElementById("fullv");a.href=location.href.split("#")[0];if(window.top===window.self){a.style.display="none"}})();</script>
 </body>
 </html>
