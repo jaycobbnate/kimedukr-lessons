@@ -132,6 +132,7 @@ https://jaycobbnate.github.io/kimedukr-lessons/<과정 폴더>/<차시>/
 - [sandaeteuk-pod/21](sandaeteuk-pod/21/) — 😊 수업 > (산대특) POD/디지털 출판 > 전자책을 종이책으로 보강할까, 새로 만들까
 - [sandaeteuk-pod/22](sandaeteuk-pod/22/) — 😊 수업 > (산대특) POD/디지털 출판 > 종이책 표지·내지·판권 만들기 — 교보·부크크
 - [sandaeteuk-pod/23](sandaeteuk-pod/23/) — 😊 수업 > (산대특) POD/디지털 출판 > 표지 펼침면 만들기 — 캔바·미리캔버스·포토피아·파워포인트
+- [sandaeteuk-pod/24](sandaeteuk-pod/24/) — 😊 수업 > (산대특) POD/디지털 출판 > 말로 만드는 내 작가 홈페이지 — 바이브 코딩으로 포트폴리오 만들고 버셀에 올리기
 
 ### hangidae-miricanvas
 - [hangidae-miricanvas/01](hangidae-miricanvas/01/) — 한기대교직과정 > 미리캔버스 교안 제작 > 교재 요약
