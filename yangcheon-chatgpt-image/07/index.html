@@ -504,17 +504,26 @@ svg text{font-family:"Pretendard","Noto Sans KR",sans-serif}
   </div>
   <div class="card do" id="s6-steps">
    <span class="sec-label do">실행</span>
-   <h3>받기 → 파일 넣기 → MP3 → 변환</h3>
-   <a class="dl line" href="https://www.freac.org/downloads-mainmenu-33" target="_blank" rel="noopener">fre:ac 공식 다운로드 페이지</a>
+   <h3>휴대용 버전으로 쓰기 (설치 없이)</h3>
+   <p>강사님이 올려 준 <b>fre:ac 휴대용 버전(zip)</b>을 받으세요. 설치 없이 압축만 풀면 바로 쓸 수 있어요.</p>
    <ol class="steps">
-    <li>공식 페이지에서 내 컴퓨터용(윈도우는 <b>Windows</b>, 설치가 막힌 PC는 <b>zip/포터블</b>)을 받습니다.</li>
-    <li>fre:ac을 열고, AI 스튜디오에서 받은 WAV 파일들을 창 안으로 <b>끌어다 놓기</b>.</li>
+    <li>받은 zip 파일을 <b>오른쪽 클릭 → 압축 풀기</b> (바탕화면 등 찾기 쉬운 곳).</li>
+    <li>풀린 폴더 안의 <code>freac.exe</code>를 두 번 눌러 실행.</li>
+    <li>AI 스튜디오에서 받은 <b>WAV 파일들</b>을 fre:ac 창 안으로 <b>끌어다 놓기</b>.</li>
     <li>위쪽 인코더(변환 형식) 목록에서 <b>LAME MP3 Encoder</b>를 고릅니다.</li>
-    <li><b>▶(변환 시작)</b> 버튼 → 끝나면 지정된 출력 폴더에 MP3가 생깁니다.</li>
+    <li><b>▶(변환 시작)</b> 버튼 → 끝나면 출력 폴더에 MP3가 생깁니다. 파일 이름은 WAV와 같아요 (예: <code>03_scene3.mp3</code>).</li>
    </ol>
-   <div class="box warn"><b class="t">교육장 PC</b>공용 PC는 설치가 막혀 있을 수 있어요. 그럴 땐 포터블 버전을 쓰거나, 아래 '막힐 때' 방법을 쓰세요.</div>
-   <details class="stuck"><summary>막힐 때: 프로그램을 못 깔아요</summary><div class="in">헤이진 오디오 업로드는 WAV도 먼저 그대로 올려 보세요. 올라가지 않거나 너무 크면, 집에서 fre:ac으로 바꿔 다음 시간에 올려도 됩니다.</div></details>
-   <details class="more"><summary>한 걸음 더: 출력 폴더 정하기</summary><div class="in">fre:ac 설정(톱니바퀴) → 출력 폴더를 바탕화면의 <code>오디오북_mp3</code> 폴더로 바꿔 두면 찾기 쉽습니다.</div></details>
+   <div class="box set"><b class="t">왜 휴대용?</b>교육장 공용 PC는 프로그램 설치가 막혀 있는 경우가 많아요. 휴대용은 설치가 필요 없고, USB에 넣어 다니며 어느 컴퓨터에서나 쓸 수 있어요.</div>
+   <details class="stuck"><summary>막힐 때: 실행하면 "Windows의 PC 보호" 창이 떠요</summary><div class="in">처음 실행하는 프로그램이라 뜨는 안내예요. <b>추가 정보 → 실행</b>을 누르면 됩니다. (공식 사이트에서 받은 파일만 이렇게 실행하세요)</div></details>
+   <details class="more"><summary>한 걸음 더: 집에서 직접 받고 싶다면</summary><div class="in">공식 홈페이지 <code>freac.org</code> → 왼쪽 <b>Downloads</b> → Windows 항목의 <b>binary .zip package</b>에서 64비트(x64) zip을 받으면 수업 때와 같은 휴대용 버전이에요.</div></details>
+  </div>
+  <div class="card wide" id="s6-site">
+   <span class="sec-label learn">설명</span>
+   <h3>공식 홈페이지는 이렇게 생겼어요</h3>
+   <div class="shots">
+    <figure><img src="s31_freac_home.jpg" alt="fre:ac 공식 홈페이지" data-cap="freac.org — 무료·오픈소스, 'Portable application(USB에 넣어 들고 다니는 프로그램)' 지원"><figcaption>freac.org 첫 화면 — 휴대용 지원</figcaption></figure>
+    <figure><img src="s32_freac_dl.jpg" alt="fre:ac 다운로드 페이지" data-cap="Downloads → Windows → binary .zip package (x64) 가 휴대용 버전"><figcaption>Downloads → .zip 패키지 = 휴대용</figcaption></figure>
+   </div>
   </div>
  </div>
 </section>
@@ -528,7 +537,19 @@ svg text{font-family:"Pretendard","Noto Sans KR",sans-serif}
    <h3>왜 '새 플립북'으로 만들까?</h3>
    <p>이미 만든 책의 PDF를 바꾸는 <b>Replace PDF는 유료</b>예요. 무료 계정은 글자 넣은 PDF로 새로 만듭니다. (무료 5개까지)</p>
    <figure><img src="s19_hz_replace_paid.jpg" alt="Replace PDF 유료 안내" data-cap="Replace PDF를 누르면 나오는 유료 안내 — Close로 닫기"><figcaption>Replace PDF는 유료 안내가 떠요</figcaption></figure>
-   <div class="box warn"><b class="t">5개를 다 썼다면</b>새로 만들 수 없어요. 지난 시간 만든 플립북(글자 없는 판)에 오늘 만든 소리만 넣어도 오디오북 연습은 충분합니다.</div>
+  </div>
+  <div class="card do wide" id="s7-delete">
+   <span class="sec-label do">실행 ⓪ 자리 비우기</span>
+   <h3>무료 5개를 다 썼다면 → 안 쓰는 플립북 지우기</h3>
+   <p>대시보드 오른쪽 위에 <b>5 out of 5 free flipbooks in use</b>(무료 5개 중 5개 사용 중)가 보이면 새 플립북을 만들 수 없어요. 안 쓰는 플립북 하나를 지우고 시작합니다.</p>
+   <ol class="steps">
+    <li>heyzine.com 로그인 → 위쪽 <b>Dashboard</b>.</li>
+    <li>위쪽 단추 중 <b>목록 보기(List view, 줄무늬 아이콘)</b>를 누르면 책마다 Settings · Editor · Copy link · <b>Delete</b> 단추가 보여요.</li>
+    <li>지난 시간 만든 <b>글자 없는 판</b>처럼 안 쓰는 책의 <b>Delete</b> → 확인.</li>
+    <li>오른쪽 위 숫자가 <b>4 out of 5</b>로 줄었는지 확인하고 → <b>New flipbook</b>.</li>
+   </ol>
+   <figure><img src="s30_hz_delete.jpg" alt="헤이진 대시보드 목록 보기" data-cap="목록 보기 → 안 쓰는 책의 Delete / 오른쪽 위 '5 out of 5'가 줄었는지 확인"><figcaption>목록 보기 → Delete, 사용 개수 확인</figcaption></figure>
+   <div class="box warn"><b class="t">지우기 전에 꼭</b>지운 책은 <b>되살릴 수 없고</b>, 그 책의 링크도 더 이상 열리지 않아요. (휴지통 기능은 유료) 가족·지인에게 링크를 보낸 책이라면 지우지 말고 다른 책을 고르세요.</div>
   </div>
   <div class="card do" id="s7-make">
    <span class="sec-label do">실행 ① 새 플립북</span>
