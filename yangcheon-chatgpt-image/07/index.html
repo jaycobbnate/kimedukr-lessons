@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7회차 · 그림책에 목소리와 음악 입히기 + OGQ 입점</title>
+<style>
+:root{
+  --bg:#fbfaf7; --card:#fff; --line:#e6e3dc; --ink:#2b2a27; --sub:#6b675f;
+  --pt:#3f7d6e; --pt-soft:#e8f2ef;
+  --set:#eef4fb; --set-line:#c9dcf0;
+  --warn:#fdf1ee; --warn-line:#efcfc6;
+  --ext:#f3effa; --ext-line:#d9cdee;
+  --fs:20px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all}
+img{max-width:100%;display:block}
+a{color:var(--pt)}
+/* 상단바 */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.97);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:.5rem 1rem .4rem}
+.title-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.title-row h1{font-size:1rem;margin:0;font-weight:800}
+.title-row .badge{font-size:.7rem;color:var(--pt);background:var(--pt-soft);border-radius:99px;padding:.1rem .6rem}
+.fsz{margin-left:auto;display:flex;gap:.3rem}
+.fsz button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:.15rem .55rem;font-size:.75rem;cursor:pointer;color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.3rem .7rem;font-size:.72rem;cursor:pointer;color:var(--sub);font-family:inherit}
+.tabs button b{color:var(--ink);font-weight:700;margin-right:.25rem}
+.tabs button.on{background:var(--pt);border-color:var(--pt);color:#fff}
+.tabs button.on b{color:#fff}
+/* 본문 레이아웃 */
+.wrap{max-width:1280px;margin:0 auto;padding:1.2rem 1rem 2rem;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:1.4rem;align-items:start}
+.side{position:sticky;top:6.2rem;border:1px solid var(--line);background:#fff;border-radius:14px;padding:.8rem;font-size:.72rem}
+.side h4{margin:0 0 .4rem;font-size:.72rem;color:var(--sub);font-weight:600}
+.side a{display:block;padding:.3rem .5rem;border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.45}
+.side a:hover{background:var(--pt-soft)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+.step{display:none}
+.step.on{display:block}
+.step-head{border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem}
+.step-head .no{font-size:.75rem;color:var(--pt);font-weight:800;letter-spacing:.05em}
+.step-head h2{margin:.1rem 0 .2rem;font-size:1.45rem;line-height:1.35}
+.step-head p{margin:0;color:var(--sub)}
+.sec-label{display:inline-block;font-size:.68rem;font-weight:800;border-radius:6px;padding:.05rem .5rem;margin-bottom:.4rem}
+.sec-label.learn{background:#f1efe9;color:#6b675f}
+.sec-label.do{background:var(--pt);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:1rem}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;scroll-margin-top:7rem}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 .5rem;font-size:1.05rem}
+.card.do{border-left:5px solid var(--pt)}
+ol.steps{padding-left:1.3rem;margin:.3rem 0}
+ol.steps li{margin:.25rem 0}
+.box{border-radius:12px;padding:.7rem .9rem;margin:.7rem 0;font-size:.9rem;border:1px solid}
+.box.set{background:var(--set);border-color:var(--set-line)}
+.box.warn{background:var(--warn);border-color:var(--warn-line)}
+.box.ext{background:var(--ext);border-color:var(--ext-line)}
+.box b.t{display:block;margin-bottom:.15rem}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:.6rem 0;font-size:.9rem}
+details summary{cursor:pointer;padding:.55rem .9rem;font-weight:700;list-style:none}
+details summary::before{content:"＋ ";color:var(--pt)}
+details[open] summary::before{content:"－ "}
+details .in{padding:0 .9rem .7rem}
+details.stuck{background:var(--warn);border-color:var(--warn-line)}
+details.more{background:var(--ext);border-color:var(--ext-line)}
+figure{margin:.6rem 0}
+figure img{border:1px solid var(--line);border-radius:10px;cursor:zoom-in;transition:box-shadow .15s}
+figure img:hover{box-shadow:0 4px 18px rgba(0,0,0,.12)}
+figcaption{font-size:.75rem;color:var(--sub);margin-top:.25rem}
+.zoom-hint{font-size:.7rem;color:var(--sub)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem}
+.prompt{position:relative;background:#f6f8f7;border:1px solid #d6e3df;border-radius:12px;padding:.8rem .9rem 2.4rem;white-space:pre-wrap;font-size:.85rem;line-height:1.65;font-family:inherit;margin:.5rem 0}
+.prompt .copy{position:absolute;right:.6rem;bottom:.5rem;border:1px solid var(--pt);background:#fff;color:var(--pt);border-radius:8px;padding:.15rem .7rem;font-size:.72rem;cursor:pointer;font-family:inherit}
+.prompt .tag{position:absolute;left:.9rem;bottom:.6rem;font-size:.68rem;color:var(--pt);font-weight:700}
+code{background:#f1efe9;border-radius:5px;padding:0 .3rem;font-size:.85em}
+.dl{display:inline-flex;align-items:center;gap:.4rem;background:var(--pt);color:#fff;text-decoration:none;border-radius:10px;padding:.45rem .9rem;font-size:.85rem;font-weight:700;margin:.2rem .3rem .2rem 0}
+.dl.line{background:#fff;color:var(--pt);border:1px solid var(--pt)}
+table{border-collapse:collapse;width:100%;font-size:.82rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f5f3ee}
+.goal li{margin:.3rem 0}
+.book{display:grid;grid-template-columns:repeat(8,1fr);gap:.4rem}
+@media(max-width:700px){.book{grid-template-columns:repeat(4,1fr)}}
+.book img{border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+audio{width:100%;margin:.4rem 0}
+.pill{display:inline-block;font-size:.7rem;border-radius:99px;padding:0 .55rem;border:1px solid var(--line);color:var(--sub);background:#fff}
+/* 하단 이동 */
+.bottom{position:sticky;bottom:0;z-index:15;background:rgba(251,250,247,.97);border-top:1px solid var(--line)}
+.bottom-in{max-width:1280px;margin:0 auto;padding:.5rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.bottom button{border:1px solid var(--pt);background:#fff;color:var(--pt);border-radius:10px;padding:.35rem 1rem;font-size:.8rem;cursor:pointer;font-family:inherit;font-weight:700}
+.bottom button.next{background:var(--pt);color:#fff}
+.bottom .where{font-size:.72rem;color:var(--sub)}
+/* 확대 팝업 */
+dialog#lb{border:none;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog#lb::backdrop{background:rgba(20,20,18,.93)}
+dialog#lb .lb-in{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+dialog#lb img{max-width:94vw;max-height:84vh;border-radius:10px;background:#fff;cursor:zoom-out}
+dialog#lb .cap{color:#fff;font-size:.85rem;text-align:center;max-width:90vw}
+dialog#lb .x{border:none;background:#fff;color:#222;border-radius:99px;padding:.25rem .9rem;font-size:.8rem;cursor:pointer;font-family:inherit}
+svg text{font-family:"Pretendard","Noto Sans KR",sans-serif}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="top-in">
+  <div class="title-row">
+   <h1>7회차 · 내 그림책에 목소리·음악 입히고, 캐릭터로 판매 시작하기</h1>
+   <span class="badge">챗GPT 이미지 200% 활용</span>
+   <div class="fsz" aria-label="글자 크기"><button data-fs="-1">가−</button><button data-fs="0">기본</button><button data-fs="1">가＋</button></div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+ </div>
+</header>
+
+<div class="wrap">
+<main id="main">
+
+<!-- STEP 0 -->
+<section class="step" data-title="오늘 할 일">
+ <div class="step-head"><div class="no">STEP 0</div><h2>오늘 만들 것: 소리 나는 그림책 + 판매 등록 첫걸음</h2><p>지난 시간에 만든 캔바 그림책에 글자를 넣고, 해설·대사 목소리와 배경음악을 입혀 헤이진(책장 넘기는 온라인 책)으로 완성합니다. 마지막으로 내 캐릭터 그림을 OGQ 마켓에 올리는 방법까지 봅니다.</p></div>
+ <div class="grid">
+  <div class="card" id="s0-goal">
+   <span class="sec-label learn">학습 목표</span>
+   <h3>오늘이 끝나면 이렇게 할 수 있어요</h3>
+   <ol class="goal">
+    <li>캔바 그림책 페이지에 본문 글자를 넣고 <b>PDF</b>로 다시 내보낼 수 있다.</li>
+    <li>제미나이 <b>음악 만들기</b>로 표지에 어울리는 가사 없는 배경음악을 만들 수 있다.</li>
+    <li>GPT <b>스킬</b>(미리 만들어 둔 작업 설명서)로 장면별 입력 카드를 받아, <b>구글 AI 스튜디오</b>에서 해설·대사 목소리를 만들 수 있다.</li>
+    <li>WAV 소리 파일을 <b>fre:ac</b>으로 MP3로 바꿔 헤이진에 넣을 수 있다.</li>
+    <li>OGQ 크리에이터 스튜디오에서 캐릭터 이미지를 <b>스톡 이미지</b>로 등록하는 순서와 AI 표기 규칙을 안다.</li>
+   </ol>
+  </div>
+  <div class="card" id="s0-ready">
+   <span class="sec-label learn">준비물</span>
+   <h3>시작 전에 열어 두세요</h3>
+   <ul>
+    <li>지난 시간(6회차)에 만든 <b>캔바 그림책</b> 디자인</li>
+    <li>그림책 기획을 했던 <b>챗GPT 대화</b> (장면별 줄거리·대사가 있는 곳)</li>
+    <li>구글 계정 (제미나이·AI 스튜디오 공통)</li>
+    <li>헤이진(heyzine.com) 계정 — 지난 시간 만든 것</li>
+    <li>네이버 계정 (OGQ 크리에이터 가입용)</li>
+   </ul>
+   <div class="box warn"><b class="t">꼭 확인</b>헤이진은 무료로 플립북을 <b>5개</b>까지 만들 수 있고, 이미 만든 책의 PDF를 바꾸는 기능(Replace PDF)은 <b>유료</b>입니다. 그래서 오늘은 글자를 넣은 PDF로 <b>새 플립북을 하나 더</b> 만듭니다.</div>
+  </div>
+  <div class="card wide" id="s0-flow">
+   <span class="sec-label learn">전체 흐름</span>
+   <h3>오늘의 작업 지도</h3>
+   <svg viewBox="0 0 1160 300" width="100%" role="img" aria-label="오늘 작업 흐름도">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8a3"/></marker></defs>
+    <g font-size="17">
+     <rect x="10" y="30" width="200" height="96" rx="16" fill="#fff" stroke="#e6e3dc"/>
+     <text x="110" y="64" text-anchor="middle" font-weight="800" fill="#3f7d6e">① 캔바</text>
+     <text x="110" y="92" text-anchor="middle" fill="#2b2a27">페이지에 글자 넣기</text>
+     <text x="110" y="114" text-anchor="middle" fill="#6b675f" font-size="14">→ PDF 내보내기</text>
+     <rect x="250" y="30" width="200" height="96" rx="16" fill="#fff" stroke="#e6e3dc"/>
+     <text x="350" y="64" text-anchor="middle" font-weight="800" fill="#3f7d6e">② 제미나이</text>
+     <text x="350" y="92" text-anchor="middle">표지로 배경음악</text>
+     <text x="350" y="114" text-anchor="middle" fill="#6b675f" font-size="14">연주곡 · MP3</text>
+     <rect x="490" y="30" width="200" height="96" rx="16" fill="#fff" stroke="#e6e3dc"/>
+     <text x="590" y="64" text-anchor="middle" font-weight="800" fill="#3f7d6e">③ GPT 스킬</text>
+     <text x="590" y="92" text-anchor="middle">줄거리+대사 넣기</text>
+     <text x="590" y="114" text-anchor="middle" fill="#6b675f" font-size="14">→ 장면별 입력 카드</text>
+     <rect x="730" y="30" width="200" height="96" rx="16" fill="#fff" stroke="#e6e3dc"/>
+     <text x="830" y="64" text-anchor="middle" font-weight="800" fill="#3f7d6e">④ AI 스튜디오</text>
+     <text x="830" y="92" text-anchor="middle">해설·대사 목소리</text>
+     <text x="830" y="114" text-anchor="middle" fill="#6b675f" font-size="14">WAV 다운로드</text>
+     <rect x="960" y="30" width="190" height="96" rx="16" fill="#fff" stroke="#e6e3dc"/>
+     <text x="1055" y="64" text-anchor="middle" font-weight="800" fill="#3f7d6e">⑤ fre:ac</text>
+     <text x="1055" y="92" text-anchor="middle">WAV → MP3</text>
+     <text x="1055" y="114" text-anchor="middle" fill="#6b675f" font-size="14">헤이진용으로 변환</text>
+     <path d="M210 78 H246" stroke="#9aa8a3" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M450 78 H486" stroke="#9aa8a3" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M690 78 H726" stroke="#9aa8a3" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M930 78 H956" stroke="#9aa8a3" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M1055 126 V160 H600 V186" stroke="#9aa8a3" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+     <path d="M110 126 V160 H600" stroke="#9aa8a3" stroke-width="2" fill="none"/>
+     <path d="M350 126 V160" stroke="#9aa8a3" stroke-width="2" fill="none"/>
+     <rect x="420" y="190" width="360" height="90" rx="18" fill="#e8f2ef" stroke="#3f7d6e"/>
+     <text x="600" y="226" text-anchor="middle" font-weight="800" fill="#3f7d6e" font-size="19">⑥ 헤이진 — 소리 나는 그림책 완성</text>
+     <text x="600" y="256" text-anchor="middle" font-size="15">새 플립북 + 배경음악 + 페이지마다 재생 버튼</text>
+     <rect x="860" y="190" width="290" height="90" rx="18" fill="#f3effa" stroke="#d9cdee"/>
+     <text x="1005" y="226" text-anchor="middle" font-weight="800" fill="#6a4fa3" font-size="19">⑦ OGQ 입점</text>
+     <text x="1005" y="256" text-anchor="middle" font-size="15">캐릭터 귀여운 포즈 → 스톡 이미지</text>
+    </g>
+   </svg>
+  </div>
+  <div class="card wide" id="s0-book">
+   <span class="sec-label learn">완성 예시</span>
+   <h3>예시 그림책 「열심히 살면 겨울이 따뜻해진대요」 (글자 넣은 뒤)</h3>
+   <p class="zoom-hint">그림을 누르면 크게 볼 수 있어요.</p>
+   <div class="book">
+    <img src="book_1.jpg" alt="표지" data-cap="표지">
+    <img src="book_2.jpg" alt="장면 1" data-cap="장면 1 — 본문 글자를 위쪽 하늘 자리에">
+    <img src="book_3.jpg" alt="빈 페이지" data-cap="빈 페이지 — 그림을 아직 안 넣었다면 지우거나 채우세요">
+    <img src="book_4.jpg" alt="장면 2" data-cap="장면 2">
+    <img src="book_5.jpg" alt="장면 3" data-cap="장면 3">
+    <img src="book_6.jpg" alt="장면 4" data-cap="장면 4">
+    <img src="book_7.jpg" alt="장면 5" data-cap="장면 5">
+    <img src="book_8.jpg" alt="장면 6" data-cap="장면 6 — 반전 장면">
+   </div>
+   <p style="margin-top:.6rem">장면 3의 목소리 샘플 (해설 + 귀찮냥 대사, AI 스튜디오 무료로 만든 것):</p>
+   <audio controls preload="none" src="03_scene3.mp3"></audio>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 1 -->
+<section class="step" data-title="캔바 글자 넣기">
+ <div class="step-head"><div class="no">STEP 1</div><h2>캔바 그림책에 본문 글자 넣기</h2><p>지난 시간에는 그림만 넣었어요. 이제 장면마다 2~3문장의 본문을 그림 위 빈 자리(하늘 쪽)에 올립니다.</p></div>
+ <div class="grid">
+  <div class="card" id="s1-why">
+   <span class="sec-label learn">설명</span>
+   <h3>글자는 어디에, 얼마나?</h3>
+   <ul>
+    <li>그림을 만들 때 <b>위쪽 25%</b>를 비워 두었죠. 그 하늘 자리에 글을 넣습니다.</li>
+    <li>한 페이지에 <b>2~3문장</b>이면 충분해요. 길면 글자가 작아져 읽기 힘듭니다.</li>
+    <li>글자 상자 하나를 예쁘게 만든 뒤 <b>복사해서 다른 페이지에 붙여 넣고 글만 바꾸면</b> 글꼴·크기·위치가 똑같이 맞춰집니다.</li>
+   </ul>
+   <div class="box set"><b class="t">추천 설정</b>글꼴 <code>Noto Sans KR</code> 굵게 · 크기 <code>38</code> 안팎 · 가운데 정렬 · 글자 상자 너비는 그림 폭의 80%</div>
+  </div>
+  <div class="card do" id="s1-text">
+   <span class="sec-label do">실행 ① 본문 글 받기</span>
+   <h3>챗GPT에서 페이지별 본문 정리</h3>
+   <p>그림책 기획을 했던 <b>그 대화창</b>에 아래 프롬프트를 붙여 넣으세요. (새 대화라면 줄거리를 먼저 붙여 넣고 시작)</p>
+   <div class="prompt"><span class="tag">실습 프롬프트</span>지금까지 정한 그림책 장면 순서대로, 캔바 페이지 위쪽에 넣을 본문 글을 정리해 줘.
+
+조건
+- 표지 다음 페이지부터 장면 번호를 붙여서
+- 한 페이지에 2~3문장, 70자 안팎
+- 대사는 큰따옴표 “ ”로 구분
+- 아이와 어른이 함께 소리 내어 읽기 좋은 문장
+- 마지막 장면은 반전이 살아나도록 짧게
+
+결과는 표로: 페이지 번호 | 장면 이름 | 본문<button class="copy">복사</button></div>
+   <details class="stuck"><summary>막힐 때: 예전 대화창을 못 찾겠어요</summary><div class="in">챗GPT 왼쪽 위 <b>검색(돋보기)</b>에서 그림책 제목이나 캐릭터 이름으로 찾아보세요. 그래도 없으면 새 대화에 "장면별 줄거리"를 한 줄씩 적어 주고 위 프롬프트를 이어서 보내면 됩니다.</div></details>
+  </div>
+  <div class="card do wide" id="s1-canva">
+   <span class="sec-label do">실행 ② 캔바에 넣기</span>
+   <h3>글자 상자 만들고 → 복사해서 모든 페이지에</h3>
+   <ol class="steps">
+    <li>캔바에서 지난 시간 그림책 디자인을 엽니다. (원본이 걱정되면 <b>파일 → 사본 만들기</b> 후 사본에서 작업)</li>
+    <li>장면 1 페이지를 누르고 왼쪽 메뉴 <b>텍스트 → 부제목 추가</b>.</li>
+    <li>챗GPT의 본문을 붙여 넣고, 글꼴·크기를 맞춘 뒤 상자를 위쪽 하늘 자리로 옮깁니다.</li>
+    <li>글자 상자를 선택한 채 <code>Ctrl + C</code> → 다음 페이지를 누르고 <code>Ctrl + V</code> → 상자를 두 번 눌러 글만 바꿉니다.</li>
+    <li>모든 장면을 채우면 오른쪽 아래 <b>그리드 보기(네모 4개)</b>로 전체를 한눈에 확인합니다.</li>
+   </ol>
+   <div class="shots">
+    <figure><img src="s09a_canva_textpanel.jpg" alt="캔바 텍스트 메뉴" data-cap="텍스트 → 부제목 추가"><figcaption>텍스트 → 부제목 추가</figcaption></figure>
+    <figure><img src="s09_canva_text.jpg" alt="첫 장면에 글자를 넣은 화면" data-cap="장면 1: 하늘 자리에 본문, 글꼴 Noto Sans KR 굵게 38"><figcaption>장면 1에 본문을 넣은 모습</figcaption></figure>
+    <figure><img src="s10_canva_grid.jpg" alt="그리드 보기" data-cap="그리드 보기로 전체 확인 — 3쪽처럼 빈 페이지가 있으면 지우거나 채우기"><figcaption>그리드 보기로 전체 확인</figcaption></figure>
+   </div>
+   <div class="box warn"><b class="t">주의</b>캔바에서 글자 상자 안에 줄바꿈(Enter)을 여러 번 하면서 한글을 빠르게 치면 글자 순서가 섞이는 경우가 있어요. 챗GPT에서 <b>복사 → 붙여넣기</b>가 가장 안전합니다.</div>
+   <details class="stuck"><summary>막힐 때: 글자가 그림에 묻혀서 안 보여요</summary><div class="in">글자를 선택하고 위쪽 도구의 <b>효과 → 그림자</b>나 <b>배경</b>을 켜 보세요. 또는 글자색을 그림에 없는 진한 색(진갈색·남색)으로 바꿉니다.</div></details>
+   <details class="more"><summary>한 걸음 더: 제목 글자도 캐릭터 느낌으로</summary><div class="in">표지 제목만 글꼴을 다르게(둥글고 두꺼운 글꼴) 하고, <b>효과 → 윤곽선</b>을 주면 그림책 느낌이 확 살아납니다. 본문은 읽기 쉬운 글꼴 하나로 통일하세요.</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" data-title="PDF 내보내기">
+ <div class="step-head"><div class="no">STEP 2</div><h2>PDF로 다시 내보내기</h2><p>헤이진은 PDF를 받아 책장 넘기는 책으로 바꿔 줍니다. 글자를 넣었으니 PDF를 새로 받아야 해요.</p></div>
+ <div class="grid">
+  <div class="card do wide" id="s2-export">
+   <span class="sec-label do">실행</span>
+   <h3>공유 → 다운로드 → PDF 표준</h3>
+   <ol class="steps">
+    <li>오른쪽 위 <b>공유</b> 버튼 → <b>다운로드</b>.</li>
+    <li>파일 형식에서 <b>PDF (문서 및 인쇄에 적합)</b>을 고릅니다.</li>
+    <li>사전 설정 <b>디지털</b>, 페이지 선택 <b>전체</b> 그대로 → <b>다운로드</b>.</li>
+    <li>컴퓨터의 <b>다운로드</b> 폴더에 PDF가 저장됩니다.</li>
+   </ol>
+   <div class="shots">
+    <figure><img src="s11_canva_share.jpg" alt="공유 메뉴" data-cap="공유 → 다운로드 (아래 Heyzine Flipbooks 아이콘도 보여요)"><figcaption>공유 → 다운로드</figcaption></figure>
+    <figure><img src="s12_canva_format.jpg" alt="파일 형식 목록" data-cap="파일 형식 → PDF"><figcaption>파일 형식 → PDF</figcaption></figure>
+    <figure><img src="s13_canva_pdf.jpg" alt="PDF 설정" data-cap="디지털 · 전체 → 다운로드"><figcaption>디지털 · 전체 → 다운로드</figcaption></figure>
+   </div>
+   <div class="box set"><b class="t">파일 이름</b>다운로드한 PDF 이름을 <code>내그림책_글자.pdf</code>처럼 바꿔 두면 헤이진에 올릴 때 헷갈리지 않아요.</div>
+   <details class="stuck"><summary>막힐 때: PDF가 너무 커요 / 오래 걸려요</summary><div class="in">그림이 많은 그림책은 PDF가 20MB 넘게 나올 수 있어요. 기다리면 됩니다. "PDF 압축"은 유료(왕관 표시)라 켜지 않아도 됩니다.</div></details>
+   <details class="more"><summary>한 걸음 더: 캔바 공유 메뉴의 Heyzine Flipbooks</summary><div class="in">공유 메뉴 아래쪽에 <b>Heyzine Flipbooks</b> 아이콘이 있어요. 캔바에서 바로 헤이진으로 보내는 연결 기능입니다. 오늘은 PDF 파일로 올리는 기본 방법을 쓰고, 익숙해지면 이 연결도 시험해 보세요.</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" data-title="배경음악">
+ <div class="step-head"><div class="no">STEP 3</div><h2>제미나이로 배경음악 만들기</h2><p>표지 그림을 보여 주고 "이 책에 어울리는 음악"을 만들게 합니다. 목소리를 가리지 않게 <b>가사 없는 연주곡</b>으로!</p></div>
+ <div class="grid">
+  <div class="card" id="s3-why">
+   <span class="sec-label learn">설명</span>
+   <h3>제미나이 음악 만들기</h3>
+   <ul>
+    <li>제미나이 입력창 <b>＋ → 도구 더보기 → 음악 만들기</b>에서 씁니다.</li>
+    <li>사진(표지)을 함께 넣으면 그림 분위기를 읽고 곡을 만들어요.</li>
+    <li>아래쪽에 <b>길이 · 보컬 · 장르</b> 단추가 있어요. 보컬은 꼭 <b>연주곡</b>.</li>
+    <li>완성된 곡은 내려받아 헤이진 배경음악으로 씁니다.</li>
+   </ul>
+   <div class="box warn"><b class="t">주의</b>기본값은 노래(보컬)가 들어갈 수 있어요. 낭독과 겹치면 듣기 힘드니 <b>연주곡</b>을 고르고, 프롬프트에도 "가사 없이"를 적으세요.</div>
+  </div>
+  <div class="card do" id="s3-prompt">
+   <span class="sec-label do">실행 ① 프롬프트</span>
+   <h3>표지 넣고 이렇게 부탁하기</h3>
+   <div class="prompt"><span class="tag">실습 프롬프트</span>이 그림책 표지에 어울리는 오디오북 배경음악을 만들어 줘. 따뜻하고 포근한 동화 분위기, 어쿠스틱 기타와 실로폰, 느린 템포. 목소리가 잘 들리도록 잔잔하게, 가사 없이 연주곡으로.<button class="copy">복사</button></div>
+   <details class="more"><summary>한 걸음 더: 내 책 분위기에 맞게 바꾸기</summary><div class="in">
+    <ul>
+     <li>모험 이야기: "경쾌한 행진곡풍, 작은북과 플루트, 중간 템포"</li>
+     <li>잠자리 이야기: "자장가처럼, 오르골과 하프, 아주 느리게"</li>
+     <li>반전·블랙코미디: "평화로운데 살짝 장난스러운, 피치카토 현악기"</li>
+    </ul></div></details>
+  </div>
+  <div class="card do wide" id="s3-steps">
+   <span class="sec-label do">실행 ② 순서</span>
+   <h3>음악 만들기 → 연주곡 → 길이 → 장르 → 표지 넣고 보내기</h3>
+   <ol class="steps">
+    <li>gemini.google.com → 입력창 왼쪽 <b>＋</b> → <b>도구 더보기</b> → <b>음악 만들기</b>.</li>
+    <li>아래 단추에서 <b>보컬 → 연주곡</b>, <b>길이 → 표준</b>(짧은 곡이 필요하면 짧게), <b>장르 → 어쿠스틱</b>.</li>
+    <li><b>＋ → 파일 업로드</b>로 표지 그림(캔바에서 PNG로 받은 표지 또는 표지 캡처)을 넣습니다.</li>
+    <li>프롬프트를 붙여 넣고 보내기. 곡이 나오면 들어 보고 <b>다운로드(MP3)</b>.</li>
+   </ol>
+   <div class="shots">
+    <figure><img src="s14_gem_menu.jpg" alt="도구 더보기 메뉴" data-cap="＋ → 도구 더보기 → 음악 만들기"><figcaption>＋ → 도구 더보기 → 음악 만들기</figcaption></figure>
+    <figure><img src="s15_gem_vocal.jpg" alt="보컬 선택" data-cap="보컬 → 연주곡"><figcaption>보컬 → 연주곡</figcaption></figure>
+    <figure><img src="s16_gem_length.jpg" alt="길이 선택" data-cap="길이 → 짧게 / 표준"><figcaption>길이 → 표준</figcaption></figure>
+    <figure><img src="s17_gem_genre.jpg" alt="장르 선택" data-cap="장르 → 어쿠스틱 (그 밖에 클래식·로파이·앰비언트도 배경음악으로 좋아요)"><figcaption>장르 → 어쿠스틱</figcaption></figure>
+    <figure><img src="s18_gem_prompt.jpg" alt="표지와 프롬프트" data-cap="표지 그림 + 프롬프트 → 보내기"><figcaption>표지 + 프롬프트 → 보내기</figcaption></figure>
+   </div>
+   <!--MUSIC-RESULT-->
+   <details class="stuck"><summary>막힐 때: 음악 만들기 메뉴가 안 보여요</summary><div class="in">구글 계정이 만 18세 이상 개인 계정인지 확인하세요. 회사·학교 계정은 기능이 꺼져 있을 수 있어요. 메뉴가 다르게 보이면 입력창에 "음악 만들어 줘"라고 적어도 음악 도구가 켜집니다.</div></details>
+   <details class="stuck"><summary>막힐 때: 생성이 오래 걸려요</summary><div class="in">곡 생성은 몇 분 걸릴 수 있어요. 그동안 다음 STEP(목소리 만들기)을 먼저 진행하고 나중에 돌아와 내려받으세요.</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" data-title="스킬로 입력 카드">
+ <div class="step-head"><div class="no">STEP 4</div><h2>GPT 스킬로 AI 스튜디오 입력 카드 만들기</h2><p>줄거리와 대사만 주면, 스킬이 <b>목소리(성우) 추천 · 영어 Style 문장 · 영어 표현 태그 · 장면별 블록 · 파일 이름</b>까지 다 만들어 줍니다.</p></div>
+ <div class="grid">
+  <div class="card" id="s4-what">
+   <span class="sec-label learn">설명</span>
+   <h3>스킬이 하는 일</h3>
+   <svg viewBox="0 0 520 250" width="100%" role="img" aria-label="스킬 입력과 출력">
+    <g font-size="16">
+     <rect x="10" y="20" width="170" height="200" rx="14" fill="#fff" stroke="#e6e3dc"/>
+     <text x="95" y="52" text-anchor="middle" font-weight="800" fill="#3f7d6e">내가 넣는 것</text>
+     <text x="30" y="92">· 간단한 줄거리</text>
+     <text x="30" y="122">· 장면별 대사</text>
+     <text x="30" y="152">· 인물 성격</text>
+     <text x="30" y="182">· 분위기</text>
+     <path d="M182 120 H222" stroke="#9aa8a3" stroke-width="2"/><path d="M222 112 L234 120 L222 128 z" fill="#9aa8a3"/>
+     <rect x="238" y="20" width="272" height="200" rx="14" fill="#e8f2ef" stroke="#3f7d6e"/>
+     <text x="374" y="52" text-anchor="middle" font-weight="800" fill="#3f7d6e">스킬이 주는 것</text>
+     <text x="256" y="88">· 배역표 + 목소리 추천</text>
+     <text x="256" y="116">· Style (영어 문장)</text>
+     <text x="256" y="144">· 본문 + 표현 태그 &lt;sigh&gt;</text>
+     <text x="256" y="172">· 블록 순서 1→2→1→2</text>
+     <text x="256" y="200">· 저장 파일 이름</text>
+    </g>
+   </svg>
+   <div class="box set"><b class="t">왜 영어?</b>AI 스튜디오의 Style(말투 설명)과 표현 태그(&lt;sigh&gt; 한숨, &lt;giggle&gt; 킥킥 등)는 영어로 적어야 잘 알아듣습니다. 본문(읽을 글)은 한국어 그대로예요.</div>
+  </div>
+  <div class="card do" id="s4-install">
+   <span class="sec-label do">실행 ① 스킬 설치</span>
+   <h3>스킬 파일 받아서 GPT에 올리기</h3>
+   <a class="dl" href="aistudio-audiobook.zip" download>⬇ 자료 받기: AI 스튜디오 입력 스킬 (zip)</a>
+   <ol class="steps">
+    <li>챗GPT 왼쪽 메뉴 <b>플러그인 → 스킬</b> 탭.</li>
+    <li>오른쪽 위 <b>추가 → 컴퓨터에서 업로드</b> → 받은 zip 파일 선택.</li>
+    <li>"설치됨"에 <b>aistudio audiobook</b>이 보이면 끝!</li>
+   </ol>
+   <figure><img src="s01_skill_add_menu.jpg" alt="스킬 추가 메뉴" data-cap="플러그인 → 스킬 → 추가 → 컴퓨터에서 업로드"><figcaption>추가 → 컴퓨터에서 업로드</figcaption></figure>
+   <details class="stuck"><summary>막힐 때: 플러그인/스킬 메뉴가 없어요</summary><div class="in">무료 계정은 스킬 메뉴가 보이지 않을 수 있어요. 그럴 땐 zip 안의 <code>SKILL.md</code>를 메모장으로 열어 내용을 통째로 복사해 대화창 첫 메시지로 붙여 넣고, 이어서 실습 프롬프트를 보내면 똑같이 동작합니다.</div></details>
+  </div>
+  <div class="card do wide" id="s4-run">
+   <span class="sec-label do">실행 ② 스킬 부르기</span>
+   <h3>＋ 메뉴에서 스킬 고르고 → 줄거리·대사 보내기</h3>
+   <ol class="steps">
+    <li>새 대화 입력창 왼쪽 <b>＋</b>를 누르면 목록에 <b>aistudio audiobook</b>이 보입니다. 눌러서 고르세요.</li>
+    <li>아래 실습 프롬프트에서 <b>[ ] 부분만 내 책 내용</b>으로 바꿔 보냅니다.</li>
+   </ol>
+   <figure><img src="s02_skill_pick.jpg" alt="스킬 고르기" data-cap="입력창 ＋ → aistudio audiobook 선택"><figcaption>＋ → aistudio audiobook</figcaption></figure>
+   <div class="prompt"><span class="tag">실습 프롬프트 (예시 그대로 써도 OK)</span>그림책 오디오북 입력 카드를 만들어 줘.
+
+제목: 열심히 살면 겨울이 따뜻해진대요
+원작: 이솝 우화 「개미와 베짱이」 각색, 어른도 함께 웃는 블랙코미디
+듣는 사람: 아이와 어른이 함께
+분위기: 끝까지 따뜻하고 진지하게 읽다가 마지막에 반전
+
+등장인물
+- 귀찮양(빨간 모자): 부지런한 개미 역, 해설도 겸함
+- 귀찮양(파란 모자): 부지런한 개미 역, 밝고 어림
+- 귀찮냥: 베짱이 역, 느긋하고 태연함
+
+장면과 대사
+표지: 제목 낭독
+1. 어른들은 늘 말씀하셨습니다. 여름에 열심히 일하면 겨울이 따뜻해진다고요. 우리는 그 말을 믿었습니다.
+2. 해가 뜨면 곡식을 모았습니다. 해가 지면 곡식을 날랐습니다. 내일은 오늘보다 조금 더 모으기로 했습니다.
+3. 귀찮냥은 오늘도 나무 그늘에서 노래를 불렀습니다. 개미: “그러다 겨울이 오면 어쩌려고 그래?” 귀찮냥: “걱정 마. 다 생각이 있어.”
+4. 가을이 되자 창고가 곡식으로 가득 찼습니다. 개미들: “이제 겨울이 와도 걱정 없겠다.”
+5. 첫눈이 내리던 날, 귀찮냥이 찾아왔습니다. 개미: “그럴 줄 알았어. 어서 들어와. 따뜻한 수프를 줄게.”
+6. 귀찮냥은 수프를 한 숟가락 먹고 종이 한 장을 내밀었습니다. 귀찮냥: “아, 그런데 말이야. 내년부터 창고 임대료를 올려야겠어.”<button class="copy">복사</button></div>
+   <h3 style="margin-top:1rem">이렇게 나와요</h3>
+   <div class="shots">
+    <figure><img src="s03_gpt_cast.jpg" alt="배역표" data-cap="① 배역표 — 배역마다 Speaker 번호, 추천 목소리, 대안 목소리"><figcaption>① 배역표 + 목소리 추천</figcaption></figure>
+    <figure><img src="s04_gpt_card.jpg" alt="장면 입력 카드" data-cap="② 장면별 입력 카드 — Speaker / 목소리 / Style / 본문을 칸마다 복사"><figcaption>② 장면별 입력 카드</figcaption></figure>
+   </div>
+   <div class="box warn"><b class="t">꼭 확인</b>AI 스튜디오는 한 번에 <b>목소리 2명(Speaker 1, 2)</b>까지만 됩니다. 인물이 셋이면 스킬이 "누구를 해설이 읽는지" 알려 줘요. 장면마다 카드 맨 위의 <b>이번 장면 Speaker 2 = ○○</b>를 꼭 보세요.</div>
+   <details class="more"><summary>한 걸음 더: 목소리를 내 취향으로 바꾸고 싶다면</summary><div class="in">스킬 대화에 이어서 "귀찮냥 목소리를 더 능청스럽게, 다른 후보 3개 추천해 줘"처럼 요청하세요. 무료 목소리 목록 안에서만 골라 줍니다.</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" data-title="AI 스튜디오 녹음">
+ <div class="step-head"><div class="no">STEP 5</div><h2>구글 AI 스튜디오에서 목소리 만들기</h2><p>입력 카드를 칸마다 붙여 넣고 <b>Run</b>을 누르면 해설과 대사가 한 파일로 나옵니다. 장면마다 반복해요.</p></div>
+ <div class="grid">
+  <div class="card" id="s5-where">
+   <span class="sec-label learn">설명</span>
+   <h3>화면 구성 한눈에</h3>
+   <svg viewBox="0 0 520 230" width="100%" role="img" aria-label="AI 스튜디오 블록 구조">
+    <g font-size="15">
+     <rect x="10" y="10" width="500" height="64" rx="12" fill="#fff" stroke="#c9dcf0"/>
+     <rect x="22" y="22" width="120" height="26" rx="13" fill="#eef4fb"/><text x="82" y="40" text-anchor="middle">Speaker 1 ▾</text>
+     <rect x="150" y="22" width="110" height="26" rx="13" fill="#eef4fb"/><text x="205" y="40" text-anchor="middle">Style ▾</text>
+     <rect x="268" y="22" width="120" height="26" rx="13" fill="#eef4fb"/><text x="328" y="40" text-anchor="middle">&lt;&gt; Expression</text>
+     <text x="22" y="66" fill="#6b675f" font-size="13">본문: 해설 문장 + &lt;short pause&gt;</text>
+     <rect x="10" y="84" width="500" height="64" rx="12" fill="#fff" stroke="#efcfc6"/>
+     <rect x="22" y="96" width="120" height="26" rx="13" fill="#fdf1ee"/><text x="82" y="114" text-anchor="middle">Speaker 2 ▾</text>
+     <rect x="150" y="96" width="110" height="26" rx="13" fill="#fdf1ee"/><text x="205" y="114" text-anchor="middle">Style ▾</text>
+     <text x="22" y="140" fill="#6b675f" font-size="13">본문: 인물 대사 + &lt;sigh&gt;</text>
+     <text x="260" y="176" text-anchor="middle" fill="#3f7d6e" font-weight="700">＋ Add speech block → Speaker 1, 2, 1, 2 순서로 번갈아</text>
+     <rect x="150" y="190" width="220" height="32" rx="16" fill="#3f7d6e"/><text x="260" y="212" text-anchor="middle" fill="#fff" font-weight="700">Run → ⬇ 다운로드(WAV)</text>
+    </g>
+   </svg>
+   <div class="box set"><b class="t">무료로 돼요</b>화면 위에 "No API key selected"가 보여도 무료 계정으로 생성·다운로드가 됩니다. 한국어 필터에서 "Paid Key" 안내가 나와도 기본 목소리들이 한국어를 잘 읽어요.</div>
+  </div>
+  <div class="card do" id="s5-open">
+   <span class="sec-label do">실행 ① 열기</span>
+   <h3>Generate speech 화면 열기</h3>
+   <ol class="steps">
+    <li>주소창에 <code>aistudio.google.com/generate-speech</code></li>
+    <li>구글 계정으로 로그인 (처음이면 약관 동의).</li>
+    <li>오른쪽 Run settings의 모델이 <b>Gemini … Flash TTS</b>인지 확인.</li>
+   </ol>
+   <details class="stuck"><summary>막힐 때: 화면이 영어라 어려워요</summary><div class="in">외울 단어는 5개뿐: <b>Speaker</b>(말하는 사람) · <b>Style</b>(말투) · <b>Expression</b>(표현 소리) · <b>Add speech block</b>(말 상자 추가) · <b>Run</b>(실행).</div></details>
+  </div>
+  <div class="card do wide" id="s5-fill">
+   <span class="sec-label do">실행 ② 카드대로 붙여 넣기</span>
+   <h3>Speaker → 목소리 → Style → 본문 순서로</h3>
+   <ol class="steps">
+    <li><b>Speaker 1</b> 단추 → 오른쪽 목소리 창에서 검색칸에 카드의 목소리 이름(예: <code>Zali</code>) 입력 → 고르기. ▶로 미리 듣기 가능.</li>
+    <li><b>Style</b> 단추 → 맨 위 입력칸에 카드의 영어 Style 문장을 붙여 넣기.</li>
+    <li>본문 칸에 카드의 본문을 붙여 넣기. 태그를 더 넣고 싶으면 <code>&lt;</code>를 치면 태그 목록이 뜹니다.</li>
+    <li><b>＋ Add speech block</b> → 자동으로 Speaker 2 블록이 생겨요. 같은 방식으로 채우기.</li>
+    <li>오른쪽 아래 <b>Run</b> → 재생해서 듣고 → <b>⬇ 다운로드</b>. 파일 이름을 카드에 적힌 대로 바꿔 두세요 (예: <code>03_scene3.wav</code>).</li>
+   </ol>
+   <div class="shots">
+    <figure><img src="s05_ais_dialog.jpg" alt="두 블록 입력" data-cap="Speaker 1(해설·Zali) + Speaker 2(귀찮냥·Varo) 두 블록"><figcaption>두 블록을 채운 모습</figcaption></figure>
+    <figure><img src="s06_ais_voice.jpg" alt="목소리 검색" data-cap="목소리 창: 검색칸에 이름 입력, 아래 필터(언어·성별·음높이·스타일·용도)"><figcaption>목소리 이름으로 검색</figcaption></figure>
+    <figure><img src="s07_ais_style.jpg" alt="Style 입력" data-cap="Style: 맨 위 칸에 영어 문장 붙여넣기 (아래 Whisper·Friendly·Narration 등은 미리 만든 말투)"><figcaption>Style 칸에 영어 문장</figcaption></figure>
+    <figure><img src="s08_ais_tags.jpg" alt="표현 태그" data-cap="본문에서 &lt; 를 치면 표현 태그 목록 (argh, breath, cackle, cheer …)"><figcaption>&lt; 를 치면 표현 태그</figcaption></figure>
+    <figure><img src="s05b_ais_bottom.jpg" alt="실행과 다운로드" data-cap="Run(실행) → 재생 → ⬇ 다운로드(WAV)"><figcaption>Run → ⬇ 다운로드</figcaption></figure>
+   </div>
+   <p>이렇게 나옵니다 (장면 3, 17초):</p>
+   <audio controls preload="none" src="03_scene3.mp3"></audio>
+   <div class="box warn"><b class="t">자주 하는 실수</b>Add speech block은 <b>Speaker 1 → 2 → 1 → 2</b> 순서로만 붙어요. 같은 사람이 연달아 말하면 <b>한 블록에 합쳐서</b> 넣으세요. (스킬 카드는 이미 그렇게 짜여 있어요)</div>
+   <details class="stuck"><summary>막힐 때: 발음이 어색해요</summary><div class="in">
+    <ul><li>숫자·영어는 한글로 풀어 쓰기 (예: 3개 → 세 개)</li><li>쉼표를 더 넣거나 <code>&lt;short pause&gt;</code> 추가</li><li>Style에 <code>Speak clearly in Korean.</code>를 덧붙이기</li><li>Run을 한 번 더 — 매번 조금씩 다르게 나와요</li></ul></div></details>
+   <details class="more"><summary>한 걸음 더: 자주 쓰는 표현 태그</summary><div class="in">
+    <table><tr><th>태그</th><th>뜻</th><th>태그</th><th>뜻</th></tr>
+    <tr><td>&lt;short pause&gt;</td><td>짧게 쉼</td><td>&lt;long pause&gt;</td><td>길게 쉼</td></tr>
+    <tr><td>&lt;sigh&gt;</td><td>한숨</td><td>&lt;giggle&gt;</td><td>킥킥 웃음</td></tr>
+    <tr><td>&lt;chuckle&gt;</td><td>낮게 웃음</td><td>&lt;gasp&gt;</td><td>헉 놀람</td></tr>
+    <tr><td>&lt;yawn&gt;</td><td>하품</td><td>&lt;whispering&gt;</td><td>속삭임</td></tr>
+    <tr><td>&lt;cheer&gt;</td><td>환호</td><td>&lt;sob&gt;</td><td>흐느낌</td></tr></table>
+    <p>전체 40개: argh, breath, cackle, cheer, chuckle, chuckles, cough, cry, exhales, gasp, giggle, groan, growl, grr, grunt, heavy breath, hiss, laugh, laughter, long pause, moan, pant, pff, phew, scream, short pause, shout, shriek, sigh, sighs, sneeze, snicker, snort, sob, throat-clearing, tsk, whimper, whispering, whispers, yawn</p></div></details>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 6 -->
+<section class="step" data-title="MP3 변환">
+ <div class="step-head"><div class="no">STEP 6</div><h2>fre:ac으로 WAV를 MP3로 바꾸기</h2><p>AI 스튜디오는 <b>WAV</b>(용량 큰 원본 소리)로 줍니다. 헤이진에 올리기 좋게 <b>MP3</b>(작은 소리 파일)로 바꿔요.</p></div>
+ <div class="grid">
+  <div class="card" id="s6-what">
+   <span class="sec-label learn">설명</span>
+   <h3>fre:ac이 뭔가요?</h3>
+   <ul>
+    <li>무료·광고 없는 소리 파일 변환 프로그램 (윈도우·맥 모두).</li>
+    <li>설치 없이 쓰는 <b>포터블(휴대용) 버전</b>도 있어서 교육장 PC나 USB에서도 쓸 수 있어요.</li>
+    <li>여러 파일을 한꺼번에 넣고 한 번에 바꿀 수 있습니다.</li>
+   </ul>
+   <svg viewBox="0 0 520 120" width="100%" role="img" aria-label="WAV에서 MP3로">
+    <g font-size="16">
+     <rect x="10" y="20" width="170" height="80" rx="14" fill="#fff" stroke="#e6e3dc"/><text x="95" y="56" text-anchor="middle" font-weight="800">03_scene3.wav</text><text x="95" y="82" text-anchor="middle" fill="#6b675f" font-size="14">약 800KB</text>
+     <path d="M184 60 H330" stroke="#9aa8a3" stroke-width="2"/><path d="M330 52 L344 60 L330 68 z" fill="#9aa8a3"/>
+     <text x="262" y="50" text-anchor="middle" fill="#3f7d6e" font-weight="700">fre:ac</text>
+     <rect x="348" y="20" width="162" height="80" rx="14" fill="#e8f2ef" stroke="#3f7d6e"/><text x="429" y="56" text-anchor="middle" font-weight="800">03_scene3.mp3</text><text x="429" y="82" text-anchor="middle" fill="#6b675f" font-size="14">약 280KB</text>
+    </g>
+   </svg>
+  </div>
+  <div class="card do" id="s6-steps">
+   <span class="sec-label do">실행</span>
+   <h3>받기 → 파일 넣기 → MP3 → 변환</h3>
+   <a class="dl line" href="https://www.freac.org/downloads-mainmenu-33" target="_blank" rel="noopener">fre:ac 공식 다운로드 페이지</a>
+   <ol class="steps">
+    <li>공식 페이지에서 내 컴퓨터용(윈도우는 <b>Windows</b>, 설치가 막힌 PC는 <b>zip/포터블</b>)을 받습니다.</li>
+    <li>fre:ac을 열고, AI 스튜디오에서 받은 WAV 파일들을 창 안으로 <b>끌어다 놓기</b>.</li>
+    <li>위쪽 인코더(변환 형식) 목록에서 <b>LAME MP3 Encoder</b>를 고릅니다.</li>
+    <li><b>▶(변환 시작)</b> 버튼 → 끝나면 지정된 출력 폴더에 MP3가 생깁니다.</li>
+   </ol>
+   <div class="box warn"><b class="t">교육장 PC</b>공용 PC는 설치가 막혀 있을 수 있어요. 그럴 땐 포터블 버전을 쓰거나, 아래 '막힐 때' 방법을 쓰세요.</div>
+   <details class="stuck"><summary>막힐 때: 프로그램을 못 깔아요</summary><div class="in">헤이진 오디오 업로드는 WAV도 먼저 그대로 올려 보세요. 올라가지 않거나 너무 크면, 집에서 fre:ac으로 바꿔 다음 시간에 올려도 됩니다.</div></details>
+   <details class="more"><summary>한 걸음 더: 출력 폴더 정하기</summary><div class="in">fre:ac 설정(톱니바퀴) → 출력 폴더를 바탕화면의 <code>오디오북_mp3</code> 폴더로 바꿔 두면 찾기 쉽습니다.</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 7 -->
+<section class="step" data-title="헤이진 완성">
+ <div class="step-head"><div class="no">STEP 7</div><h2>헤이진에서 소리 나는 그림책 완성</h2><p>새 플립북을 만들고 → 배경음악은 <b>Background Audio</b>, 장면 목소리는 <b>Interactions → Audio</b>로 페이지마다 재생 버튼을 붙입니다.</p></div>
+ <div class="grid">
+  <div class="card" id="s7-new">
+   <span class="sec-label learn">설명</span>
+   <h3>왜 '새 플립북'으로 만들까?</h3>
+   <p>이미 만든 책의 PDF를 바꾸는 <b>Replace PDF는 유료</b>예요. 무료 계정은 글자 넣은 PDF로 새로 만듭니다. (무료 5개까지)</p>
+   <figure><img src="s19_hz_replace_paid.jpg" alt="Replace PDF 유료 안내" data-cap="Replace PDF를 누르면 나오는 유료 안내 — Close로 닫기"><figcaption>Replace PDF는 유료 안내가 떠요</figcaption></figure>
+   <div class="box warn"><b class="t">5개를 다 썼다면</b>새로 만들 수 없어요. 지난 시간 만든 플립북(글자 없는 판)에 오늘 만든 소리만 넣어도 오디오북 연습은 충분합니다.</div>
+  </div>
+  <div class="card do" id="s7-make">
+   <span class="sec-label do">실행 ① 새 플립북</span>
+   <h3>New flipbook → PDF 올리기</h3>
+   <ol class="steps">
+    <li>heyzine.com 로그인 → 위쪽 <b>New flipbook</b>.</li>
+    <li>STEP 2에서 받은 PDF를 끌어다 놓기 → 변환이 끝날 때까지 기다리기.</li>
+    <li>왼쪽 STYLE의 <b>Title</b>에 책 제목 입력.</li>
+   </ol>
+   <div class="box set"><b class="t">저장 잊지 말기</b>설정을 바꾼 뒤에는 왼쪽 위 <b>Save</b>를 눌러야 반영됩니다. 저장 안 하고 나가면 "Leave site?" 창이 떠요.</div>
+  </div>
+  <div class="card do wide" id="s7-bg">
+   <span class="sec-label do">실행 ② 배경음악</span>
+   <h3>Background Audio → Upload audio → Flipbook audio에서 고르기</h3>
+   <ol class="steps">
+    <li>왼쪽 STYLE → <b>Background Audio</b>.</li>
+    <li><b>Library</b> 탭에서 <b>Upload audio</b> → 제미나이 배경음악 MP3 올리기. 목록(Audio library)에 생깁니다.</li>
+    <li><b>Flipbook audio</b> 탭 → Audio 칸에서 방금 올린 곡 선택 → <b>Add</b> → <b>Close</b> → <b>Save</b>.</li>
+   </ol>
+   <div class="shots">
+    <figure><img src="s20_hz_bgaudio.jpg" alt="Background Audio 창" data-cap="Background Audio → Library 탭 → Upload audio"><figcaption>Library → Upload audio</figcaption></figure>
+    <figure><img src="s21_hz_uploaded.jpg" alt="올린 파일 목록" data-cap="올린 MP3가 Audio library 목록에 생김 (예: 03_scene3.mp3)"><figcaption>목록에 올라간 MP3</figcaption></figure>
+    <figure><img src="s22_hz_fbaudio.jpg" alt="Flipbook audio 탭" data-cap="Flipbook audio 탭 → 곡 선택 → Add"><figcaption>Flipbook audio → 선택 → Add</figcaption></figure>
+   </div>
+  </div>
+  <div class="card do wide" id="s7-page">
+   <span class="sec-label do">실행 ③ 장면 목소리</span>
+   <h3>Interactions → Audio → 페이지에 네모 그리기 → 파일 고르기</h3>
+   <ol class="steps">
+    <li>장면 목소리 MP3들도 먼저 Background Audio의 <b>Library → Upload audio</b>로 한꺼번에 올려 둡니다.</li>
+    <li>왼쪽 아래 INTERACTIONS의 <b>Edit mode</b> → <b>Audio</b>를 누릅니다.</li>
+    <li>해당 장면 페이지에서 재생 버튼을 둘 자리에 <b>마우스로 네모를 그립니다</b>.</li>
+    <li>Audio player 창 → <b>Uploaded</b> 선택 → Audio 칸에서 그 장면 파일(예: <code>03_scene3.mp3</code>) 고르기 → Title에 "장면 3 듣기" → Close.</li>
+    <li>모든 장면을 마치면 <b>Stop editing</b> → <b>Save</b>.</li>
+   </ol>
+   <div class="shots">
+    <figure><img src="s23_hz_interactions.jpg" alt="Interactions 메뉴" data-cap="INTERACTIONS → Audio"><figcaption>INTERACTIONS → Audio</figcaption></figure>
+    <figure><img src="s24_hz_audiobox.jpg" alt="재생 버튼 네모" data-cap="페이지에 네모를 그리면 ▶ 재생 버튼 + Audio player 창"><figcaption>네모 그리기 → Audio player</figcaption></figure>
+    <figure><img src="s25_hz_audiopick.jpg" alt="파일 고르기" data-cap="Uploaded → Audio 목록에서 장면 파일 선택"><figcaption>Uploaded → 장면 파일 선택</figcaption></figure>
+   </div>
+   <details class="stuck"><summary>막힐 때: 네모가 안 그려져요</summary><div class="in">Audio를 <b>누른 다음</b>, 오른쪽 책 페이지 위에서 마우스를 꾹 누른 채 대각선으로 끌어야 합니다. 그냥 끌어다 놓기(드래그 앤 드롭)는 안 돼요.</div></details>
+   <details class="stuck"><summary>막힐 때: 배경음악과 목소리가 겹쳐서 시끄러워요</summary><div class="in">배경음악을 더 잔잔한 곡으로 다시 만들거나(STEP 3 프롬프트에 "아주 작게, 단순한 반주"), 배경음악 없이 장면 목소리만 넣어도 좋아요.</div></details>
+   <details class="more"><summary>한 걸음 더: 링크로 공유하기</summary><div class="in">Save 후 위쪽 <b>Share</b>에서 링크를 복사해 가족 단톡방에 보내 보세요. 받은 사람이 책장을 넘기며 ▶를 눌러 들을 수 있어요.</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 8 -->
+<section class="step" data-title="OGQ 입점">
+ <div class="step-head"><div class="no">STEP 8</div><h2>내 캐릭터로 OGQ 마켓 입점하기</h2><p>그림책 캐릭터의 귀여운 포즈 그림을 <b>스톡 이미지</b>(사람들이 내려받아 쓰는 그림)로 올려 판매를 시작합니다. 다음 시간에 판매 등록을 함께 마무리해요.</p></div>
+ <div class="grid">
+  <div class="card" id="s8-what">
+   <span class="sec-label learn">설명</span>
+   <h3>OGQ에서 팔 수 있는 것</h3>
+   <ul>
+    <li><b>스티커</b>: 240×240 메인 1개 + 740×640 스티커 24개 + 96×74 탭 1개 (네이버 블로그·밴드 등)</li>
+    <li><b>스톡 이미지</b>: 가로·세로 <b>2000px 이상</b> JPG·PNG 한 장부터 — 오늘은 이것!</li>
+    <li>컬러링시트, 음원도 있어요.</li>
+   </ul>
+   <div class="shots">
+    <figure><img src="s26_ogq_types1.jpg" alt="플랫폼 전용 콘텐츠" data-cap="판매 콘텐츠 등록 — 스티커·애니메이션 스티커"><figcaption>스티커 종류</figcaption></figure>
+    <figure><img src="s27_ogq_types2.jpg" alt="다운로드형 콘텐츠" data-cap="다운로드형 — 스톡 이미지(2000px 이상)·컬러링시트·음원"><figcaption>스톡 이미지 (2000px 이상)</figcaption></figure>
+   </div>
+  </div>
+  <div class="card" id="s8-ai">
+   <span class="sec-label learn">설명</span>
+   <h3>AI로 만든 그림, 올려도 되나요? → 네, 표시만 정직하게</h3>
+   <p>OGQ는 2026년 7월부터 AI 콘텐츠 정산 정책을 시행하고 있어요. 등록할 때 <b>AI 활용 여부</b>를 직접 고르고, 그 정보가 판매 페이지에 표시됩니다.</p>
+   <table>
+    <tr><th>선택</th><th>뜻</th><th>정산(수익 나눔)</th></tr>
+    <tr><td>AI 미사용</td><td>직접 그림</td><td>기본 비율</td></tr>
+    <tr><td>AI 활용(일부)</td><td>AI 그림을 직접 많이 손봄</td><td>기본에서 10%p 낮음</td></tr>
+    <tr><td>AI 생성(전부)</td><td>AI가 만든 그림 그대로</td><td>기본에서 30%p 낮음</td></tr>
+   </table>
+   <div class="box warn"><b class="t">정직하게</b>챗GPT로 만든 그림은 <b>AI 생성(전부)</b>를 고르세요. 거짓으로 표기하면 제재를 받을 수 있어요. 자세한 내용은 OGQ 공지 「AI 콘텐츠 정산 정책 시행 안내」를 확인하세요.</div>
+  </div>
+  <div class="card do wide" id="s8-image">
+   <span class="sec-label do">실행 ① 귀여운 포즈 그림 만들기</span>
+   <h3>챗GPT 이미지로 캐릭터 포즈 한 장</h3>
+   <p>그림책 대화창(캐릭터가 이미 있는 곳)에서 캐릭터 그림을 함께 올리고 보내세요.</p>
+   <div class="prompt"><span class="tag">실습 프롬프트</span>올린 캐릭터와 똑같은 생김새·색·재질 그대로, 두 손을 흔들며 활짝 웃는 귀여운 포즈로 그려 줘.
+- 배경: 아무것도 없는 깨끗한 흰색
+- 구도: 캐릭터 전신이 가운데, 주변 여백 넉넉히
+- 글자·로고·워터마크 넣지 말 것
+- 정사각형, 가장 큰 해상도로<button class="copy">복사</button></div>
+   <div class="prompt"><span class="tag">실습 프롬프트 ② 등록 글</span>방금 그림을 OGQ 마켓 스톡 이미지로 올리려고 해.
+- 제목: 40자 이내, 무엇이 어떤 포즈인지 바로 알게
+- 설명: 160자 이내, 쓰임새(블로그·카드뉴스·초대장 등) 포함
+- 태그: 한국어 12개, 쉼표로 구분 (캐릭터 종류, 포즈, 분위기, 계절, 쓰임새)<button class="copy">복사</button></div>
+   <div class="box set"><b class="t">크기 확인</b>내려받은 그림을 열어 <b>가로·세로 2000px 이상</b>인지 확인하세요. (파일 오른쪽 클릭 → 속성 → 자세히). 작으면 "더 큰 해상도로 다시"를 요청합니다.</div>
+  </div>
+  <div class="card do wide" id="s8-upload">
+   <span class="sec-label do">실행 ② OGQ에 올리기</span>
+   <h3>크리에이터 스튜디오 → 판매 콘텐츠 등록 → 스톡 이미지</h3>
+   <ol class="steps">
+    <li><code>creators.ogq.me</code> → 네이버 등으로 로그인 → 크리에이터 가입.</li>
+    <li>위쪽에 "2단계 인증을 완료해 주세요" 띠가 보이면 <b>프로필 → 인증관리</b>에서 먼저 2단계 인증.</li>
+    <li>왼쪽 <b>판매 콘텐츠 등록 → 스톡 이미지</b>.</li>
+    <li>제목·내용·태그(3~20개)는 챗GPT가 써 준 글을 붙여 넣고, 가격은 유료/무료 선택.</li>
+    <li>이미지 파일 칸에 그림 올리기 → <b>AI 활용 여부</b>에서 <b>AI 생성(전부)</b> 선택.</li>
+    <li><b>판매 등록</b> → 심사를 기다립니다. (오늘은 이 버튼 앞까지 확인, 다음 시간에 함께 등록)</li>
+   </ol>
+   <div class="shots">
+    <figure><img src="s28_ogq_form1.jpg" alt="등록 양식 위쪽" data-cap="콘텐츠 업로드: 제목(40자)·내용(160자)·태그(3~20개)·가격"><figcaption>제목·내용·태그·가격</figcaption></figure>
+    <figure><img src="s29_ogq_form2.jpg" alt="등록 양식 아래쪽" data-cap="이미지 파일(2000px 이상) + AI 활용 여부 — 챗GPT 그림은 AI 생성(전부)"><figcaption>이미지 + AI 활용 여부</figcaption></figure>
+   </div>
+   <details class="stuck"><summary>막힐 때: 이미지가 안 올라가요</summary><div class="in">2000px보다 작거나, JPG·PNG가 아닌 파일(WEBP 등)일 수 있어요. 그림판에서 열어 PNG로 다시 저장해 보세요.</div></details>
+   <details class="more"><summary>한 걸음 더: 같은 캐릭터로 포즈 시리즈</summary><div class="in">손 흔들기 · 하트 · 놀람 · 잠자기 · 박수처럼 포즈만 바꿔 5장을 만들면 '시리즈'로 보여 검색에 잘 걸립니다. 24개가 모이면 스티커로도 도전할 수 있어요.</div></details>
+   <div class="box ext"><b class="t">다음 시간 예고</b>오늘 만든 그림과 등록 글로 OGQ 판매 등록을 마무리하고, 판매 페이지를 함께 확인합니다.</div>
+  </div>
+ </div>
+</section>
+
+</main>
+<aside class="side" id="side"><h4>이 STEP 안에서</h4><div id="sidelist"></div></aside>
+</div>
+
+<footer class="bottom"><div class="bottom-in">
+ <button id="prev">← 이전 STEP</button><span class="where" id="where"></span><button id="next" class="next">다음 STEP →</button>
+</div></footer>
+
+<dialog id="lb"><div class="lb-in"><img id="lbimg" src="book_1.jpg" alt="확대 그림"><div class="cap" id="lbcap"></div><button class="x" id="lbx">닫기 ✕</button></div></dialog>
+
+<script>
+(function(){
+ var steps=[].slice.call(document.querySelectorAll('.step'));
+ var tabs=document.getElementById('tabs'), side=document.getElementById('sidelist'), cur=0;
+ steps.forEach(function(s,i){
+  var b=document.createElement('button');b.innerHTML='<b>'+i+'</b>'+s.dataset.title;
+  b.onclick=function(){go(i,true)};tabs.appendChild(b);
+ });
+ function go(i,scroll){
+  cur=Math.max(0,Math.min(steps.length-1,i));
+  steps.forEach(function(s,k){s.classList.toggle('on',k===cur)});
+  [].forEach.call(tabs.children,function(b,k){b.classList.toggle('on',k===cur)});
+  side.innerHTML='';
+  steps[cur].querySelectorAll('.card[id]').forEach(function(c){
+   var h=c.querySelector('h3');if(!h)return;var a=document.createElement('a');a.href='#'+c.id;a.textContent=h.textContent;
+   a.onclick=function(e){e.preventDefault();c.scrollIntoView({behavior:'smooth',block:'start'})};side.appendChild(a);
+  });
+  document.getElementById('where').textContent='STEP '+cur+' / '+(steps.length-1)+' · '+steps[cur].dataset.title;
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===steps.length-1;
+  if(scroll)document.querySelector('.top').scrollIntoView({block:'start'});
+  try{history.replaceState(null,'','#step'+cur)}catch(e){}
+ }
+ document.getElementById('prev').onclick=function(){go(cur-1,true)};
+ document.getElementById('next').onclick=function(){go(cur+1,true)};
+ var m=(location.hash||'').match(/step(\d+)/);go(m?+m[1]:0,false);
+ // 글자 크기
+ var base=20;try{base=+localStorage.getItem('k7fs')||20}catch(e){}
+ function setfs(v){base=Math.max(16,Math.min(28,v));document.documentElement.style.setProperty('--fs',base+'px');try{localStorage.setItem('k7fs',base)}catch(e){}}
+ setfs(base);
+ document.querySelectorAll('.fsz button').forEach(function(b){b.onclick=function(){var d=+b.dataset.fs;setfs(d===0?20:base+d*2)}});
+ // 복사
+ document.querySelectorAll('.prompt .copy').forEach(function(btn){btn.onclick=function(){
+  var p=btn.parentNode.cloneNode(true);p.querySelectorAll('.copy,.tag').forEach(function(x){x.remove()});
+  var t=p.textContent.trim();
+  function done(){btn.textContent='복사됨 ✓';setTimeout(function(){btn.textContent='복사'},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+ }});
+ // 확대 팝업
+ var lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
+ document.querySelectorAll('figure img, .book img').forEach(function(img){img.onclick=function(){
+  li.src=img.src;li.alt=img.alt;lc.textContent=img.dataset.cap||img.alt;
+  if(lb.showModal){lb.showModal()}else{lb.setAttribute('open','')}
+ }});
+ function close(){if(lb.close)lb.close();else lb.removeAttribute('open')}
+ document.getElementById('lbx').onclick=close;li.onclick=close;
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+})();
+</script>
+</body>
+</html>
