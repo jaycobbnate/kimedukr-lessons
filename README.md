@@ -86,6 +86,7 @@ https://jaycobbnate.github.io/kimedukr-lessons/<과정 폴더>/<차시>/
 - [yangcheon-chatgpt-image/04](yangcheon-chatgpt-image/04/) — 😊 수업 > [양천]챗GPT 이미지 200% 활용 > 4. 굿즈 마무리 · 카드뉴스(정보형·가게 홍보) · 카드뉴스 스킬
 - [yangcheon-chatgpt-image/05](yangcheon-chatgpt-image/05/) — 😊 수업 > [양천]챗GPT 이미지 200% 활용 > 5. 카드뉴스와 인스타툰
 - [yangcheon-chatgpt-image/06](yangcheon-chatgpt-image/06/) — 😊 수업 > [양천]챗GPT 이미지 200% 활용 > 6. 스킬 실습과 내 캐릭터 동화책
+- [yangcheon-chatgpt-image/08](yangcheon-chatgpt-image/08/) — 😊 수업 > [양천]챗GPT 이미지 200% 활용 > 8. 소리 나는 책 완성과 판매 등록(디자인허브·OGQ·크티)
 
 ### yangcheon-capcut
 - [yangcheon-capcut/01](yangcheon-capcut/01/) — 😊 수업 > [양천]캡컷 프로(CapCut Pro) 200% 활용 > 1차시 프로 첫날
